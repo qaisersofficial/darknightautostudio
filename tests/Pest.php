@@ -1,0 +1,41 @@
+<?php
+
+use Database\Seeders\ContentSeeder;
+use Illuminate\Foundation\Testing\RefreshDatabase;
+use Tests\TestCase;
+
+pest()->extend(TestCase::class)
+    ->use(RefreshDatabase::class)
+    ->beforeEach(fn () => $this->seed(ContentSeeder::class))
+    ->in('Feature', 'Browser');
+
+/** The widths every page is checked at, in CSS pixels. 320 is also 400% zoom. */
+const WIDTHS = [320, 390, 768, 1024, 1440, 1920];
+
+/**
+ * Everything axe finds, of any severity. Pest's own assertion leaves the WCAG 2.2
+ * target-size rule switched off, so axe is run here with it turned on.
+ *
+ * @return list<string> one line for each problem
+ */
+function axeViolations(mixed $page): array
+{
+    static $axe;
+    $axe ??= (string) file_get_contents(base_path('vendor/pestphp/pest-plugin-browser/resources/js/axe.min.js'));
+
+    $page->script($axe);
+
+    $violations = $page->script(<<<'JS'
+        async () => (await window.axe.run(document, { rules: { 'target-size': { enabled: true } } })).violations
+    JS);
+
+    return array_values(array_map(
+        fn (array $violation): string => sprintf(
+            '%s (%s): %s',
+            $violation['id'],
+            $violation['impact'],
+            implode(', ', array_map(fn (array $node): string => implode(' ', $node['target']), $violation['nodes'])),
+        ),
+        $violations,
+    ));
+}

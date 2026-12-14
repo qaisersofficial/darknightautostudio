@@ -1,0 +1,35 @@
+name: Backup
+
+# Supabase's free plan keeps no backups and pauses a project after about a week
+# without activity. This nightly dump covers both.
+on:
+  schedule:
+    - cron: '20 8 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  backup:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      # Repository secrets, typed into GitHub's settings.
+      DB_URL: ${{ secrets.BACKUP_DB_URL }}
+      BACKUP_PASSPHRASE: ${{ secrets.BACKUP_PASSPHRASE }}
+
+    steps:
+      - uses: actions/checkout@v7
+
+      # Fails, and GitHub sends an email, if a secret is missing or the database
+      # can't be reached.
+      - name: Dump and encrypt
+        run: sh scripts/backup.sh site.dump.gpg
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: database
+          path: site.dump.gpg
+          retention-days: 30
+          if-no-files-found: error

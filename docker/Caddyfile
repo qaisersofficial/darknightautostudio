@@ -1,0 +1,20 @@
+{
+	# Four threads fit Render's free 512 MB of memory.
+	frankenphp {
+		num_threads 4
+	}
+	admin off
+	# Render handles HTTPS in front of the container.
+	auto_https off
+}
+
+:{$PORT:10000} {
+	root * /app/public
+	encode zstd br gzip
+
+	# Built files have a hash in their name, so they never change.
+	@built path /build/*
+	header @built Cache-Control "public, max-age=31536000, immutable"
+
+	php_server
+}

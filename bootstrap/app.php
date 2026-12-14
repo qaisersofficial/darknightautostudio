@@ -1,0 +1,37 @@
+<?php
+
+use App\Http\Middleware\CachePublicPage;
+use App\Http\Middleware\NoIndex;
+use Illuminate\Foundation\Application;
+use Illuminate\Foundation\Configuration\Exceptions;
+use Illuminate\Foundation\Configuration\Middleware;
+use Illuminate\Http\Request;
+use Illuminate\Routing\Middleware\SubstituteBindings;
+use Illuminate\Support\Facades\Route;
+
+return Application::configure(basePath: dirname(__DIR__))
+    ->withRouting(
+        commands: __DIR__.'/../routes/console.php',
+        health: '/up',
+        // Public pages get their own group, without the session and cookie
+        // middleware of Laravel's "web" group.
+        then: function (): void {
+            Route::middleware('site')->group(__DIR__.'/../routes/site.php');
+        },
+    )
+    ->withMiddleware(function (Middleware $middleware): void {
+        // The app is only reachable through Render's proxy, which ends HTTPS.
+        // Trust it for the visitor's address and for HTTPS, never for the host
+        // name: a forged one would end up in pages that are cached for everyone.
+        $middleware->trustProxies(at: '*', headers: Request::HEADER_X_FORWARDED_FOR | Request::HEADER_X_FORWARDED_PROTO);
+
+        $middleware->append(NoIndex::class);
+
+        $middleware->group('site', [
+            SubstituteBindings::class,
+            CachePublicPage::class,
+        ]);
+    })
+    ->withExceptions(function (Exceptions $exceptions): void {
+        //
+    })->create();

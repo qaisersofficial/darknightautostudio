@@ -1,0 +1,111 @@
+name: CI
+
+# Render deploys a commit on Master only after this passes.
+on:
+  push:
+    branches: [Master]
+  pull_request:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+
+    services:
+      postgres:
+        # The same major version as Supabase.
+        image: postgres:17
+        env:
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: darknight_test
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+
+    env:
+      DB_HOST: 127.0.0.1
+      DB_PORT: 5432
+      DB_USERNAME: postgres
+      # A throwaway database that exists only for this run.
+      DB_PASSWORD: postgres
+
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.5'
+          extensions: pdo_pgsql, intl, gd, zip, sockets
+          coverage: none
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 26
+          cache: npm
+
+      - name: Install
+        run: |
+          composer install --no-interaction --no-progress --prefer-dist
+          npm ci
+          npx playwright install --with-deps chromium
+          cp .env.example .env
+          php artisan key:generate
+          npm run build
+
+      - name: Formatting
+        run: vendor/bin/pint --test
+
+      - name: Static analysis
+        run: vendor/bin/phpstan analyse --no-progress --memory-limit=1G
+
+      - name: Tests, including accessibility
+        run: vendor/bin/pest
+
+      - name: Docker image
+        run: docker build --tag darknight .
+
+      - name: Start the container
+        run: |
+          docker run --detach --name site --network host \
+            --env APP_ENV=production \
+            --env APP_KEY="base64:$(openssl rand -base64 32)" \
+            --env DB_CONNECTION=pgsql \
+            --env DB_URL=postgresql://postgres:postgres@127.0.0.1:5432/darknight_test \
+            --env SESSION_DRIVER=database \
+            --env SITE_INDEXABLE=true \
+            darknight
+          curl --silent --show-error --fail --retry 30 --retry-delay 2 --retry-all-errors http://127.0.0.1:10000/up > /dev/null
+
+      - name: Check the running site
+        run: sh scripts/smoke.sh http://127.0.0.1:10000 indexable
+
+      # Lighthouse marks a "noindex" page down, so this copy is indexable.
+      - name: Lighthouse
+        run: npx --yes @lhci/cli@0.15 autorun
+
+      - name: Container log
+        if: failure()
+        run: docker logs site || true
+
+      - name: Keep screenshots of failures
+        if: failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: failures
+          path: |
+            tests/Browser/Screenshots
+            .lighthouseci/reports
+          include-hidden-files: true
+          if-no-files-found: ignore
+          retention-days: 3
