@@ -17,3 +17,5 @@ docs
 *.md
 .lighthouseci
 lighthouserc.json
+.claude
+.mcp.json
