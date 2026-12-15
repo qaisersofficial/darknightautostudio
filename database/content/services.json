@@ -1,0 +1,33 @@
+[
+    {
+        "slug": "interior-detailing",
+        "name": "Interior Detailing",
+        "summary": "Deep-cleaned carpets, refreshed surfaces, and carefully restored cabin comfort.",
+        "on_home": true,
+        "children": [
+            { "slug": "seat-shampooing", "name": "Seat Shampooing" },
+            { "slug": "steam-cleaning", "name": "Steam Cleaning" }
+        ]
+    },
+    {
+        "slug": "exterior-detailing",
+        "name": "Exterior Detailing",
+        "summary": "Paint-safe washing, decontamination, and finishing touches for a lasting exterior shine.",
+        "on_home": true,
+        "children": [
+            { "slug": "clay-bar-treatment", "name": "Clay Bar Treatment" },
+            { "slug": "full-body-wash", "name": "Full Body Wash" },
+            { "slug": "wheel-washing", "name": "Wheel Washing" },
+            { "slug": "exhaust-tip-polishing", "name": "Exhaust Tip Polishing" }
+        ]
+    },
+    {
+        "slug": "headlight-polish",
+        "name": "Headlight Polish",
+        "summary": "Restore cloudy headlights for sharper visibility, cleaner style, and safer nighttime driving.",
+        "on_home": true
+    },
+    { "slug": "engine-detailing", "name": "Engine Detailing" },
+    { "slug": "paint-correction", "name": "Paint Correction" },
+    { "slug": "window-tinting", "name": "Window Tinting" }
+]
