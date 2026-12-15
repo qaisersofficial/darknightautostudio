@@ -25,7 +25,7 @@ test('the header, content and footer text line up', function (string $path, int 
     JS);
 
     expect(array_unique($lefts))->toHaveCount(1);
-})->with(['/', '/contact/'])->with(WIDTHS);
+})->with(['/', '/contact/', '/interior-detailing/', '/seat-shampooing/'])->with(WIDTHS);
 
 test('the phone bar shows on phones only', function (int $width, bool $shown) {
     $page = visit('/')->resize($width, 900);

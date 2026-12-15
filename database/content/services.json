@@ -2,32 +2,447 @@
     {
         "slug": "interior-detailing",
         "name": "Interior Detailing",
+        "template": "main",
+        "heading": "Interior Detailing in Winnipeg",
+        "tagline": "A refined interior, down to every detail.",
+        "seo_title": "Interior Car Detailing in Winnipeg | Dark Knight Auto Studio",
+        "description": "Interior car detailing in Winnipeg: deep-cleaned carpets, seats and upholstery, conditioned leather and trim, and a fresher cabin. Ask for a free quote.",
         "summary": "Deep-cleaned carpets, refreshed surfaces, and carefully restored cabin comfort.",
+        "intro": "Restore your vehicle’s cabin with meticulous interior detailing, premium products, and careful attention to every surface.",
+        "duration": "3 to 6 hours, depending on the vehicle’s size and condition",
         "on_home": true,
+        "included": [
+            "Carpets, mats, seats, and upholstery deep-cleaned",
+            "Leather, vinyl, and trim conditioned",
+            "Dashboards, consoles, vents, and doors cleaned by hand",
+            "High-touch surfaces wiped down"
+        ],
+        "features": [
+            { "title": "Deep Clean", "text": "Carpets, mats, seats, and upholstery are deep-cleaned for a fresher cabin." },
+            { "title": "Precision Detail", "text": "Dashboards, consoles, vents, doors, and hard-to-reach areas are cleaned with care." },
+            { "title": "Premium Care", "text": "Leather, vinyl, and trim are conditioned, and a protective finish restores a refined look." }
+        ],
+        "faqs": [
+            { "question": "Which vehicles benefit from interior detailing?", "answer": "Our interior detailing service suits daily drivers, family vehicles, luxury cars, and vehicles needing a thorough refresh." },
+            { "question": "What areas are included in the service?", "answer": "We deep-clean carpets, upholstery, leather, dashboards, consoles, vents, mats, and high-touch surfaces." },
+            { "question": "How long does interior detailing take?", "answer": "Service time depends on vehicle size and condition, typically taking three to six hours." },
+            { "question": "Can detailing remove stains and odours?", "answer": "Yes, professional products and careful techniques help remove stains, odours, dust, and everyday buildup." },
+            { "question": "Should I remove belongings beforehand?", "answer": "Please remove personal belongings before arrival so our team can clean every area efficiently." }
+        ],
+        "whatsapp_messages": {
+            "quote": "Hi, I want to get a quote for Interior Detailing.",
+            "book": "Hi, I want to book Interior Detailing."
+        },
+        "blocks": {
+            "features": { "heading": "How We Refresh Your Interior", "text": "Every surface you touch, sit on, or breathe around gets attention." },
+            "children": { "heading": "Interior Services", "text": "Need one part of the cabin done? Book a single service." },
+            "gallery": { "heading": "Interior Gallery", "text": "A closer look at interiors restored with precision, care, and meticulous attention to detail." },
+            "faq": { "heading": "Interior Detailing FAQ" },
+            "closing": { "heading": "Refresh Your Interior", "text": "Book online or message us on WhatsApp, and we’ll confirm a time that suits you." }
+        },
         "children": [
-            { "slug": "seat-shampooing", "name": "Seat Shampooing" },
-            { "slug": "steam-cleaning", "name": "Steam Cleaning" }
+            {
+                "slug": "seat-shampooing",
+                "name": "Seat Shampooing",
+                "heading": "Car Seat Shampooing and Stain Removal in Winnipeg",
+                "tagline": "Revive your seats, inside and out.",
+                "seo_title": "Car Seat Shampooing in Winnipeg | Dark Knight Auto Studio",
+                "description": "Car seat shampooing in Winnipeg: hot-water extraction lifts stains, dirt, body oils, and trapped odours from fabric seats. Leather is cleaned and conditioned.",
+                "summary": "Hot-water extraction that lifts stains, dirt, and odours from your seats.",
+                "intro": "Deep-extract embedded dirt, stubborn stains, body oils, and trapped odours from your fabric or leather seats to revive your interior.",
+                "included": [
+                    "Hot-water extraction for fabric seats",
+                    "Spot treatment for stains",
+                    "Odour and allergen removal",
+                    "Leather cleaned and conditioned instead of shampooed",
+                    "Drying time of about 2 to 4 hours afterwards"
+                ],
+                "features": [
+                    { "title": "Deep Extraction Shampoo", "text": "Hot-water extraction and professional upholstery cleaners lift deep-seated dirt and grime from the foam padding beneath the fabric." },
+                    { "title": "Specialized Stain Treatment", "text": "Targeted spot removal solutions safely break down coffee spills, ink, food stains, pet marks, and mud without harming your seat fibres." },
+                    { "title": "Odour and Allergen Neutralizing", "text": "Removes trapped allergens, dust mites, smoke smells, and damp odours to leave your cabin smelling fresh and clean." }
+                ],
+                "faqs": [
+                    { "question": "How long do car seats take to dry after shampooing?", "answer": "Depending on humidity and temperature, seats typically take about 2 to 4 hours to dry completely. We use high-powered extractors to remove as much moisture as possible during the process." },
+                    { "question": "Can you remove tough stains like coffee or pet urine?", "answer": "Yes. Our professional stain-removal agents and extraction tools are formulated to break down organic and chemical stains effectively." },
+                    { "question": "Is this service safe for leather seats as well?", "answer": "For leather seats, we use specialized leather cleaners and conditioners instead of hot-water extraction to gently clean, nourish, and protect the hide." }
+                ],
+                "whatsapp_messages": {
+                    "quote": "Hi, I want to get a quote for Seat Shampooing.",
+                    "book": "Hi, I want to book Seat Shampooing service."
+                },
+                "blocks": {
+                    "features": { "heading": "How Seat Shampooing Works" },
+                    "faq": { "heading": "Seat Shampooing FAQ" },
+                    "closing": { "heading": "Ready to Revive Your Car Interior?", "text": "Book online or message our team on WhatsApp to book your seat shampooing." }
+                }
+            },
+            {
+                "slug": "steam-cleaning",
+                "name": "Steam Cleaning",
+                "heading": "Interior Steam Cleaning and Sanitizing in Winnipeg",
+                "tagline": "A deep clean without harsh chemicals.",
+                "seo_title": "Car Interior Steam Cleaning in Winnipeg | Dark Knight Auto Studio",
+                "description": "Car interior steam cleaning in Winnipeg: high-temperature vapour cleans and deodorizes vents, crevices, leather, plastics, carpets, and mats without harsh chemicals.",
+                "summary": "High-temperature vapour that cleans and deodorizes every cabin surface.",
+                "intro": "Use the natural power of high-temperature vapour to sanitize, deodorize, and deep-clean every surface of your car’s interior without harsh chemicals.",
+                "included": [
+                    "Air vents, buttons, cup holders, and tight gaps",
+                    "Leather, vinyl, and dashboard plastics",
+                    "Seatbelts, carpets, and floor mats",
+                    "Odour treatment at the source"
+                ],
+                "features": [
+                    { "title": "Chemical-Free Cleaning", "text": "High-temperature vapour cleans high-touch cabin surfaces without harsh chemicals." },
+                    { "title": "Deep Vent and Crevice Cleaning", "text": "Steam reaches tight gaps, dashboard buttons, cup holders, and air vents where dust, sticky residue, and allergens collect." },
+                    { "title": "Safe on All Surfaces", "text": "Gentle on leather, vinyl, dashboard plastics, seatbelts, carpets, and floor mats, with no sticky residue left behind." }
+                ],
+                "faqs": [
+                    { "question": "Will steam damage my leather or dashboard electronics?", "answer": "No. Handled by professionals, controlled vapour is safe. It cleans delicate dashboard panels and leather without soaking sensitive electronics." },
+                    { "question": "Can steam cleaning remove persistent odours?", "answer": "Yes. Steam breaks down the root cause of bad smells, such as stale food or smoke particles, rather than just masking them." },
+                    { "question": "Is steam cleaning included in standard interior detailing?", "answer": "Yes. Steam cleaning is a core technique in our interior detailing, used to clean complex interior areas." }
+                ],
+                "whatsapp_messages": {
+                    "quote": "Hi, I want to get a quote for Steam Cleaning.",
+                    "book": "Hi, I want to book a Steam Cleaning service."
+                },
+                "blocks": {
+                    "features": { "heading": "How Steam Cleaning Works" },
+                    "faq": { "heading": "Steam Cleaning FAQ" },
+                    "closing": { "heading": "Ready for a Deeply Cleaned Interior?", "text": "Book online or message our team on WhatsApp to book your interior steam cleaning." }
+                }
+            }
         ]
     },
     {
         "slug": "exterior-detailing",
         "name": "Exterior Detailing",
+        "template": "main",
+        "heading": "Exterior Detailing in Winnipeg",
+        "tagline": "Exterior detailing, finished to perfection.",
+        "seo_title": "Exterior Car Detailing in Winnipeg | Dark Knight Auto Studio",
+        "description": "Exterior car detailing in Winnipeg: a careful hand wash, clay decontamination, polishing, and protection against road salt and weather. Ask for a free quote.",
         "summary": "Paint-safe washing, decontamination, and finishing touches for a lasting exterior shine.",
+        "intro": "Restore your vehicle’s shine with meticulous washing, decontamination, polishing, and protection tailored to its finish and built for Canadian roads.",
+        "duration": "3 to 5 hours, depending on the vehicle’s size, condition, and the services chosen",
         "on_home": true,
+        "included": [
+            "Hand wash of paint, trim, wheels, and emblems",
+            "Clay decontamination of the paint",
+            "Polishing",
+            "Protection against water, road grime, and salt"
+        ],
+        "features": [
+            { "title": "Hand Wash", "text": "A careful hand wash removes grime while protecting delicate paint, trim, wheels, and emblems." },
+            { "title": "Paint Decontamination", "text": "Paint-safe clay treatment lifts embedded contaminants, leaving the surface exceptionally smooth." },
+            { "title": "Polish and Protect", "text": "We finish with durable protection that enhances gloss and helps repel Canadian road dirt and weather." }
+        ],
+        "faqs": [
+            { "question": "What does exterior detailing include?", "answer": "We safely hand-wash, decontaminate, polish, protect, and finish your vehicle’s exterior with meticulous attention to detail." },
+            { "question": "How long does detailing take?", "answer": "Most exterior details take three to five hours, depending on vehicle size, condition, and selected services." },
+            { "question": "Can you tailor the service?", "answer": "Yes. We tailor every detail to your vehicle’s paint, finish, condition, and specific protection needs." },
+            { "question": "Does exterior protection improve paint care?", "answer": "Our protection options help repel water, road grime, salt, and environmental contaminants while enhancing gloss." },
+            { "question": "How should I prepare my vehicle?", "answer": "For the best results, remove personal items and mention any scratches, stains, or areas needing special attention." }
+        ],
+        "whatsapp_messages": {
+            "quote": "Hi, I want to get a quote for Exterior Detailing.",
+            "book": "Hi, I want to book Exterior Detailing."
+        },
+        "blocks": {
+            "features": { "heading": "How We Detail Your Exterior", "text": "Three careful stages, from the first rinse to the final layer of protection." },
+            "children": { "heading": "Exterior Services", "text": "Need one part of the exterior done? Book a single service." },
+            "gallery": { "heading": "Exterior Gallery", "text": "Precision exterior care that restores gloss, depth, and lasting protection." },
+            "faq": { "heading": "Exterior Detailing FAQ" },
+            "closing": { "heading": "Bring Back Your Shine", "text": "Book online or message us on WhatsApp, and we’ll confirm a time that suits you." }
+        },
         "children": [
-            { "slug": "clay-bar-treatment", "name": "Clay Bar Treatment" },
-            { "slug": "full-body-wash", "name": "Full Body Wash" },
-            { "slug": "wheel-washing", "name": "Wheel Washing" },
-            { "slug": "exhaust-tip-polishing", "name": "Exhaust Tip Polishing" }
+            {
+                "slug": "clay-bar-treatment",
+                "name": "Clay Bar Treatment",
+                "heading": "Clay Bar Paint Decontamination in Winnipeg",
+                "tagline": "A glass-smooth feel, restored.",
+                "seo_title": "Clay Bar Treatment in Winnipeg | Dark Knight Auto Studio",
+                "description": "Clay bar treatment in Winnipeg: remove tree sap, industrial fallout, brake dust, and rail dust from your paint for a smooth finish ready for wax or sealant.",
+                "summary": "Removes embedded contaminants for a smooth, glossy finish.",
+                "intro": "Remove embedded microscopic contaminants, industrial fallout, and rail dust to restore an ultra-smooth, glass-like feel to your vehicle’s paint.",
+                "included": [
+                    "Removal of tree sap, industrial fallout, brake dust, and asphalt specks",
+                    "Paint-safe lubricant throughout",
+                    "A smooth surface ready for wax or sealant"
+                ],
+                "features": [
+                    { "title": "Deep Surface Decontamination", "text": "Lifts stubborn embedded particles like tree sap, industrial fallout, brake dust, and asphalt specks that standard washing leaves behind." },
+                    { "title": "Glass-Smooth Finish", "text": "Leaves your vehicle’s exterior smooth to the touch, improving clarity and gloss." },
+                    { "title": "Longer-Lasting Protection", "text": "Creates a clean foundation for waxes and sealants to bond tightly and last longer." }
+                ],
+                "faqs": [
+                    { "question": "How do I know if my car needs a clay bar treatment?", "answer": "Run a clean hand or a plastic bag lightly across your washed paint. If it feels rough like fine sandpaper instead of smooth, your car has embedded pollutants and needs a clay treatment." },
+                    { "question": "Does a clay bar damage or scratch the car paint?", "answer": "When performed professionally with specialized lubricants, claying is safe and non-abrasive to your clear coat." },
+                    { "question": "How often should clay bar treatment be done?", "answer": "We typically recommend a full decontamination clay treatment once or twice a year, especially heading into spring after harsh Winnipeg winters." }
+                ],
+                "whatsapp_messages": {
+                    "quote": "Hi, I want to get a quote for Clay Bar Treatment.",
+                    "book": "Hi, I want to book a Clay Bar Treatment."
+                },
+                "blocks": {
+                    "features": { "heading": "Why Clay Bar Treatment Helps" },
+                    "faq": { "heading": "Clay Bar Treatment FAQ" },
+                    "closing": { "heading": "Ready for That Glass-Smooth Feel?", "text": "Book online or message our team on WhatsApp to schedule your paint decontamination." }
+                }
+            },
+            {
+                "slug": "full-body-wash",
+                "name": "Full Body Wash",
+                "heading": "Full Body Hand Wash in Winnipeg",
+                "tagline": "A scratch-free wash for a fresh shine.",
+                "seo_title": "Full Body Car Hand Wash in Winnipeg | Dark Knight Auto Studio",
+                "description": "Full body car hand wash in Winnipeg: foam pre-soak, scratch-free hand wash, wheels and tires, exterior glass, and a streak-free dry in 45 to 60 minutes.",
+                "summary": "A multi-stage hand wash that lifts dirt, grime, and salt safely.",
+                "intro": "A meticulous, scratch-free multi-stage hand wash designed to safely lift dirt, road grime, and salt while protecting your vehicle’s clear coat.",
+                "duration": "45 to 60 minutes",
+                "included": [
+                    "Foam pre-soak and hand wash",
+                    "Wheel faces cleaned and tires dressed",
+                    "Exterior windows cleaned",
+                    "Microfibre and warm-air dry"
+                ],
+                "features": [
+                    { "title": "Foaming Pre-Soak", "text": "Thick pH-neutral snow foam loosens abrasive dirt particles so they slide off safely without scratching your paint." },
+                    { "title": "Wheel and Tire Clean", "text": "Dedicated wheel cleaners break down baked-on brake dust and road grime, followed by a crisp tire dressing." },
+                    { "title": "Streak-Free Dry and Shine", "text": "Dried with plush microfibre towels and warm air blowers to prevent water spots, leaving an immaculate gloss." }
+                ],
+                "faqs": [
+                    { "question": "How is this different from an automated drive-thru car wash?", "answer": "Automated washes use harsh brushes that trap dirt and cause swirl marks. Our hand wash protects your vehicle’s clear coat from scratches and paint damage." },
+                    { "question": "Does the full body wash include cleaning the wheels and glass?", "answer": "Yes. It includes a thorough exterior wash, wheel face cleaning, tire dressing, and exterior window cleaning." },
+                    { "question": "How long does a full body wash take?", "answer": "A professional hand wash typically takes about 45 to 60 minutes." }
+                ],
+                "whatsapp_messages": {
+                    "quote": "Hi, I want to get a quote for a Full Body Wash.",
+                    "book": "Hi, I want to book a Full Body Wash."
+                },
+                "blocks": {
+                    "features": { "heading": "What the Wash Includes" },
+                    "faq": { "heading": "Full Body Wash FAQ" },
+                    "closing": { "heading": "Ready to Give Your Car a Fresh Shine?", "text": "Book online or send us a message on WhatsApp to book your hand wash." }
+                }
+            },
+            {
+                "slug": "wheel-washing",
+                "name": "Wheel Washing",
+                "heading": "Wheel Washing and Brake Dust Removal in Winnipeg",
+                "tagline": "Bring your rims back to a glossy finish.",
+                "seo_title": "Wheel Cleaning and Brake Dust Removal in Winnipeg | Dark Knight Auto Studio",
+                "description": "Wheel washing in Winnipeg: iron fallout and baked-on brake dust removed from barrels, spokes, and calipers, finished with a long-lasting tire dressing.",
+                "summary": "Removes baked-on brake dust and grime from rims and tires.",
+                "intro": "Eliminate stubborn iron fallout, baked-on brake dust, and road grime to bring your rims and tires back to a pristine, glossy finish.",
+                "included": [
+                    "Iron fallout and brake dust removal",
+                    "Barrels, spokes, calipers, and wheel wells cleaned",
+                    "Cleaners matched to your rim finish",
+                    "Tire dressing"
+                ],
+                "features": [
+                    { "title": "Iron Fallout Remover", "text": "Specialized solutions dissolve embedded iron brake dust safely off your wheel barrels and spokes." },
+                    { "title": "Barrel and Caliper Detailing", "text": "Soft-bristled brushes clean deep behind the spokes, brake calipers, and wheel wells where grime hides." },
+                    { "title": "Premium Tire Dressing", "text": "Finished with a dry-to-the-touch, long-lasting tire dressing that gives a rich satin or gloss look without sling." }
+                ],
+                "faqs": [
+                    { "question": "Can you remove baked-on brake dust from older wheels?", "answer": "Yes. Our multi-stage process breaks down even years of stubborn, baked-on brake dust." },
+                    { "question": "Is wheel cleaning safe for custom or matte rims?", "answer": "Yes. We use pH-balanced, wheel-safe cleaners suited to your rim finish, whether chrome, alloy, matte black, or painted." },
+                    { "question": "Is this included in regular detailing packages?", "answer": "Standard wheel cleaning is part of our body washes and details, but a dedicated deep clean of the wheels can also be booked on its own." }
+                ],
+                "whatsapp_messages": {
+                    "quote": "Hi, I want to get a quote for Wheel Washing.",
+                    "book": "Hi, I want to book a Wheel Washing service."
+                },
+                "blocks": {
+                    "features": { "heading": "How We Clean Your Wheels" },
+                    "faq": { "heading": "Wheel Washing FAQ" },
+                    "closing": { "heading": "Ready to Make Your Rims Shine?", "text": "Book online or message our team on WhatsApp to book your wheel cleaning." }
+                }
+            },
+            {
+                "slug": "exhaust-tip-polishing",
+                "name": "Exhaust Tip Polishing",
+                "heading": "Exhaust Tip Polishing in Winnipeg",
+                "tagline": "From blackened to brilliant.",
+                "seo_title": "Exhaust Tip Polishing in Winnipeg | Dark Knight Auto Studio",
+                "description": "Exhaust tip polishing in Winnipeg: carbon and soot removed, chrome and stainless tips polished to a mirror finish, and sealed against salt in 20 to 30 minutes.",
+                "summary": "Carbon-stained exhaust tips polished back to a mirror finish.",
+                "intro": "Transform blackened, carbon-stained exhaust tips back to a brilliant chrome or mirror-like finish that completes your vehicle’s clean look.",
+                "duration": "20 to 30 minutes, or added to any detail",
+                "included": [
+                    "Carbon and soot removed inside and out",
+                    "Metal polish for a mirror finish",
+                    "High-temperature metal sealant"
+                ],
+                "features": [
+                    { "title": "Carbon and Soot Removal", "text": "Safely breaks down baked-on carbon deposits and exhaust soot inside and outside the tips without scratching the finish." },
+                    { "title": "Mirror-Finish Polish", "text": "Specialized metal polishes remove oxidation, rust spots, and haze, restoring a deep metallic reflection." },
+                    { "title": "Protective Metal Sealant", "text": "A high-temperature sealant helps repel future carbon buildup, moisture, and road salt for a longer-lasting shine." }
+                ],
+                "faqs": [
+                    { "question": "Can severely rusted or black exhaust tips be saved?", "answer": "In most cases, yes. Even tips that look completely black or rusted can usually be brought back to a good shine." },
+                    { "question": "Is this service safe for chrome and stainless steel tips?", "answer": "Yes. We use non-scratch formulas made for factory chrome, polished stainless steel, and titanium exhaust tips." },
+                    { "question": "How long does exhaust tip polishing take?", "answer": "Depending on the carbon buildup, it typically takes about 20 to 30 minutes, or it can be added to any detail." }
+                ],
+                "whatsapp_messages": {
+                    "quote": "Hi, I want to get a quote for Exhaust Tip Polishing.",
+                    "book": "Hi, I want to book an Exhaust Tip Polishing service."
+                },
+                "blocks": {
+                    "features": { "heading": "How We Polish Exhaust Tips" },
+                    "faq": { "heading": "Exhaust Tip Polishing FAQ" },
+                    "closing": { "heading": "Ready to Make Your Exhaust Tips Shine?", "text": "Book online or message our team on WhatsApp to book your exhaust tip polishing." }
+                }
+            }
         ]
     },
     {
         "slug": "headlight-polish",
         "name": "Headlight Polish",
+        "template": "main",
+        "heading": "Headlight Polish and Restoration in Winnipeg",
+        "tagline": "Clearer headlights for safer night driving.",
+        "seo_title": "Headlight Restoration in Winnipeg | Dark Knight Auto Studio",
+        "description": "Headlight restoration in Winnipeg: cloudy, yellowed lenses polished clear and protected, for brighter, safer night driving in 1 to 2 hours. Ask for a free quote.",
         "summary": "Restore cloudy headlights for sharper visibility, cleaner style, and safer nighttime driving.",
-        "on_home": true
+        "intro": "Restore cloudy headlights to a clearer, brighter finish for safer nighttime driving and a sharper appearance.",
+        "duration": "1 to 2 hours",
+        "on_home": true,
+        "included": [
+            "Oxidation, haze, and yellowing removed",
+            "Lenses polished to a clear finish",
+            "Protective coating"
+        ],
+        "features": [
+            { "title": "Restore Clarity", "text": "Restore cloudy lenses and bring back a sharper, cleaner appearance." },
+            { "title": "Remove Oxidation", "text": "Remove oxidation, haze, and surface buildup for improved nighttime visibility." },
+            { "title": "Polish and Protect", "text": "Finish with professional polishing and protection built for Canadian driving conditions." }
+        ],
+        "faqs": [
+            { "question": "How long does headlight polishing take?", "answer": "Most headlight polishing appointments take approximately one to two hours." },
+            { "question": "Will polishing improve my headlights’ brightness?", "answer": "Yes, polishing can significantly improve clarity, brightness, and nighttime visibility." },
+            { "question": "What imperfections can headlight polishing remove?", "answer": "We safely remove oxidation, haze, yellowing, and surface imperfections." },
+            { "question": "How long will the polished finish last?", "answer": "Results vary by condition, exposure, maintenance, and how the vehicle is stored." },
+            { "question": "Should I add protective coating afterward?", "answer": "We recommend pairing polishing with protective coating for longer-lasting results." }
+        ],
+        "whatsapp_messages": {
+            "quote": "Hi, I want to get a quote for Headlight Polish.",
+            "book": "Hi, I want to book Headlight Polish."
+        },
+        "blocks": {
+            "features": { "heading": "How We Restore Headlights", "text": "Clarity, brightness, and confidence, restored with professionally polished headlights." },
+            "gallery": { "heading": "Clearer Vision", "text": "Restore clarity, brightness, and confidence with professionally polished headlights." },
+            "faq": { "heading": "Headlight Polish FAQ" },
+            "closing": { "heading": "Book Your Polish", "text": "Book online or message us on WhatsApp, and we’ll confirm a time that suits you." }
+        }
     },
-    { "slug": "engine-detailing", "name": "Engine Detailing" },
-    { "slug": "paint-correction", "name": "Paint Correction" },
-    { "slug": "window-tinting", "name": "Window Tinting" }
+    {
+        "slug": "engine-detailing",
+        "name": "Engine Detailing",
+        "heading": "Engine Bay Detailing in Winnipeg",
+        "tagline": "A clean engine bay, done safely.",
+        "seo_title": "Engine Bay Detailing in Winnipeg | Dark Knight Auto Studio",
+        "description": "Engine bay detailing in Winnipeg: safe degreasing with electronics covered, road salt removed, and plastic and rubber parts dressed, in 45 to 60 minutes.",
+        "summary": "Safely degrease and dress your engine bay.",
+        "intro": "Safely degrease, deep-clean, and dress your engine bay to remove stubborn grime, dust, and fluid residue under the hood.",
+        "duration": "45 to 60 minutes, depending on buildup",
+        "included": [
+            "Sensitive electronics covered",
+            "Degreasing and low-pressure rinse",
+            "Road salt removed",
+            "Hoses, plastic covers, and rubber parts dressed"
+        ],
+        "features": [
+            { "title": "Safe Degreasing and Wash", "text": "Targeted steam and specialized degreasers strip away heavy grease, oil buildup, and road salt without damaging sensitive electronics." },
+            { "title": "Plastic and Rubber Protection", "text": "Hoses, plastic covers, and rubber parts are treated with a premium dressing to help prevent cracking and restore a deep matte finish." },
+            { "title": "Easier Leak Detection", "text": "A clean engine bay makes it easier to spot fluid leaks, worn belts, or mechanical issues early on." }
+        ],
+        "faqs": [
+            { "question": "Is it safe to wash a modern car engine bay?", "answer": "Yes. We use controlled low-pressure rinsing, cover sensitive electronic parts like alternators and fuse boxes, and use specialized steam methods." },
+            { "question": "How long does engine detailing take?", "answer": "A professional engine bay detail typically takes about 45 to 60 minutes, depending on how much buildup is present." },
+            { "question": "How often should I have my engine bay detailed?", "answer": "We recommend an engine detail once or twice a year, especially after winter to clear away corrosive road salt and grime." }
+        ],
+        "whatsapp_messages": {
+            "quote": "Hi, I'm interested in Engine Detailing services for my vehicle.",
+            "book": "Hi, I want to book an Engine Detailing service."
+        },
+        "blocks": {
+            "features": { "heading": "How We Detail Your Engine Bay" },
+            "faq": { "heading": "Engine Detailing FAQ" },
+            "closing": { "heading": "Ready to Clean Up Under the Hood?", "text": "Book online or message our team on WhatsApp to get your engine bay looking its best." }
+        }
+    },
+    {
+        "slug": "paint-correction",
+        "name": "Paint Correction",
+        "heading": "Paint Correction and Repair in Winnipeg",
+        "tagline": "Erase swirls and scratches for a mirror finish.",
+        "seo_title": "Paint Correction in Winnipeg | Dark Knight Auto Studio",
+        "description": "Paint correction in Winnipeg: machine polishing removes swirl marks, light scratches, and oxidation to restore gloss, then protection locks it in.",
+        "summary": "Removes swirls, scratches, and oxidation to restore gloss.",
+        "intro": "Erase swirls, scratches, oxidation, and paint defects to restore a mirror-like, showroom finish to your vehicle’s exterior.",
+        "duration": "1 to 3 days, depending on the vehicle’s size and the paint’s condition",
+        "included": [
+            "Paint inspection",
+            "Multi-stage machine polishing",
+            "Swirl, light scratch, and oxidation removal",
+            "Protective layer to lock in the gloss"
+        ],
+        "features": [
+            { "title": "Swirl and Scratch Removal", "text": "Safely level out clear coat imperfections, spider webbing, and minor surface scratches caused by automated car washes." },
+            { "title": "Deep Gloss Restoration", "text": "Multi-stage paint correction strips away dull oxidation, bringing back depth, clarity, and a mirror reflection." },
+            { "title": "Long-Lasting Shield", "text": "Finished with high-grade protection to lock in your paint’s gloss and guard against harsh Winnipeg weather." }
+        ],
+        "faqs": [
+            { "question": "What is the difference between paint correction and a standard car wash?", "answer": "A wash cleans surface dirt. Paint correction is a careful levelling process using specialized compounds and machine polishers to permanently remove defects from your clear coat." },
+            { "question": "Can all scratches be completely removed?", "answer": "Scratches that catch your fingernail have usually gone through the clear coat into the primer or base coat; these can be greatly reduced, while surface-level clear coat scratches can be removed completely." },
+            { "question": "How long does a paint correction service take?", "answer": "Depending on the size of your vehicle and the severity of the paint defects, professional paint correction typically takes 1 to 3 days." }
+        ],
+        "whatsapp_messages": {
+            "quote": "Hi, I'm interested in Paint Correction services for my vehicle.",
+            "book": "Hi, I want to get a quote for Paint Correction."
+        },
+        "blocks": {
+            "features": { "heading": "How Paint Correction Works" },
+            "faq": { "heading": "Paint Correction FAQ" },
+            "closing": { "heading": "Ready to Restore Your Car’s Gloss?", "text": "Send us a photo of your vehicle’s paint on WhatsApp for a personal assessment, or book online." }
+        }
+    },
+    {
+        "slug": "window-tinting",
+        "name": "Window Tinting",
+        "heading": "Window Tinting in Winnipeg",
+        "tagline": "A refined finish, protection down to every detail.",
+        "seo_title": "Car Window Tinting in Winnipeg | Dark Knight Auto Studio",
+        "description": "Car window tinting in Winnipeg: cooler cabins, less glare, UV protection, and privacy, installed with care in 2 to 4 hours. Ask for a free quote.",
+        "summary": "Privacy, UV protection, and a cooler cabin.",
+        "intro": "Enhance your vehicle’s privacy, block harmful UV rays, and reduce cabin heat with window tinting installed with meticulous precision in Winnipeg.",
+        "duration": "2 to 4 hours, then keep the windows up for 3 to 5 days",
+        "included": [
+            "Film fitted to your vehicle’s windows",
+            "Advice on Manitoba’s tint rules",
+            "Care instructions while the film cures"
+        ],
+        "features": [
+            { "title": "Heat and Glare Control", "text": "Lower interior temperatures during Winnipeg summers and cut down on blinding road glare." },
+            { "title": "UV Protection", "text": "Help protect your skin, and your vehicle’s leather seats, dashboard, and trim, from cracking and fading." },
+            { "title": "Privacy and Style", "text": "Keep valuables out of sight while giving your vehicle a sleek, custom look." }
+        ],
+        "faqs": [
+            { "question": "Is automotive window tinting legal in Manitoba?", "answer": "Yes, window tinting is legal provided it complies with provincial rules on how much light the windows must let through." },
+            { "question": "How long does the installation take?", "answer": "Most complete vehicle tint installations are finished within 2 to 4 hours, depending on the model." },
+            { "question": "How should I care for my new window tint?", "answer": "Avoid rolling down your windows for 3 to 5 days so the film’s adhesive can fully cure." }
+        ],
+        "whatsapp_messages": {
+            "quote": "Hi, I want to get a quote for Window Tinting.",
+            "book": "Hi, I want to book Window Tinting."
+        },
+        "blocks": {
+            "features": { "heading": "Why Tint Your Windows" },
+            "faq": { "heading": "Window Tinting FAQ" },
+            "closing": { "heading": "Ready to Upgrade Your Ride?", "text": "Have questions or want to confirm a time? Book online or chat with our team on WhatsApp." }
+        }
+    }
 ]

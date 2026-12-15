@@ -8,6 +8,18 @@ test('every page shows its content without JavaScript', function (string $path, 
     ['/contact/', '3 Sandpiper Dr'],
     ['/privacy-policy/', 'Information We Collect'],
     ['/accessibility/', 'How We Test'],
+    ['/interior-detailing/', 'Interior Detailing FAQ'],
+    ['/seat-shampooing/', 'Seat Shampooing FAQ'],
+    ['/steam-cleaning/', 'Steam Cleaning FAQ'],
+    ['/exterior-detailing/', 'Exterior Detailing FAQ'],
+    ['/clay-bar-treatment/', 'Clay Bar Treatment FAQ'],
+    ['/full-body-wash/', 'Full Body Wash FAQ'],
+    ['/wheel-washing/', 'Wheel Washing FAQ'],
+    ['/exhaust-tip-polishing/', 'Exhaust Tip Polishing FAQ'],
+    ['/headlight-polish/', 'Headlight Polish FAQ'],
+    ['/engine-detailing/', 'Engine Detailing FAQ'],
+    ['/paint-correction/', 'Paint Correction FAQ'],
+    ['/window-tinting/', 'Window Tinting FAQ'],
 ]);
 
 test('the menu is shown in full without JavaScript', function (int $width) {

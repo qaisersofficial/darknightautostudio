@@ -9,8 +9,15 @@ pest()->extend(TestCase::class)
     ->beforeEach(fn () => $this->seed(ContentSeeder::class))
     ->in('Feature', 'Browser');
 
+/** The 12 service pages, at their WordPress addresses. */
+const SERVICE_PAGES = [
+    '/interior-detailing/', '/seat-shampooing/', '/steam-cleaning/',
+    '/exterior-detailing/', '/clay-bar-treatment/', '/full-body-wash/', '/wheel-washing/', '/exhaust-tip-polishing/',
+    '/headlight-polish/', '/engine-detailing/', '/paint-correction/', '/window-tinting/',
+];
+
 /** Every public page, for the checks that run on all of them. Add each new page here. */
-const PAGES = ['/', '/about/', '/contact/', '/privacy-policy/', '/accessibility/', '/no-such-page/'];
+const PAGES = ['/', '/about/', '/contact/', '/privacy-policy/', '/accessibility/', ...SERVICE_PAGES, '/no-such-page/'];
 
 /** The widths every page is checked at, in CSS pixels. 320 is also 400% zoom. */
 const WIDTHS = [320, 390, 768, 1024, 1440, 1920];
