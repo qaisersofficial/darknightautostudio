@@ -2,9 +2,12 @@
 
 namespace App\Providers;
 
+use App\Models\Service;
+use App\Models\Setting;
 use App\Support\LockTables;
 use Illuminate\Database\Events\MigrationsEnded;
 use Illuminate\Support\Facades\Event;
+use Illuminate\Support\Facades\View;
 use Illuminate\Support\Facades\Vite;
 use Illuminate\Support\ServiceProvider;
 
@@ -28,5 +31,11 @@ class AppServiceProvider extends ServiceProvider
         Vite::createAssetPathsUsing(fn (string $path): string => '/'.$path);
 
         Event::listen(MigrationsEnded::class, LockTables::class);
+
+        // Every page shows the business details and the services menu. Both are
+        // cached, so the "not found" page doesn't wake the database.
+        View::composer('components.layout', function (\Illuminate\View\View $view): void {
+            $view->with(['settings' => Setting::current(), 'menu' => Service::menu()]);
+        });
     }
 }
