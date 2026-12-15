@@ -4,24 +4,47 @@ test('there is no sideways scrolling', function (string $path, int $width) {
     $page = visit($path)->resize($width, 900);
 
     expect($page->script('document.documentElement.scrollWidth - document.documentElement.clientWidth'))->toBe(0);
-})->with(['/', '/no-such-page/'])->with(WIDTHS);
+})->with(PAGES)->with(WIDTHS);
 
-test('the header, content and footer text line up', function (int $width) {
+test('there is no sideways scrolling with the menus open', function (int $width) {
     $page = visit('/')->resize($width, 900);
 
+    if ($width < 1024) {
+        $page->click('[data-menu-toggle]');
+    }
+    $page->click('[data-dropdown] > summary');
+
+    expect($page->script('document.documentElement.scrollWidth - document.documentElement.clientWidth'))->toBe(0);
+})->with(WIDTHS);
+
+test('the header, content and footer text line up', function (string $path, int $width) {
+    $page = visit($path)->resize($width, 900);
+
     $lefts = $page->script(<<<'JS'
-        () => ['header p', 'main h1', 'footer p'].map((selector) => document.querySelector(selector).getBoundingClientRect().left)
+        () => ['header [data-brand]', 'main h1', 'footer [data-brand]'].map((selector) => Math.round(document.querySelector(selector).getBoundingClientRect().left))
     JS);
 
     expect(array_unique($lefts))->toHaveCount(1);
-})->with(WIDTHS);
+})->with(['/', '/contact/'])->with(WIDTHS);
 
+test('the phone bar shows on phones only', function (int $width, bool $shown) {
+    $page = visit('/')->resize($width, 900);
+
+    expect($page->script("document.querySelector('[aria-label=\"Quick contact\"]').checkVisibility()"))->toBe($shown);
+})->with([[390, true], [768, false]]);
+
+// Links inside running text are exempt in WCAG 2.5.8, so text written in the
+// admin (".prose") is left out.
 test('links and buttons are at least 44 by 44 pixels', function (string $path) {
     $page = visit($path)->resize(320, 900);
 
+    $page->click('[data-menu-toggle]');
+    $page->click('[data-dropdown] > summary');
+
     $small = $page->script(<<<'JS'
         () => [...document.querySelectorAll('a, button, input, select, textarea, summary')]
-            .filter((element) => !element.closest('.sr-only') && !element.classList.contains('sr-only'))
+            .filter((element) => element.checkVisibility())
+            .filter((element) => !element.closest('.sr-only, .prose') && !element.classList.contains('sr-only'))
             .filter((element) => {
                 const box = element.getBoundingClientRect();
                 return box.width < 44 || box.height < 44;
@@ -30,4 +53,4 @@ test('links and buttons are at least 44 by 44 pixels', function (string $path) {
     JS);
 
     expect($small)->toBe([]);
-})->with(['/', '/no-such-page/']);
+})->with(PAGES);

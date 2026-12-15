@@ -1,0 +1,95 @@
+[
+    {
+        "slug": "home",
+        "heading": "Car Detailing in Winnipeg",
+        "seo_title": "Car Detailing in Winnipeg | Dark Knight Auto Studio",
+        "description": "Interior, exterior and headlight detailing in Winnipeg. Book Dark Knight Auto Studio online, by phone or on WhatsApp.",
+        "lead": "Precision detailing for vehicles that deserve a flawless finish, inside and out.",
+        "blocks": {
+            "hero": {
+                "tagline": "Bring Back the Brilliance",
+                "primary": "Book Now",
+                "secondary": "View Services"
+            },
+            "reviews": {
+                "eyebrow": "Customer Reviews",
+                "heading": "Our Customers Love the Results",
+                "text": "Don’t just take our word for it. See why customers trust Dark Knight Auto Studio for professional car detailing in Winnipeg.",
+                "link": "Read all our reviews on Google"
+            },
+            "services": {
+                "heading": "Our Services",
+                "text": "From a deep-cleaned cabin to clear headlights, every service is done by hand with care."
+            },
+            "work": {
+                "eyebrow": "Our Recent Work",
+                "heading": "See Our Work in Action",
+                "text": "Take a look at some of our recent work in Winnipeg. Follow Dark Knight Auto Studio on Instagram to see more.",
+                "link": "Follow us on Instagram"
+            },
+            "cta": {
+                "heading": "Restore Your Ride",
+                "text": "Give your vehicle the refined finish, careful attention, and premium treatment it deserves.",
+                "button": "Book Now"
+            }
+        }
+    },
+    {
+        "slug": "about",
+        "heading": "About Our Car Detailing Studio in Winnipeg",
+        "seo_title": "About Our Car Detailing Studio in Winnipeg | Dark Knight Auto Studio",
+        "description": "Dark Knight Auto Studio is a car detailing studio in Winnipeg. Careful hands-on work, premium products and a finish we’re proud of.",
+        "lead": "At Dark Knight Auto Studio, meticulous interior and exterior detailing restores your vehicle’s finish, comfort, and confidence through careful work and premium standards.",
+        "body": "## Our Background\n\nAt Dark Knight Auto Studio, every vehicle receives careful, hands-on attention, premium products, and a finish that reflects genuine pride in our craft.\n\n## Refined Results\n\nProfessional detailing, tailored for Canadian roads and discerning owners.\n\n## Quality, Every Time\n\nCareful workmanship, premium products, and service tailored to Canadian driving conditions.",
+        "blocks": {
+            "services": {
+                "heading": "Built on Care",
+                "text": "Three services most of our customers start with."
+            },
+            "cta": {
+                "heading": "Detailing With Purpose",
+                "text": "Tell us about your vehicle and we’ll suggest the right service.",
+                "button": "Book Now"
+            }
+        }
+    },
+    {
+        "slug": "contact",
+        "heading": "Contact Our Car Detailing Studio in Winnipeg",
+        "seo_title": "Contact Us | Car Detailing in Winnipeg | Dark Knight Auto Studio",
+        "description": "Call, text, WhatsApp or email Dark Knight Auto Studio for quotes and bookings. Find us at 3 Sandpiper Dr, Winnipeg.",
+        "lead": "Reach out for quotes, bookings, or trusted vehicle advice.",
+        "blocks": {
+            "contact": {
+                "heading": "Let’s Talk Details"
+            },
+            "location": {
+                "heading": "Our Location",
+                "text": "Find our studio in Winnipeg and bring your vehicle.",
+                "link": "Get directions in Google Maps"
+            },
+            "hours": {
+                "heading": "Hours"
+            },
+            "social": {
+                "heading": "Follow Us"
+            }
+        }
+    },
+    {
+        "slug": "privacy-policy",
+        "heading": "Privacy Policy",
+        "seo_title": "Privacy Policy | Dark Knight Auto Studio",
+        "description": "How Dark Knight Auto Studio collects, uses and protects the personal information you give us.",
+        "lead": "At Dark Knight Auto Studio, we value your privacy. This policy explains what information we collect and how we use it. Last updated December 15, 2026.",
+        "body": "## Information We Collect\n\nWe only collect personal information when you fill out a form on our website or contact us:\n\n- Your name, phone number and email address\n- How you prefer us to contact you\n- Vehicle details (year, make and model)\n- The service you ask about, your preferred date and time, and any message you write\n\nLike every website, our server briefly records basic technical details of each visit, such as your IP address and browser type, to keep the site secure and working.\n\n## How We Use Your Information\n\nWe use your information to:\n\n- Schedule detailing appointments and give quotes\n- Reply to your questions and send booking confirmations\n- Improve our website and services\n\n## Cookies\n\nOur public pages set no cookies.\n\n## Where Your Information Is Kept\n\nOur website and its database are hosted by service providers in the United States, so your information may be stored and processed there. We use them only to run this website and to send you emails about your request.\n\n## Sharing Your Information\n\nWe do not sell or trade your personal information. We share it only with the service providers that run our website and email, and only for the purposes above.\n\n## Your Choices\n\nYou can ask to see, correct or delete the personal information we hold about you, and you can withdraw your consent at any time, by contacting us.\n\n## Contact Us\n\nIf you have any questions about this policy, call us at +1 (431) 688-9189 or email info@darkknightautostudio.ca."
+    },
+    {
+        "slug": "accessibility",
+        "heading": "Accessibility Statement",
+        "seo_title": "Accessibility Statement | Dark Knight Auto Studio",
+        "description": "How Dark Knight Auto Studio makes its website usable for everyone, what we test, and how to ask for help or another format.",
+        "lead": "We want everyone to be able to find our services, contact us and book, including people who use assistive technology.",
+        "body": "## Our Goal\n\nThis website aims to meet the Web Content Accessibility Guidelines (WCAG) 2.2 at level AA. That is more than The Accessibility for Manitobans Act asks of businesses today.\n\n## What We Do\n\n- Every page works with a keyboard alone, with a clear focus outline.\n- Every page works without JavaScript and at up to 400% zoom, on phones, tablets and computers.\n- Text and buttons use colours with enough contrast, and nothing relies on colour alone.\n- Every page has one main heading, headings in order, and a link to skip to the main content.\n- Nothing on the site moves, flashes or has a time limit.\n\n## How We Test\n\nEvery change to the website is checked automatically for accessibility problems at phone and computer sizes before it can go live. Before launch, each page is also checked by hand, with screen readers and with a keyboard alone.\n\n## Known Limits\n\nContent we embed from other companies, such as Google Maps, is controlled by them. Where we use it, we also give the same information as text and a plain link.\n\n## Ask for Another Format or Tell Us About a Problem\n\nIf something on this website is hard to use, or you need information in another format, please tell us. Call or text +1 (431) 688-9189, message us on WhatsApp, or email info@darkknightautostudio.ca. We will reply as soon as we can and keep a record of what we did."
+    }
+]

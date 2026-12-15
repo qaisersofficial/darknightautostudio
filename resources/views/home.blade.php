@@ -1,31 +1,68 @@
-<x-layout
-    title="Car Detailing in Winnipeg | Dark Knight Auto Studio"
-    description="Interior, exterior and headlight detailing in Winnipeg. Call or email Dark Knight Auto Studio to ask about your vehicle."
->
-    <h1 class="text-3xl font-bold sm:text-5xl">Car detailing in Winnipeg</h1>
+@php use App\Support\Link; @endphp
+<x-layout :title="$page->seo_title" :description="$page->description">
+    <section class="on-dark bg-ink bg-[radial-gradient(ellipse_at_top_right,_#3c1a11_0%,_transparent_60%)] px-4 py-16 text-white sm:py-24" aria-labelledby="page-heading">
+        <div class="container-content">
+            <h1 id="page-heading">
+                <span class="eyebrow block font-sans">{{ $page->heading }}</span><span class="sr-only">: </span>
+                <span class="mt-3 block text-[1.9rem] sm:text-5xl lg:text-6xl">{{ $page->block('hero.tagline') }}</span>
+            </h1>
+            <p class="mt-5 max-w-2xl text-lg">{{ $page->lead }}</p>
+            <div class="mt-8 flex flex-wrap gap-4">
+                <a class="button button-primary" href="{{ Link::to('book-now') }}">{{ $page->block('hero.primary') }}</a>
+                <a class="button button-outline" href="#services">{{ $page->block('hero.secondary') }}</a>
+            </div>
+        </div>
+    </section>
 
-    <p class="mt-4 max-w-prose">Our new website is being built. To ask about your vehicle, call or email us.</p>
+    @if ($reviews->isNotEmpty())
+        <section class="on-dark bg-night px-4 py-16 text-white" aria-labelledby="reviews-heading">
+            <div class="container-content">
+                <p class="eyebrow">{{ $page->block('reviews.eyebrow') }}</p>
+                <h2 id="reviews-heading" class="mt-2 text-3xl sm:text-4xl">{{ $page->block('reviews.heading') }}</h2>
+                <p class="mt-4 max-w-2xl">{{ $page->block('reviews.text') }}</p>
 
-    <h2 class="mt-10 text-2xl font-bold">Contact us</h2>
+                <ul class="mt-8 grid gap-6 md:grid-cols-3">
+                    @foreach ($reviews as $review)
+                        <li>
+                            <figure class="flex h-full flex-col rounded-image border border-white/15 bg-card p-6">
+                                <blockquote class="grow text-lg">
+                                    <p>“{{ $review->body }}”</p>
+                                </blockquote>
+                                <figcaption class="mt-4 font-bold text-rust-light">{{ $review->author }}</figcaption>
+                            </figure>
+                        </li>
+                    @endforeach
+                </ul>
 
-    <ul class="mt-3">
-        <li>
-            <a class="inline-flex min-h-11 items-center text-rust underline" href="tel:{{ $settings->phoneDigits() }}">
-                Call {{ $settings->phone }}
-            </a>
-        </li>
-        <li>
-            {{-- Stops Cloudflare hiding the address from visitors without JavaScript. --}}
-            <!--email_off-->
-            <a class="inline-flex min-h-11 items-center break-all text-rust underline" href="mailto:{{ $settings->email }}">
-                {{ $settings->email }}
-            </a>
-            <!--/email_off-->
-        </li>
-    </ul>
+                @if ($settings->reviews_url)
+                    <p class="mt-8">
+                        <a class="button button-outline" href="{{ $settings->reviews_url }}">{{ $page->block('reviews.link') }}</a>
+                    </p>
+                @endif
+            </div>
+        </section>
+    @endif
 
-    <address class="mt-3 not-italic">
-        {{ $settings->street }}<br>
-        {{ $settings->city }}, {{ $settings->province }} {{ $settings->postal_code }}
-    </address>
+    <section id="services" class="px-4 py-16" aria-labelledby="services-heading">
+        <div class="container-content">
+            <h2 id="services-heading" class="text-3xl sm:text-4xl">{{ $page->block('services.heading') }}</h2>
+            <p class="mt-4 max-w-2xl">{{ $page->block('services.text') }}</p>
+            <x-service-cards :services="$services" />
+        </div>
+    </section>
+
+    @if ($settings->instagram_url)
+        <section class="on-dark bg-night px-4 py-16 text-white" aria-labelledby="work-heading">
+            <div class="container-content">
+                <p class="eyebrow">{{ $page->block('work.eyebrow') }}</p>
+                <h2 id="work-heading" class="mt-2 text-3xl sm:text-4xl">{{ $page->block('work.heading') }}</h2>
+                <p class="mt-4 max-w-2xl">{{ $page->block('work.text') }}</p>
+                <p class="mt-8">
+                    <a class="button button-outline" href="{{ $settings->instagram_url }}">{{ $page->block('work.link') }}</a>
+                </p>
+            </div>
+        </section>
+    @endif
+
+    <x-call-to-action :page="$page" />
 </x-layout>

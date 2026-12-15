@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Middleware\AddTrailingSlash;
 use App\Http\Middleware\CachePublicPage;
 use App\Http\Middleware\NoIndex;
 use Illuminate\Foundation\Application;
@@ -28,6 +29,7 @@ return Application::configure(basePath: dirname(__DIR__))
         $middleware->append(NoIndex::class);
 
         $middleware->group('site', [
+            AddTrailingSlash::class,
             SubstituteBindings::class,
             CachePublicPage::class,
         ]);

@@ -5,5 +5,13 @@
     "street": "3 Sandpiper Dr",
     "city": "Winnipeg",
     "province": "MB",
-    "postal_code": "R3T 5E6"
+    "postal_code": "R3T 5E6",
+    "whatsapp_number": "14316889189",
+    "whatsapp_message": "Hello Dark Knight Auto Studio, I want to book a service",
+    "hours": "Please call or message us to arrange a time.",
+    "map_url": "https://www.google.com/maps/search/?api=1&query=49.775887,-97.1669803",
+    "reviews_url": "https://www.google.com/maps/place/Dark+Knight+Auto+Studio/@49.775887,-97.1669803,17z/data=!4m8!3m7!1s0xa551a40f0ec1dd7:0x1110a11a66e0f76!8m2!3d49.775887!4d-97.1669803!9m1!1b1!16s%2Fg%2F11z7n08r0s!18m1!1e1",
+    "facebook_url": "https://www.facebook.com/people/Dark-Knight-Auto-Studio/61589925969259/",
+    "instagram_url": "https://www.instagram.com/dark_knight_detail/",
+    "tiktok_url": "https://www.tiktok.com/@dark.knight.studi"
 }

@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Models\Concerns\ClearsPageCache;
 use App\Support\PageCache;
 use Illuminate\Database\Eloquent\Model;
 
@@ -15,16 +16,20 @@ use Illuminate\Database\Eloquent\Model;
  * @property string $city
  * @property string $province
  * @property string $postal_code
+ * @property string|null $whatsapp_number digits only, with the country code
+ * @property string|null $whatsapp_message the message a WhatsApp link starts with
+ * @property string|null $hours
+ * @property string|null $map_url
+ * @property string|null $reviews_url
+ * @property string|null $facebook_url
+ * @property string|null $instagram_url
+ * @property string|null $tiktok_url
  */
 class Setting extends Model
 {
-    protected $guarded = ['id'];
+    use ClearsPageCache;
 
-    protected static function booted(): void
-    {
-        static::saved(fn () => PageCache::clear());
-        static::deleted(fn () => PageCache::clear());
-    }
+    protected $guarded = ['id'];
 
     /** Cached, so that pages such as "not found" don't wake the database. */
     public static function current(): self
@@ -41,5 +46,28 @@ class Setting extends Model
     public function phoneDigits(): string
     {
         return (string) preg_replace('/[^0-9+]/', '', $this->phone);
+    }
+
+    /** A WhatsApp chat link, with the message given or the default one filled in. */
+    public function whatsappUrl(?string $message = null): ?string
+    {
+        if (blank($this->whatsapp_number)) {
+            return null;
+        }
+
+        $url = 'https://wa.me/'.preg_replace('/\D/', '', $this->whatsapp_number);
+        $message ??= $this->whatsapp_message;
+
+        return filled($message) ? $url.'?text='.rawurlencode($message) : $url;
+    }
+
+    /** @return array<string, string> network name => profile address, for the ones that are set */
+    public function socialLinks(): array
+    {
+        return array_filter([
+            'Facebook' => $this->facebook_url,
+            'Instagram' => $this->instagram_url,
+            'TikTok' => $this->tiktok_url,
+        ], fn (?string $url): bool => filled($url));
     }
 }
