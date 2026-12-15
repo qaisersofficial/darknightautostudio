@@ -113,6 +113,16 @@
         }
     }
 
+    /* Near-black on WhatsApp green: white on green is too faint to read. */
+    .button-whatsapp {
+        background-color: var(--color-whatsapp);
+        color: var(--color-ink);
+
+        &:hover {
+            background-color: #ffffff;
+        }
+    }
+
     .eyebrow {
         font-size: 0.875rem;
         font-weight: 700;
