@@ -1,0 +1,19 @@
+@import 'tailwindcss';
+
+@source '../**/*.blade.php';
+
+/* Colours measured from the live site. Only use the pairs that docs/LIVE-SITE.md
+   marks as readable. */
+@theme {
+    --color-rust: #bc5234;
+    --color-brown: #3c1a11;
+    --color-ink: #0d141a;
+    --color-paper: #fdfdfd;
+    --container-content: 71.25rem;
+}
+
+/* A focus ring that shows on both light and dark backgrounds. */
+:focus-visible {
+    outline: 3px solid currentColor;
+    outline-offset: 2px;
+}

@@ -1,0 +1,42 @@
+# Render reads this file to create the service. Free plan only: no add-ons.
+services:
+  - type: web
+    name: darkknightautostudio
+    runtime: docker
+    plan: free
+    region: ohio
+    branch: Master
+    healthCheckPath: /up
+    # Deploy only after the GitHub checks pass.
+    autoDeployTrigger: checksPass
+    envVars:
+      - key: APP_NAME
+        value: Dark Knight Auto Studio
+      - key: APP_ENV
+        value: production
+      - key: APP_DEBUG
+        value: "false"
+      # Stays false until launch day.
+      - key: SITE_INDEXABLE
+        value: "false"
+      - key: LOG_CHANNEL
+        value: stderr
+      - key: LOG_LEVEL
+        value: info
+      - key: DB_CONNECTION
+        value: pgsql
+      - key: DB_SSLMODE
+        value: require
+      - key: CACHE_STORE
+        value: file
+      - key: SESSION_DRIVER
+        value: database
+      - key: SESSION_SECURE_COOKIE
+        value: "true"
+      - key: QUEUE_CONNECTION
+        value: sync
+      # Secrets: typed into Render's dashboard, never committed.
+      - key: APP_KEY
+        sync: false
+      - key: DB_URL
+        sync: false

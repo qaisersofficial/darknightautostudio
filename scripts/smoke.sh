@@ -1,0 +1,40 @@
+#!/bin/sh
+# Checks a running copy of the site from outside.
+# Usage: scripts/smoke.sh <url> [noindex|indexable]
+set -u
+
+base="${1:?Usage: scripts/smoke.sh <url> [noindex|indexable]}"
+base="${base%/}"
+mode="${2:-noindex}"
+failed=0
+
+fail() {
+    echo "FAIL $1"
+    failed=1
+}
+
+check() {
+    path="$1"
+    want="$2"
+    headers=$(curl -sS -o /dev/null -D - --max-time 90 "$base$path" | tr -d '\r')
+    status=$(printf '%s\n' "$headers" | awk 'toupper($1) ~ /^HTTP/ { code = $2 } END { print code }')
+
+    [ "$status" = "$want" ] || fail "$path answered '$status', expected $want"
+
+    if printf '%s\n' "$headers" | grep -qi '^set-cookie:'; then
+        fail "$path sets a cookie"
+    fi
+
+    if printf '%s\n' "$headers" | grep -qi '^x-robots-tag:.*noindex'; then
+        [ "$mode" = noindex ] || fail "$path still says noindex"
+    else
+        [ "$mode" = indexable ] || fail "$path is missing noindex"
+    fi
+}
+
+check / 200
+check /up 200
+check /no-such-page/ 404
+
+[ "$failed" -eq 0 ] && echo "All checks passed for $base"
+exit "$failed"
