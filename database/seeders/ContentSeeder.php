@@ -31,6 +31,8 @@ class ContentSeeder extends Seeder
             foreach ($this->content('services') as $order => $service) {
                 $this->createService($service, $order);
             }
+        } else {
+            $this->fillServicePages($this->content('services'));
         }
 
         if (Review::query()->doesntExist()) {
@@ -50,6 +52,25 @@ class ContentSeeder extends Seeder
 
         foreach ($children as $childOrder => $child) {
             $this->createService($child, $childOrder, $created);
+        }
+    }
+
+    /**
+     * Services created before their pages had text get it now. A service that
+     * already has a heading is left alone, so admin edits are never overwritten.
+     *
+     * @param  array<mixed>  $services
+     */
+    private function fillServicePages(array $services): void
+    {
+        foreach ($services as $service) {
+            $children = $service['children'] ?? [];
+            unset($service['children'], $service['on_home'], $service['name']);
+
+            $existing = Service::query()->where('slug', $service['slug'])->whereNull('heading')->first();
+            $existing?->update(['summary' => $existing->summary ?? $service['summary'] ?? null] + $service);
+
+            $this->fillServicePages($children);
         }
     }
 
