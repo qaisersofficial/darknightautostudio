@@ -1,6 +1,6 @@
 # The current WordPress site: reference
 
-Captured from <https://darkknightautostudio.ca/> on December 13, 2026, so nobody has to crawl it again. Use it for wording, contact details and design values. The plan is in [PLAN.md](PLAN.md).
+Captured from <https://darkknightautostudio.ca/> on December 13, 2026, so nobody has to crawl it again. Use it for wording, contact details and design values. The plan is kept outside the repository.
 
 The page text is word for word, mistakes included. Fix the faults listed below when building; don't copy them.
 

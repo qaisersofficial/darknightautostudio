@@ -24,3 +24,11 @@ Homestead.yaml
 Thumbs.db
 /.lighthouseci
 /tests/Browser/Screenshots
+
+# Local only: AI agent files and the private project plan
+/.claude/
+/CLAUDE.md
+/AGENTS.md
+/.mcp.json
+/skills-lock.json
+/docs/PLAN.md
