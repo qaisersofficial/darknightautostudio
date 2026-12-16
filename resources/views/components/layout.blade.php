@@ -1,4 +1,4 @@
-@props(['title', 'description' => null])
+@props(['title', 'description' => null, 'noindex' => false])
 <!DOCTYPE html>
 <html lang="en-CA">
 <head>
@@ -8,9 +8,9 @@
     @if ($description)
         <meta name="description" content="{{ $description }}">
     @endif
-    @unless (config('site.indexable'))
+    @if ($noindex || ! config('site.indexable'))
         <meta name="robots" content="noindex, nofollow">
-    @endunless
+    @endif
     {{-- Lets the stylesheet hide things only when the script can show them again. --}}
     <script>document.documentElement.classList.add('js')</script>
     @vite(['resources/css/app.css', 'resources/js/app.js'])

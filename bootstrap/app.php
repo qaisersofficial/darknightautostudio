@@ -3,6 +3,7 @@
 use App\Http\Middleware\AddTrailingSlash;
 use App\Http\Middleware\CachePublicPage;
 use App\Http\Middleware\NoIndex;
+use App\Http\Middleware\RejectCrossSitePosts;
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
 use Illuminate\Foundation\Configuration\Middleware;
@@ -30,6 +31,7 @@ return Application::configure(basePath: dirname(__DIR__))
 
         $middleware->group('site', [
             AddTrailingSlash::class,
+            RejectCrossSitePosts::class,
             SubstituteBindings::class,
             CachePublicPage::class,
         ]);
