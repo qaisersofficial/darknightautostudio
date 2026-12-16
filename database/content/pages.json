@@ -91,5 +91,222 @@
         "description": "How Dark Knight Auto Studio makes its website usable for everyone, what we test, and how to ask for help or another format.",
         "lead": "We want everyone to be able to find our services, contact us and book, including people who use assistive technology.",
         "body": "## Our Goal\n\nThis website aims to meet the Web Content Accessibility Guidelines (WCAG) 2.2 at level AA. That is more than The Accessibility for Manitobans Act asks of businesses today.\n\n## What We Do\n\n- Every page works with a keyboard alone, with a clear focus outline.\n- Every page works without JavaScript and at up to 400% zoom, on phones, tablets and computers.\n- Text and buttons use colours with enough contrast, and nothing relies on colour alone.\n- Every page has one main heading, headings in order, and a link to skip to the main content.\n- Nothing on the site moves, flashes or has a time limit.\n\n## How We Test\n\nEvery change to the website is checked automatically for accessibility problems at phone and computer sizes before it can go live. Before launch, each page is also checked by hand, with screen readers and with a keyboard alone.\n\n## Known Limits\n\nContent we embed from other companies, such as Google Maps, is controlled by them. Where we use it, we also give the same information as text and a plain link.\n\n## Ask for Another Format or Tell Us About a Problem\n\nIf something on this website is hard to use, or you need information in another format, please tell us. Call or text +1 (431) 688-9189, message us on WhatsApp, or email info@darkknightautostudio.ca. We will reply as soon as we can and keep a record of what we did."
+    },
+    {
+        "slug": "book-now",
+        "heading": "Book Car Detailing in Winnipeg",
+        "seo_title": "Book Car Detailing in Winnipeg | Dark Knight Auto Studio",
+        "description": "Request a car detailing appointment in Winnipeg online. Choose a service and a day, and Dark Knight Auto Studio will reply to confirm a time.",
+        "lead": "Tell us what your vehicle needs and which day suits you. We’ll reply to confirm a time or suggest another one. The form takes about a minute.",
+        "blocks": {
+            "form": {
+                "heading": "Book Your Detail",
+                "required_note": "Every question needs an answer unless it says “optional”.",
+                "about_you": "About you",
+                "visit": "Your visit",
+                "vehicle": "Your vehicle (optional)",
+                "submit": "Send booking request",
+                "sending": "Sending your request…"
+            },
+            "other": {
+                "heading": "Prefer to talk?",
+                "text": "Call, text or message us on WhatsApp, and we’ll book you in the same way.",
+                "call": "Call or text :phone",
+                "whatsapp": "Message us on WhatsApp"
+            },
+            "fields": {
+                "name": {
+                    "label": "Your name"
+                },
+                "email": {
+                    "label": "Email address",
+                    "hint": "We’ll send a copy of your request here."
+                },
+                "contact_method": {
+                    "label": "How should we contact you?"
+                },
+                "phone": {
+                    "label": "Phone number",
+                    "hint": "Needed unless you chose email. For example 204 555 0100."
+                },
+                "service": {
+                    "label": "Service",
+                    "placeholder": "Choose a service",
+                    "not_sure": "Not sure yet, please advise"
+                },
+                "preferred_date": {
+                    "label": "Preferred day",
+                    "hint": "Any day from today up to 90 days ahead."
+                },
+                "preferred_time": {
+                    "label": "Preferred time of day"
+                },
+                "vehicle_year": {
+                    "label": "Year (optional)",
+                    "hint": "For example 2019."
+                },
+                "vehicle_make": {
+                    "label": "Make (optional)",
+                    "hint": "For example Toyota."
+                },
+                "vehicle_model": {
+                    "label": "Model (optional)",
+                    "hint": "For example RAV4."
+                },
+                "message": {
+                    "label": "Anything else we should know? (optional)",
+                    "hint": "For example stains, smells, scratches or a question."
+                },
+                "consent": {
+                    "label": "I agree that Dark Knight Auto Studio may use these details to reply to my request, as described in the privacy policy. I can withdraw my consent at any time.",
+                    "link": "Read our privacy policy"
+                }
+            },
+            "contact_methods": {
+                "email": "Email",
+                "text": "Text message",
+                "whatsapp": "WhatsApp",
+                "call": "Phone call"
+            },
+            "times": {
+                "morning": "Morning",
+                "afternoon": "Afternoon",
+                "evening": "Evening",
+                "flexible": "Any time"
+            },
+            "errors": {
+                "summary": "There is a problem with your request",
+                "summary_text": "Fix the answers listed here, then send the request again. Everything you typed is still in the form.",
+                "prefix": "Error:",
+                "name": {
+                    "required": "Enter your name.",
+                    "max": "Enter a name of 100 characters or fewer."
+                },
+                "email": {
+                    "required": "Enter your email address.",
+                    "email": "Enter an email address like name@example.com.",
+                    "max": "Enter an email address of 254 characters or fewer."
+                },
+                "contact_method": {
+                    "required": "Choose how we should contact you.",
+                    "in": "Choose how we should contact you."
+                },
+                "phone": {
+                    "required_unless": "Enter a phone number, or choose email as the way to contact you.",
+                    "regex": "Enter a phone number with 10 to 15 digits, like 204 555 0100.",
+                    "max": "Enter a phone number with 10 to 15 digits, like 204 555 0100."
+                },
+                "service": {
+                    "required": "Choose a service, or choose “Not sure yet”.",
+                    "in": "Choose a service, or choose “Not sure yet”."
+                },
+                "preferred_date": {
+                    "required": "Enter the day you’d like to come in.",
+                    "date_format": "Enter a real date, for example 2027-01-15.",
+                    "after_or_equal": "Choose a day from today onwards.",
+                    "before_or_equal": "Choose a day within the next 90 days."
+                },
+                "preferred_time": {
+                    "required": "Choose a time of day, or choose “Any time”.",
+                    "in": "Choose a time of day, or choose “Any time”."
+                },
+                "vehicle_year": {
+                    "digits": "Enter the year as 4 digits, like 2019.",
+                    "between": "Enter a year between 1900 and next year."
+                },
+                "vehicle_make": {
+                    "max": "Enter a make of 60 characters or fewer."
+                },
+                "vehicle_model": {
+                    "max": "Enter a model of 60 characters or fewer."
+                },
+                "message": {
+                    "max": "Shorten your message to 2,000 characters or fewer."
+                },
+                "consent": {
+                    "accepted": "Tick the box to agree, so we can use your details to reply."
+                },
+                "form": {
+                    "trap": "We couldn’t send your request. Please call, text or message us on WhatsApp instead.",
+                    "too_many": "Too many requests have come from your connection. Please wait :minutes minutes and try again, or call, text or message us."
+                }
+            },
+            "request": {
+                "seo_title": "Your Booking Request | Dark Knight Auto Studio",
+                "description": "Your private booking request page.",
+                "heading": "Booking request :reference",
+                "sent_heading": "Thank you, we’ve received your request",
+                "sent_text": "We’ll reply by :method to confirm a time or suggest another day.",
+                "emailed_text": "A copy is on its way to :email.",
+                "private": "This page is private to you. Keep the link from your email to check your request later.",
+                "status": "Status",
+                "statuses": {
+                    "new": "Waiting for us to confirm",
+                    "confirmed": "Confirmed",
+                    "declined": "We can’t take this booking",
+                    "completed": "Completed",
+                    "no_show": "Missed appointment",
+                    "cancelled": "Cancelled"
+                },
+                "confirmed_for": "Booked for :time.",
+                "details": "Your request",
+                "labels": {
+                    "reference": "Reference",
+                    "service": "Service",
+                    "day": "Preferred day",
+                    "time": "Preferred time",
+                    "contact": "Contact by",
+                    "vehicle": "Vehicle",
+                    "message": "Message"
+                },
+                "next_heading": "What happens next",
+                "next_text": "We’ll check our schedule and reply to confirm a time, or suggest another day. If you need us sooner, call, text or message us.",
+                "change_heading": "Change or cancel",
+                "change_text": "Tell us what you’d like to change, or ask us to cancel. Nothing changes until we reply to confirm.",
+                "change_legend": "What would you like to do?",
+                "change_options": {
+                    "change": "Change something",
+                    "cancel": "Cancel this booking"
+                },
+                "change_message": "What should we change? (optional when cancelling)",
+                "change_submit": "Send to the studio",
+                "asked_heading": "Your message was sent",
+                "asked_text": "We’ll reply by :method. Nothing changes until we confirm.",
+                "closed_text": "This request can’t be changed online any more. Please call, text or message us.",
+                "pending_text": "You’ve already asked us to :action this booking. We’ll reply soon.",
+                "pending_actions": {
+                    "change": "change",
+                    "cancel": "cancel"
+                },
+                "errors": {
+                    "action": {
+                        "required": "Choose whether to change or cancel this booking.",
+                        "in": "Choose whether to change or cancel this booking."
+                    },
+                    "message": {
+                        "required_if": "Tell us what you’d like to change.",
+                        "max": "Shorten your message to 2,000 characters or fewer."
+                    }
+                }
+            },
+            "email": {
+                "customer_subject": "We’ve received your booking request :reference",
+                "customer_intro": "Hi :name, thank you for your booking request. Here is a copy.",
+                "customer_next": "We’ll reply by :method to confirm a time or suggest another day.",
+                "customer_link": "To check your request, or ask to change or cancel it, open your private page:",
+                "customer_button": "View your request",
+                "customer_contact": "Questions? Call or text :phone, or reply to this email.",
+                "studio_subject": "New booking request :reference: :service on :day",
+                "studio_intro": "A new booking request came in through the website.",
+                "studio_reply": "Reply by email",
+                "studio_whatsapp": "Message on WhatsApp",
+                "studio_call": "Call :phone",
+                "change_subject": "Change requested for booking :reference",
+                "cancel_subject": "Cancellation requested for booking :reference",
+                "change_intro": ":name asked to change booking :reference.",
+                "cancel_intro": ":name asked to cancel booking :reference.",
+                "signoff": "Dark Knight Auto Studio"
+            }
+        }
     }
 ]

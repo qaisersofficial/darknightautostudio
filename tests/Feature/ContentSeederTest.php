@@ -15,7 +15,7 @@ test('running the seeder again keeps edits made in the admin', function () {
     expect(Setting::query()->count())->toBe(1)
         ->and(Setting::query()->firstOrFail()->phone)->toBe('+1 (204) 555-0100')
         ->and(Page::query()->where('slug', 'about')->value('heading'))->toBe('Edited')
-        ->and(Page::query()->count())->toBe(5)
+        ->and(Page::query()->count())->toBe(6)
         ->and(Service::query()->count())->toBe(12)
         ->and(Review::query()->count())->toBe(3);
 });

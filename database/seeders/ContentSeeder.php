@@ -21,10 +21,9 @@ class ContentSeeder extends Seeder
             Setting::create($this->content('settings'));
         }
 
-        if (Page::query()->doesntExist()) {
-            foreach ($this->content('pages') as $page) {
-                Page::create($page);
-            }
+        // Pages added in later versions are created; existing ones are never touched.
+        foreach ($this->content('pages') as $page) {
+            Page::query()->firstOrCreate(['slug' => $page['slug']], $page);
         }
 
         if (Service::query()->doesntExist()) {
