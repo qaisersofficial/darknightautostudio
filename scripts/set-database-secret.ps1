@@ -4,7 +4,7 @@ copies it to the clipboard for Render's DB_URL box. The password is typed here,
 hidden, and is never written to a file.
 
 In Supabase, click Connect, choose "Session pooler" and copy the address. Keep
-[YOUR-PASSWORD] in it. Then run, in your own terminal:
+the [YOUR-PASSWORD] or [YOUR-DATABASE-PASSWORD] placeholder in it. Then run, in your own terminal:
 
     powershell -ExecutionPolicy Bypass -File scripts\set-database-secret.ps1
 #>
@@ -17,12 +17,20 @@ param(
 $ErrorActionPreference = 'Stop'
 
 if (-not $Template) {
-    $Template = Read-Host 'Paste the Session pooler address (with [YOUR-PASSWORD] still in it)'
+    $Template = Read-Host 'Paste the Session pooler address (with the [YOUR-...] placeholder still in it)'
 }
 
-$Template = $Template.Trim().Trim('"')
+# Supabase may offer the address as a .env line, and names the placeholder
+# [YOUR-PASSWORD] or [YOUR-DATABASE-PASSWORD].
+$Template = $Template.Trim() -replace '^\s*\w+\s*=\s*', ''
+$Template = $Template.Trim().Trim('"').Trim("'")
+$Template = $Template -replace '\[YOUR-[A-Z-]*PASSWORD\]', '[YOUR-PASSWORD]'
 
-if ($Template -notmatch '^postgres(ql)?://[^:@/]+(:\[YOUR-PASSWORD\])?@[^@/]+:\d+/\w+' -or $Template -match ':6543/') {
+if ($Template -match '^postgres(ql)?://[^:@/]+:(?!\[YOUR-PASSWORD\]@)[^@]+@') {
+    throw 'That address already holds a password. Paste it with the [YOUR-...] placeholder; the script asks for the password separately, hidden.'
+}
+
+if ($Template -notmatch '^postgres(ql)?://[^:@/]+(:\[YOUR-PASSWORD\])?@[^@/]+:5432/\w+') {
     throw 'That is not a session pooler address. It starts with postgresql:// and uses port 5432.'
 }
 
