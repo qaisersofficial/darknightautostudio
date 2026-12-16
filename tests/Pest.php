@@ -17,7 +17,7 @@ const SERVICE_PAGES = [
 ];
 
 /** Every public page, for the checks that run on all of them. Add each new page here. */
-const PAGES = ['/', '/about/', '/contact/', '/privacy-policy/', '/accessibility/', ...SERVICE_PAGES, '/no-such-page/'];
+const PAGES = ['/', '/about/', '/contact/', '/privacy-policy/', '/accessibility/', '/book-now/', ...SERVICE_PAGES, '/no-such-page/'];
 
 /** The widths every page is checked at, in CSS pixels. 320 is also 400% zoom. */
 const WIDTHS = [320, 390, 768, 1024, 1440, 1920];
