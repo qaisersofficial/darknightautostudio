@@ -93,8 +93,8 @@ test('a valid request is saved, both emails are sent and the private page opens'
         ->and($booking->email_error)->toBeNull()
         ->and($booking->getRawOriginal('token'))->not->toBe($booking->token);
 
-    Mail::assertSent(BookingReceived::class, fn ($mail) => $mail->hasTo('jordan@example.com') && $mail->hasReplyTo('info@darkknightautostudio.ca'));
-    Mail::assertSent(BookingAlert::class, fn ($mail) => $mail->hasTo('info@darkknightautostudio.ca') && $mail->hasReplyTo('jordan@example.com'));
+    Mail::assertSent(BookingReceived::class, fn ($mail) => $mail->hasTo('jordan@example.com') && $mail->hasReplyTo('qaisers.official@gmail.com'));
+    Mail::assertSent(BookingAlert::class, fn ($mail) => $mail->hasTo('qaisers.official@gmail.com') && $mail->hasReplyTo('jordan@example.com'));
     Mail::assertSentCount(2);
 
     $this->get('/book-now/request/'.bookingToken($booking).'/?sent=1')->assertOk()
@@ -103,6 +103,14 @@ test('a valid request is saved, both emails are sent and the private page opens'
         ->assertSee('A copy is on its way to jordan@example.com.')
         ->assertSee('Waiting for us to confirm')
         ->assertSee('Swirl marks on the hood.');
+});
+
+test('booking alerts fall back to the public email when no booking inbox is set', function () {
+    Setting::query()->firstOrFail()->update(['booking_email' => null]);
+
+    $this->post('/book-now/', booking());
+
+    Mail::assertSent(BookingAlert::class, fn ($mail) => $mail->hasTo('info@darkknightautostudio.ca'));
 });
 
 test('booking alerts go to the booking inbox when one is set', function () {
@@ -376,7 +384,7 @@ test('the customer can ask to change a booking, and the studio is told', functio
         ->customer_request_message->toBe('Can we do Saturday?')
         ->status->toBe('new');
 
-    Mail::assertSent(BookingChangeRequested::class, fn ($mail) => $mail->hasTo('info@darkknightautostudio.ca')
+    Mail::assertSent(BookingChangeRequested::class, fn ($mail) => $mail->hasTo('qaisers.official@gmail.com')
         && $mail->envelope()->subject === 'Change requested for booking '.$booking->reference);
 
     $this->get($booking->privatePath().'?asked=1')
