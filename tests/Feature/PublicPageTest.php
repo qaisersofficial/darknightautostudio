@@ -8,7 +8,7 @@ use Illuminate\Support\Facades\DB;
 
 beforeEach(fn () => $this->withoutVite());
 
-const CONTENT_PAGES = ['/', '/about/', '/contact/', '/privacy-policy/', '/accessibility/', ...SERVICE_PAGES];
+const CONTENT_PAGES = ['/', '/about/', '/contact/', '/privacy-policy/', '/accessibility/', '/book-now/', ...SERVICE_PAGES];
 
 test('each page has one H1 and its own title and description', function (string $path) {
     $html = $this->get($path)->assertOk()->getContent();

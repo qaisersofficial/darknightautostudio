@@ -46,7 +46,9 @@ test('links and buttons are at least 44 by 44 pixels', function (string $path) {
             .filter((element) => element.checkVisibility())
             .filter((element) => !element.closest('.sr-only, .prose') && !element.classList.contains('sr-only'))
             .filter((element) => {
-                const box = element.getBoundingClientRect();
+                // A radio button or tick box is pressed through its whole label.
+                const target = element.matches('[type=radio], [type=checkbox]') && element.closest('label') ? element.closest('label') : element;
+                const box = target.getBoundingClientRect();
                 return box.width < 44 || box.height < 44;
             })
             .map((element) => element.outerHTML)

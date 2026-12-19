@@ -38,3 +38,34 @@ for (const type of ['click', 'focusin']) {
         }
     });
 }
+
+// Booking forms: after the first press, further presses send nothing, so a
+// double click makes one request. Coming back to the page resets it.
+for (const form of document.querySelectorAll('[data-booking-form]')) {
+    const button = form.querySelector('button[type="submit"]');
+    const label = button?.textContent;
+
+    form.addEventListener('submit', (event) => {
+        if (form.dataset.sending) {
+            event.preventDefault();
+            return;
+        }
+        form.dataset.sending = 'true';
+        if (button?.dataset.sending) {
+            button.textContent = button.dataset.sending;
+        }
+    });
+
+    window.addEventListener('pageshow', () => {
+        delete form.dataset.sending;
+        if (button && label) {
+            button.textContent = label;
+        }
+    });
+}
+
+// The error summary takes focus, for browsers that skip its autofocus.
+const summary = document.querySelector('[data-error-summary]');
+if (summary && document.activeElement !== summary) {
+    summary.focus();
+}

@@ -37,6 +37,41 @@ class Page extends Model
         return is_string($value) ? $value : '';
     }
 
+    /**
+     * A short text with its placeholders filled in, such as ":reference".
+     *
+     * @param  array<string, string>  $values  placeholder name (without the colon) => value
+     */
+    public function text(string $key, array $values = []): string
+    {
+        $replace = [];
+
+        foreach ($values as $name => $value) {
+            $replace[':'.$name] = $value;
+        }
+
+        return strtr($this->block($key), $replace);
+    }
+
+    /**
+     * The labels of a list of choices, in the order given. PostgreSQL's JSONB
+     * doesn't keep the order of keys, so the order comes from the code.
+     *
+     * @param  list<string>  $order  the choices' values
+     * @return array<string, string> value => label
+     */
+    public function choices(string $key, array $order): array
+    {
+        $labels = [];
+
+        foreach ($order as $value) {
+            $label = $this->block($key.'.'.$value);
+            $labels[$value] = $label === '' ? $value : $label;
+        }
+
+        return $labels;
+    }
+
     /** The body as HTML. Raw HTML in the text is dropped and unsafe links are blocked. */
     public function bodyHtml(): string
     {

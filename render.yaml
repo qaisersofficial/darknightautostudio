@@ -35,8 +35,22 @@ services:
         value: "true"
       - key: QUEUE_CONNECTION
         value: sync
+      # Links in emails are built from this, never from the request.
+      - key: APP_URL
+        value: https://darknightautostudio.onrender.com
+      # Booking emails go through Resend's web API: Render blocks the SMTP ports.
+      # Without a key, bookings are still saved and the emails are skipped.
+      - key: MAIL_MAILER
+        value: resend
+      - key: MAIL_FROM_NAME
+        value: Dark Knight Auto Studio
       # Secrets: typed into Render's dashboard, never committed.
       - key: APP_KEY
         sync: false
       - key: DB_URL
+        sync: false
+      - key: RESEND_API_KEY
+        sync: false
+      # An address on a domain verified in Resend, such as bookings@mail.example.
+      - key: MAIL_FROM_ADDRESS
         sync: false

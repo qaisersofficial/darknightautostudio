@@ -24,6 +24,7 @@ use Illuminate\Database\Eloquent\Model;
  * @property string|null $facebook_url
  * @property string|null $instagram_url
  * @property string|null $tiktok_url
+ * @property string|null $booking_email the inbox for booking alerts; empty means $email
  */
 class Setting extends Model
 {
@@ -40,6 +41,12 @@ class Setting extends Model
         );
 
         return (new self)->newFromBuilder($attributes);
+    }
+
+    /** Where booking alerts go. */
+    public function bookingInbox(): string
+    {
+        return filled($this->booking_email) ? $this->booking_email : $this->email;
     }
 
     /** The phone number without spaces or punctuation, for tel: links. */
