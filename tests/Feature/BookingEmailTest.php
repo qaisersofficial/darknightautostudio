@@ -3,6 +3,7 @@
 use App\Filament\Resources\Bookings\Pages\ViewBooking;
 use App\Filament\Support\EmailProblem;
 use App\Mail\BookingAlert;
+use App\Mail\BookingConfirmed;
 use App\Mail\BookingReceived;
 use App\Models\Page;
 use App\Support\BookingMailer;
@@ -66,4 +67,17 @@ test('problems are put in plain words', function (string $stored, string $plain)
 
 test('the privacy policy no longer says everything is in the United States', function () {
     expect(Page::query()->where('slug', 'privacy-policy')->value('body'))->toContain('European Union');
+});
+
+test('sending unsent emails for a phone booking adds no copy nobody asked for', function () {
+    Mail::fake();
+    $booking = makeBooking([
+        'source' => 'phone', 'status' => 'confirmed', 'confirmed_for' => now()->addDay(),
+        'email_error' => 'Not sent: no email key is set (BREVO_API_KEY).',
+    ]);
+
+    app(BookingMailer::class)->retry($booking);
+
+    Mail::assertSent(BookingConfirmed::class, 1);
+    Mail::assertSentCount(1);
 });

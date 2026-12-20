@@ -44,7 +44,7 @@ class BookingMailer
     public function retry(BookingRequest $booking): void
     {
         $emails = array_keys(array_filter([
-            'received' => $booking->customer_emailed_at === null && ($booking->source === 'web' || $booking->email_error !== null),
+            'received' => $booking->customer_emailed_at === null && ($booking->source === 'web' || str_contains((string) $booking->email_error, 'BookingReceived')),
             'alert' => $booking->studio_emailed_at === null && $booking->source === 'web',
             'confirmation' => $booking->status === 'confirmed' && $booking->confirmation_emailed_at === null,
             'change' => $booking->customer_request !== null && $booking->email_error !== null,
