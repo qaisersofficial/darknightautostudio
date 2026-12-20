@@ -20,7 +20,7 @@ use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Storage;
 use Livewire\Livewire;
 
-const ADMIN_PAGES = ['/admin/bookings', '/admin/services', '/admin/services/create', '/admin/pages', '/admin/reviews', '/admin/settings', '/admin/staff', '/admin/profile'];
+const ADMIN_PAGES = ['/admin/bookings', '/admin/services', '/admin/services/create', '/admin/pages', '/admin/reviews', '/admin/settings', '/admin/staff', '/admin/profile', '/admin/posts', '/admin/posts/create', '/admin/categories', '/admin/instagram', '/admin/subscribers', '/admin/accessibility-feedback'];
 
 test('visitors are sent to the sign-in page', function (string $path) {
     $this->get($path)->assertRedirect('/admin/login');
@@ -82,7 +82,7 @@ test('every page saves unchanged, keeping all its texts', function (string $slug
         ->call('save')->assertHasNoFormErrors();
 
     expect($page->fresh()->only(['heading', 'lead', 'body', 'blocks']))->toEqual($page->only(['heading', 'lead', 'body', 'blocks']));
-})->with(['home', 'about', 'contact', 'privacy-policy', 'accessibility', 'book-now']);
+})->with(['home', 'about', 'contact', 'privacy-policy', 'accessibility', 'book-now', 'diy-blog', 'search', 'subscribe']);
 
 test('a second main heading and an emptied text are refused', function () {
     $page = Page::query()->where('slug', 'home')->firstOrFail();
