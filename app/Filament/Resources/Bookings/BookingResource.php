@@ -136,7 +136,8 @@ class BookingResource extends Resource
                         $record->customer_request !== null ? 'Customer asked to '.$record->customer_request : null,
                     ]))),
                 TextColumn::make('created_at')->label('Received')
-                    ->dateTime('M j, g:i a', BookingController::TIME_ZONE)->sortable(),
+                    ->dateTime('M j, g:i a', BookingController::TIME_ZONE)->sortable()
+                    ->toggleable(isToggledHiddenByDefault: true),
             ])
             ->filters([
                 SelectFilter::make('service_name')->label('Service')->native()
