@@ -7,6 +7,7 @@ use App\Http\Controllers\BookingController;
 use App\Models\BookingRequest;
 use App\Support\BookingMailer;
 use App\Support\CalendarFile;
+use Closure;
 use Filament\Actions\Action;
 use Filament\Actions\DeleteAction;
 use Filament\Forms\Components\DateTimePicker;
@@ -90,7 +91,12 @@ class ViewBooking extends ViewRecord
             ->schema([
                 DateTimePicker::make('confirmed_for')->label('Date and time (Winnipeg)')
                     ->timezone(BookingController::TIME_ZONE)->seconds(false)->required()
-                    ->rule('after:now'),
+                    // The box holds Winnipeg time, so "after now" has to be judged there.
+                    ->rule(fn (): Closure => function (string $attribute, mixed $value, Closure $fail): void {
+                        if (Carbon::parse((string) $value, BookingController::TIME_ZONE)->isPast()) {
+                            $fail('Choose a time that hasn’t passed yet.');
+                        }
+                    }),
                 Select::make('confirmed_minutes')->label('Expected length')->required()->selectablePlaceholder(false)
                     ->native()
                     ->options([60 => '1 hour', 120 => '2 hours', 180 => '3 hours', 240 => '4 hours', 360 => '6 hours', 480 => '8 hours']),

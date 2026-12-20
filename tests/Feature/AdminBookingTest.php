@@ -165,3 +165,25 @@ test('staff can add notes, mark a customer request handled and delete a request'
 
     expect(BookingRequest::query()->count())->toBe(0);
 });
+
+// The form is in Winnipeg time, hours behind the server's UTC clock.
+test('a time later today can be confirmed', function () {
+    Mail::fake();
+    $this->travelTo('2027-03-02 15:00:00');
+    $booking = makeBooking();
+
+    viewBooking($booking)
+        ->callAction('confirm', ['confirmed_for' => '2027-03-02 10:00:00', 'confirmed_minutes' => 60])
+        ->assertHasNoActionErrors();
+
+    // Stored in UTC, whatever Winnipeg's offset is.
+    expect($booking->refresh()->confirmed_for->timezone('America/Winnipeg')->toDateTimeString())->toBe('2027-03-02 10:00:00');
+});
+
+test('a time that has passed today in Winnipeg is refused', function () {
+    $this->travelTo('2027-03-02 15:00:00');
+
+    viewBooking(makeBooking())
+        ->callAction('confirm', ['confirmed_for' => '2027-03-02 07:00:00', 'confirmed_minutes' => 60])
+        ->assertHasActionErrors(['confirmed_for']);
+});
