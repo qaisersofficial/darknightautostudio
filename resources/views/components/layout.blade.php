@@ -1,4 +1,4 @@
-@props(['title', 'description' => null, 'noindex' => false])
+@props(['title', 'description' => null, 'noindex' => false, 'offer' => false])
 <!DOCTYPE html>
 <html lang="en-CA">
 <head>
@@ -11,6 +11,7 @@
     @if ($noindex || ! config('site.indexable'))
         <meta name="robots" content="noindex, nofollow">
     @endif
+    <link rel="alternate" type="application/rss+xml" title="{{ $settings->business_name }} DIY Blogs" href="/feed/">
     {{-- Lets the stylesheet hide things only when the script can show them again. --}}
     <script>document.documentElement.classList.add('js')</script>
     @vite(['resources/css/app.css', 'resources/js/app.js'])
@@ -26,8 +27,12 @@
         {{ $slot }}
     </main>
 
-    <x-site-footer :settings="$settings" />
+    <x-site-footer :settings="$settings" :subscribe="$subscribe" />
 
     <x-phone-bar :settings="$settings" />
+    <x-whatsapp-bubble :settings="$settings" />
+    @if ($offer && $settings->offer_panel_enabled)
+        <x-offer-panel :subscribe="$subscribe" />
+    @endif
 </body>
 </html>

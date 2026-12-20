@@ -25,7 +25,11 @@
                 "eyebrow": "Our Recent Work",
                 "heading": "See Our Work in Action",
                 "text": "Take a look at some of our recent work in Winnipeg. Follow Dark Knight Auto Studio on Instagram to see more.",
-                "link": "Follow us on Instagram"
+                "link": "Follow us on Instagram",
+                "card_watch": "Watch on Instagram",
+                "card_show": "Show this post on this page",
+                "card_note": "Instagram’s player is theirs and loads only when you press the button.",
+                "card_frame": "Instagram post:"
             },
             "cta": {
                 "heading": "Restore Your Ride",
@@ -73,6 +77,11 @@
             },
             "social": {
                 "heading": "Follow Us"
+            },
+            "map": {
+                "title": "Map showing Dark Knight Auto Studio",
+                "show": "Show the map on this page",
+                "note": "The map belongs to Google and loads only when you press the button. The address above and the directions link say the same thing."
             }
         }
     },
@@ -81,8 +90,8 @@
         "heading": "Privacy Policy",
         "seo_title": "Privacy Policy | Dark Knight Auto Studio",
         "description": "How Dark Knight Auto Studio collects, uses and protects the personal information you give us.",
-        "lead": "At Dark Knight Auto Studio, we value your privacy. This policy explains what information we collect and how we use it. Last updated December 20, 2026.",
-        "body": "## Information We Collect\n\nWe only collect personal information when you fill out a form on our website or contact us:\n\n- Your name, phone number and email address\n- How you prefer us to contact you\n- Vehicle details (year, make and model)\n- The service you ask about, your preferred date and time, and any message you write\n\nLike every website, our server briefly records basic technical details of each visit, such as your IP address and browser type, to keep the site secure and working.\n\n## How We Use Your Information\n\nWe use your information to:\n\n- Schedule detailing appointments and give quotes\n- Reply to your questions and send booking confirmations\n- Improve our website and services\n\n## Cookies\n\nOur public pages set no cookies.\n\n## Where Your Information Is Kept\n\nOur website, its database and our email are run by service providers outside Canada, in places such as the United States and the European Union, so your information may be stored and processed there. We use them only to run this website and to send you emails about your request.\n\n## Sharing Your Information\n\nWe do not sell or trade your personal information. We share it only with the service providers that run our website and email, and only for the purposes above.\n\n## Your Choices\n\nYou can ask to see, correct or delete the personal information we hold about you, and you can withdraw your consent at any time, by contacting us.\n\n## Contact Us\n\nIf you have any questions about this policy, call us at +1 (431) 688-9189 or email info@darkknightautostudio.ca."
+        "lead": "At Dark Knight Auto Studio, we value your privacy. This policy explains what information we collect and how we use it. Last updated December 21, 2026.",
+        "body": "## Information We Collect\n\nWe only collect personal information when you fill out a form on our website or contact us:\n\n- Your name, phone number and email address\n- How you prefer us to contact you\n- Vehicle details (year, make and model)\n- The service you ask about, your preferred date and time, and any message you write\n- Your email address, if you sign up for offers and news\n- The message, and the name and contact details if you give them, if you write to us about accessibility\n\nLike every website, our server briefly records basic technical details of each visit, such as your IP address and browser type, to keep the site secure and working.\n\n## How We Use Your Information\n\nWe use your information to:\n\n- Schedule detailing appointments and give quotes\n- Reply to your questions and send booking confirmations\n- Improve our website and services\n\n## Offers and News\n\nWe email offers and news only to people who sign up and confirm by pressing the button in our first email. Every email has a link to unsubscribe. We keep your address, when you agreed and when you confirmed or unsubscribed, so we can show that you agreed. We do not share the list.\n\n## Cookies\n\nOur public pages set no cookies. Your browser may remember on this device that you have seen our offer box, so that it does not appear again.\n\n## Where Your Information Is Kept\n\nOur website, its database and our email are run by service providers outside Canada, in places such as the United States and the European Union, so your information may be stored and processed there. We use them only to run this website and to send you emails about your request.\n\n## Sharing Your Information\n\nWe do not sell or trade your personal information. We share it only with the service providers that run our website and email, and only for the purposes above.\n\n## Your Choices\n\nYou can ask to see, correct or delete the personal information we hold about you, and you can withdraw your consent at any time, by contacting us.\n\n## Contact Us\n\nIf you have any questions about this policy, call us at +1 (431) 688-9189 or email info@darkknightautostudio.ca."
     },
     {
         "slug": "accessibility",
@@ -90,7 +99,49 @@
         "seo_title": "Accessibility Statement | Dark Knight Auto Studio",
         "description": "How Dark Knight Auto Studio makes its website usable for everyone, what we test, and how to ask for help or another format.",
         "lead": "We want everyone to be able to find our services, contact us and book, including people who use assistive technology.",
-        "body": "## Our Goal\n\nThis website aims to meet the Web Content Accessibility Guidelines (WCAG) 2.2 at level AA. That is more than The Accessibility for Manitobans Act asks of businesses today.\n\n## What We Do\n\n- Every page works with a keyboard alone, with a clear focus outline.\n- Every page works without JavaScript and at up to 400% zoom, on phones, tablets and computers.\n- Text and buttons use colours with enough contrast, and nothing relies on colour alone.\n- Every page has one main heading, headings in order, and a link to skip to the main content.\n- Nothing on the site moves, flashes or has a time limit.\n\n## How We Test\n\nEvery change to the website is checked automatically for accessibility problems at phone and computer sizes before it can go live. Before launch, each page is also checked by hand, with screen readers and with a keyboard alone.\n\n## Known Limits\n\nContent we embed from other companies, such as Google Maps, is controlled by them. Where we use it, we also give the same information as text and a plain link.\n\n## Ask for Another Format or Tell Us About a Problem\n\nIf something on this website is hard to use, or you need information in another format, please tell us. Call or text +1 (431) 688-9189, message us on WhatsApp, or email info@darkknightautostudio.ca. We will reply as soon as we can and keep a record of what we did."
+        "body": "## Our Goal\n\nThis website aims to meet the Web Content Accessibility Guidelines (WCAG) 2.2 at level AA. That is more than The Accessibility for Manitobans Act asks of businesses today.\n\n## What We Do\n\n- Every page works with a keyboard alone, with a clear focus outline.\n- Every page works without JavaScript and at up to 400% zoom, on phones, tablets and computers.\n- Text and buttons use colours with enough contrast, and nothing relies on colour alone.\n- Every page has one main heading, headings in order, and a link to skip to the main content.\n- Nothing flashes or has a time limit. A few small movements, such as sections sliding into view, stop when your device is set to reduce motion, and the offer box can be closed.\n\n## How We Test\n\nEvery change to the website is checked automatically for accessibility problems at phone and computer sizes before it can go live. Before launch, each page is also checked by hand, with screen readers and with a keyboard alone.\n\n## Known Limits\n\nContent we embed from other companies, such as Instagram videos and Google Maps, is controlled by them. It loads only when you press its button, and we also give the same information as text and a plain link.\n\n## Ask for Another Format or Tell Us About a Problem\n\nIf something on this website is hard to use, or you need information in another format, please tell us. Call or text +1 (431) 688-9189, message us on WhatsApp, or email info@darkknightautostudio.ca. We will reply as soon as we can and keep a record of what we did.",
+        "blocks": {
+            "feedback": {
+                "heading": "Tell Us About a Problem or Ask for Another Format",
+                "text": "Use this form, or call, text, message us on WhatsApp or email. We keep a record of what you tell us and what we do about it. Every question is optional except your message.",
+                "name": "Your name (optional)",
+                "contact": "How can we reach you? (optional)",
+                "contact_hint": "An email address or phone number. Without one, we cannot reply.",
+                "message": "Your message",
+                "message_hint": "What was hard to use, or what format do you need?",
+                "consent": "I agree that Dark Knight Auto Studio may keep this message and use my contact details to reply, as described in the privacy policy.",
+                "submit": "Send message",
+                "sending": "Sending…",
+                "sent_heading": "Thank You, We Have Your Message",
+                "sent_text": "We will look into it and reply as soon as we can if you gave us a way to reach you.",
+                "errors": {
+                    "prefix": "Error:",
+                    "summary": "There is a problem with your message",
+                    "summary_text": "Fix the answers listed here, then send it again. Everything you typed is still in the form.",
+                    "name": {
+                        "max": "Enter a name of 100 characters or fewer."
+                    },
+                    "contact": {
+                        "max": "Enter 200 characters or fewer."
+                    },
+                    "message": {
+                        "required": "Write your message.",
+                        "max": "Shorten your message to 2,000 characters or fewer."
+                    },
+                    "consent": {
+                        "accepted": "Tick the box to agree, so we can keep your message."
+                    },
+                    "form": {
+                        "trap": "We could not send your message. Please call, text or message us instead.",
+                        "too_many": "Too many messages have come from your connection. Please wait :minutes minutes and try again, or call us."
+                    }
+                }
+            },
+            "email": {
+                "subject": "New accessibility message",
+                "intro": "Someone sent a message through the accessibility page. Please reply if they left contact details, then record what you did in the admin under Accessibility feedback."
+            }
+        }
     },
     {
         "slug": "book-now",
@@ -308,6 +359,154 @@
                 "confirmed_subject": "Your booking :reference is confirmed",
                 "confirmed_intro": "Hi :name, your :service appointment is confirmed for :when.",
                 "confirmed_calendar": "A calendar file is attached, so you can add the appointment to your calendar.",
+                "signoff": "Dark Knight Auto Studio"
+            }
+        }
+    },
+    {
+        "slug": "diy-blog",
+        "heading": "DIY Car Care Blog for Winnipeg Drivers",
+        "seo_title": "DIY Car Care Blog | Dark Knight Auto Studio",
+        "description": "Car care tips for Winnipeg drivers: how to deal with road salt, keep paint glossy and your cabin clean, from Dark Knight Auto Studio.",
+        "lead": "Practical advice on keeping your car clean and protected through every Manitoba season.",
+        "blocks": {
+            "list": {
+                "heading": "Latest Articles",
+                "read": "Read the article",
+                "categories": "Browse by topic",
+                "all": "All articles",
+                "empty": "There are no articles here yet. Please check back soon.",
+                "published": "Published"
+            },
+            "category": {
+                "heading": ":name Articles",
+                "lead": "Articles filed under :name.",
+                "back": "All articles"
+            },
+            "post": {
+                "breadcrumb": "DIY Blogs",
+                "published": "Published",
+                "more": "More articles",
+                "back": "Back to all articles",
+                "image": "Photo"
+            },
+            "cta": {
+                "heading": "Ready for a Cleaner Car?",
+                "text": "Tell us what your vehicle needs and which day suits you. We will reply to confirm a time.",
+                "button": "Book Now"
+            }
+        }
+    },
+    {
+        "slug": "search",
+        "heading": "Search This Website",
+        "seo_title": "Search | Dark Knight Auto Studio",
+        "description": "Search the services and articles on the Dark Knight Auto Studio website.",
+        "lead": "Type a word such as “headlights”, “salt” or “tint”.",
+        "blocks": {
+            "form": {
+                "label": "Search words",
+                "button": "Search",
+                "hint": "For example headlights, salt or tinting."
+            },
+            "results": {
+                "heading": "Results for “:query”",
+                "services": "Services",
+                "posts": "Articles",
+                "none": "Nothing matched “:query”. Try a shorter or different word, or browse our services and articles.",
+                "browse": "Browse our services",
+                "blog": "Read the blog",
+                "too_short": "Type at least two letters to search.",
+                "too_many": "Too many searches came from your connection. Please wait a minute and try again."
+            }
+        }
+    },
+    {
+        "slug": "subscribe",
+        "heading": "Get Offers and News",
+        "seo_title": "Get Offers and News by Email | Dark Knight Auto Studio",
+        "description": "Sign up for occasional offers and news from Dark Knight Auto Studio in Winnipeg. Confirm by email, unsubscribe any time.",
+        "lead": "Sign up for occasional offers and news from Dark Knight Auto Studio. We will email you a link to confirm, and every message has a link to unsubscribe.",
+        "blocks": {
+            "form": {
+                "heading": "Your Email Address",
+                "required_note": "Both questions need an answer.",
+                "email": "Email address",
+                "email_hint": "We will send one email asking you to confirm.",
+                "consent": "I agree to receive emails with offers and news from Dark Knight Auto Studio, 3 Sandpiper Dr, Winnipeg, MB. I can unsubscribe at any time.",
+                "consent_link": "Read our privacy policy",
+                "submit": "Subscribe",
+                "sending": "Subscribing…"
+            },
+            "errors": {
+                "prefix": "Error:",
+                "summary": "There is a problem with your sign-up",
+                "summary_text": "Fix the answers listed here, then send the form again.",
+                "email": {
+                    "required": "Enter your email address.",
+                    "email": "Enter an email address like name@example.com.",
+                    "max": "Enter an email address of 254 characters or fewer."
+                },
+                "consent": {
+                    "accepted": "Tick the box to agree to receive emails."
+                },
+                "form": {
+                    "trap": "We could not sign you up. Please call, text or message us instead.",
+                    "too_many": "Too many sign-ups have come from your connection. Please wait :minutes minutes and try again."
+                }
+            },
+            "sent": {
+                "heading": "Check Your Email",
+                "text": "If this address can be subscribed, we have sent it an email with a link to confirm. Open that email and press the button inside. If it does not arrive in a few minutes, check your spam folder."
+            },
+            "confirm": {
+                "heading": "Confirm Your Subscription",
+                "seo_title": "Confirm Your Subscription | Dark Knight Auto Studio",
+                "description": "Confirm that you want offers and news from Dark Knight Auto Studio.",
+                "text": "Press the button to confirm that :email should get offers and news from Dark Knight Auto Studio.",
+                "button": "Yes, subscribe me",
+                "done_heading": "You Are Subscribed",
+                "done_text": "Thank you. :email will now get offers and news from us. Every email has a link to unsubscribe.",
+                "already_text": ":email is already subscribed.",
+                "gone_text": "This address unsubscribed, so this link no longer works. You are welcome to sign up again.",
+                "again": "Sign up again"
+            },
+            "unsubscribe": {
+                "heading": "Unsubscribe",
+                "seo_title": "Unsubscribe | Dark Knight Auto Studio",
+                "description": "Stop getting offers and news from Dark Knight Auto Studio.",
+                "text": "Press the button and we will stop emailing :email with offers and news.",
+                "button": "Unsubscribe",
+                "done_heading": "You Are Unsubscribed",
+                "done_text": "We will not send :email any more offers or news. Changed your mind? You can sign up again at any time.",
+                "again": "Sign up again"
+            },
+            "invalid": {
+                "heading": "This Link Does Not Work",
+                "seo_title": "Link Not Found | Dark Knight Auto Studio",
+                "text": "The link is wrong or too old. You can sign up again, or call us if you need help."
+            },
+            "offer": {
+                "heading": "Get Offers and News",
+                "text": "Special offers and news from Dark Knight Auto Studio, now and then.",
+                "button": "Subscribe",
+                "close": "Close this offer",
+                "small": "We respect your privacy. You will confirm by email, and can unsubscribe at any time.",
+                "consent": "I agree to receive emails with offers and news."
+            },
+            "footer": {
+                "heading": "Offers and News",
+                "text": "Sign up for occasional offers. We confirm by email.",
+                "label": "Email address",
+                "consent": "I agree to receive emails with offers and news. I can unsubscribe at any time.",
+                "button": "Subscribe"
+            },
+            "email": {
+                "confirm_subject": "Please confirm your subscription to Dark Knight Auto Studio",
+                "confirm_intro": "Thank you for signing up for offers and news from Dark Knight Auto Studio.",
+                "confirm_next": "To finish, press the button below to confirm that this address should get our emails. If you did not sign up, ignore this email and nothing will happen.",
+                "confirm_button": "Confirm my subscription",
+                "unsubscribe_text": "Do not want these emails? Unsubscribe here:",
                 "signoff": "Dark Knight Auto Studio"
             }
         }

@@ -8,7 +8,7 @@ use Illuminate\Support\Facades\DB;
 
 beforeEach(fn () => $this->withoutVite());
 
-const CONTENT_PAGES = ['/', '/about/', '/contact/', '/privacy-policy/', '/accessibility/', '/book-now/', ...SERVICE_PAGES];
+const CONTENT_PAGES = ['/', '/about/', '/contact/', '/privacy-policy/', '/accessibility/', '/book-now/', ...SERVICE_PAGES, '/diy-blog/', '/category/winter/', '/category/detailing/', '/subscribe/', '/search/', ...BLOG_POSTS];
 
 test('each page has one H1 and its own title and description', function (string $path) {
     $html = $this->get($path)->assertOk()->getContent();
@@ -126,7 +126,9 @@ test('a cached page never touches the database', function (string $path) {
 })->with(CONTENT_PAGES);
 
 test('the "not found" page never touches the database once the menu is cached', function () {
+    // The first unknown address looks up the list of posts; after that it is cached.
     $this->get('/');
+    $this->get('/no-such-page/')->assertNotFound();
 
     DB::enableQueryLog();
     $this->get('/no-such-page/')->assertNotFound();

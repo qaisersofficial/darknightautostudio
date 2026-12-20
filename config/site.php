@@ -14,6 +14,11 @@ return [
     'cache_pages' => (bool) env('PAGE_CACHE', env('APP_ENV') !== 'local'),
 
     /*
+    | How long the offer box waits after a page loads, in milliseconds.
+    */
+    'offer_delay_ms' => (int) env('OFFER_DELAY_MS', 6000),
+
+    /*
     | How long a finished public page stays in the cache. Saving content in the
     | admin clears it sooner.
     */

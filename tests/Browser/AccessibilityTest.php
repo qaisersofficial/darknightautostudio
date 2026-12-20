@@ -32,7 +32,9 @@ test('the axe check includes the WCAG 2.2 target size rule', function () {
 
     $page->script(<<<'JS'
         document.querySelector('main').insertAdjacentHTML('beforeend',
-            '<div><button style="width:10px;height:10px;padding:0">a</button><button style="width:10px;height:10px;padding:0">b</button></div>')
+            '<div id="tiny"><button style="width:10px;height:10px;padding:0">a</button><button style="width:10px;height:10px;padding:0">b</button></div>');
+        // On screen, so that the check never depends on how far down the page is.
+        document.querySelector('#tiny').scrollIntoView();
     JS);
 
     expect(implode("\n", axeViolations($page)))->toContain('target-size');

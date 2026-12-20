@@ -6,6 +6,7 @@ use App\Filament\Resources\Settings\Pages\EditSettings;
 use App\Models\Setting;
 use BackedEnum;
 use Filament\Forms\Components\TextInput;
+use Filament\Forms\Components\Toggle;
 use Filament\Resources\Resource;
 use Filament\Schemas\Components\Section;
 use Filament\Schemas\Schema;
@@ -45,6 +46,10 @@ class SettingResource extends Resource
                     ->helperText('Empty means the public email.'),
                 self::text('whatsapp_number', 'WhatsApp number, digits only with the country code')->regex('/^\d{8,15}$/'),
                 self::text('whatsapp_message', 'Message a WhatsApp chat starts with'),
+            ]),
+            Section::make('Offer box')->schema([
+                Toggle::make('offer_panel_enabled')->label('Show the small offer box on the home page and blog')
+                    ->helperText('A small box in the corner on larger screens, shown once to each visitor. Its words are under Pages, then Get Offers and News.'),
             ]),
             Section::make('Links')->schema([
                 self::link('map_url', 'Map'),

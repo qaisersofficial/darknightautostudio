@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use App\Models\Concerns\ClearsPageCache;
+use App\Support\PageCache;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Arr;
 use Illuminate\Support\Str;
@@ -27,6 +28,20 @@ class Page extends Model
     protected function casts(): array
     {
         return ['blocks' => 'array'];
+    }
+
+    /**
+     * A page read through the cache, for text shown on every page (such as the
+     * footer's sign-up form), so that "not found" pages don't wake the database.
+     */
+    public static function cached(string $slug): self
+    {
+        $attributes = PageCache::store()->rememberForever(
+            'page:'.$slug,
+            fn (): array => self::query()->where('slug', $slug)->firstOrFail()->getAttributes(),
+        );
+
+        return (new self)->newFromBuilder($attributes);
     }
 
     /** A short text from the page's blocks, such as "hero.tagline". */

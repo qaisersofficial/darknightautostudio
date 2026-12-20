@@ -25,12 +25,18 @@ use Illuminate\Database\Eloquent\Model;
  * @property string|null $instagram_url
  * @property string|null $tiktok_url
  * @property string|null $booking_email the inbox for booking alerts; empty means $email
+ * @property bool $offer_panel_enabled whether the small offer box appears on the home and blog pages
  */
 class Setting extends Model
 {
     use ClearsPageCache;
 
     protected $guarded = ['id'];
+
+    protected function casts(): array
+    {
+        return ['offer_panel_enabled' => 'boolean'];
+    }
 
     /** Cached, so that pages such as "not found" don't wake the database. */
     public static function current(): self

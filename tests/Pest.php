@@ -18,8 +18,21 @@ const SERVICE_PAGES = [
     '/headlight-polish/', '/engine-detailing/', '/paint-correction/', '/window-tinting/',
 ];
 
+/** The blog, the sign-up and search pages, and two posts (each with a wide table). All five posts are checked in tests/Feature/BlogTest.php. */
+const BLOG_PAGES = [
+    '/diy-blog/', '/category/winter/', '/subscribe/', '/search/',
+    '/buying-selling-or-keeping-a-car-why-detailing-holds-the-key/', '/best-auto-detailing-in-winnipeg-dark-night-car-cleaning/',
+];
+
+/** The five blog posts, at their WordPress addresses. */
+const BLOG_POSTS = [
+    '/top-car-detailing-winnipeg-dark-night-auto-detailing/', '/buying-selling-or-keeping-a-car-why-detailing-holds-the-key/',
+    '/top-rated-auto-detailing-near-you-dark-knight-auto-studio/', '/best-auto-detailing-in-winnipeg-dark-night-car-cleaning/',
+    '/protect-car-paint-winnipeg-winter/',
+];
+
 /** Every public page, for the checks that run on all of them. Add each new page here. */
-const PAGES = ['/', '/about/', '/contact/', '/privacy-policy/', '/accessibility/', '/book-now/', ...SERVICE_PAGES, '/no-such-page/'];
+const PAGES = ['/', '/about/', '/contact/', '/privacy-policy/', '/accessibility/', '/book-now/', ...SERVICE_PAGES, ...BLOG_PAGES, '/no-such-page/'];
 
 /** The widths every page is checked at, in CSS pixels. 320 is also 400% zoom. */
 const WIDTHS = [320, 390, 768, 1024, 1440, 1920];

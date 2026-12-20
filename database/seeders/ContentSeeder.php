@@ -2,11 +2,15 @@
 
 namespace Database\Seeders;
 
+use App\Models\Category;
+use App\Models\InstagramPost;
 use App\Models\Page;
+use App\Models\Post;
 use App\Models\Review;
 use App\Models\Service;
 use App\Models\Setting;
 use Illuminate\Database\Seeder;
+use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\File;
 
 /**
@@ -46,6 +50,38 @@ class ContentSeeder extends Seeder
             foreach ($this->content('reviews') as $order => $review) {
                 Review::create($review + ['sort_order' => $order]);
             }
+        }
+
+        if (Post::query()->doesntExist()) {
+            $this->createPosts($this->content('posts'));
+        }
+
+        if (InstagramPost::query()->doesntExist()) {
+            foreach ($this->content('instagram') as $post) {
+                InstagramPost::create($post);
+            }
+        }
+    }
+
+    /** @param  array<string, mixed>  $content */
+    private function createPosts(array $content): void
+    {
+        $categories = [];
+
+        foreach ($content['categories'] as $slug => [$name, $description]) {
+            $categories[$slug] = Category::query()->firstOrCreate(['slug' => $slug], ['name' => $name, 'description' => $description]);
+        }
+
+        foreach ($content['posts'] as $post) {
+            $category = $categories[$post['category']] ?? null;
+            unset($post['category']);
+
+            Post::query()->firstOrCreate(['slug' => $post['slug']], array_merge($post, [
+                'category_id' => $category?->id,
+                'is_published' => true,
+                // WordPress dates carry no zone: they are the studio's local time.
+                'published_at' => Carbon::parse($post['published_at'], 'America/Winnipeg'),
+            ]));
         }
     }
 

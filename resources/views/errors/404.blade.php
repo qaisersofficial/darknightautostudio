@@ -8,6 +8,14 @@
             <p class="mt-6">
                 <a class="button button-primary" href="/">Go to the home page</a>
             </p>
+
+            <form class="mt-10 max-w-2xl" role="search" method="get" action="/search/">
+                <label class="field-label" for="notfound-q">Search this website</label>
+                <div class="mt-2 flex flex-wrap gap-3">
+                    <input class="field-input mt-0! min-w-0 flex-1" id="notfound-q" name="q" type="search" maxlength="100" autocomplete="off">
+                    <button type="submit" class="button button-primary">Search</button>
+                </div>
+            </form>
         </div>
     </div>
 </x-layout>
