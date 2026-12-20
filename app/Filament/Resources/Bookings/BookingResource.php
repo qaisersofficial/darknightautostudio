@@ -5,6 +5,7 @@ namespace App\Filament\Resources\Bookings;
 use App\Filament\Resources\Bookings\Pages\ListBookings;
 use App\Filament\Resources\Bookings\Pages\ViewBooking;
 use App\Filament\Support\BookingLabels;
+use App\Filament\Support\EmailProblem;
 use App\Http\Controllers\BookingController;
 use App\Models\BookingRequest;
 use BackedEnum;
@@ -125,7 +126,11 @@ class BookingResource extends Resource
                 $time('studio_emailed_at', 'Alert to the studio'),
                 $time('confirmation_emailed_at', 'Confirmation'),
                 $time('created_at', 'Request received'),
-                TextEntry::make('email_error')->label('Problem')->color('danger')->columnSpanFull()
+                TextEntry::make('email_problem')->label('Problem')->color('danger')->columnSpanFull()
+                    ->state(fn (BookingRequest $record): array => explode("\n", EmailProblem::plain((string) $record->email_error)))
+                    ->listWithLineBreaks()
+                    ->visible(fn (BookingRequest $record): bool => $record->email_error !== null),
+                TextEntry::make('email_error')->label('Exact error, for whoever looks after the website')->columnSpanFull()
                     ->visible(fn (BookingRequest $record): bool => $record->email_error !== null),
             ]),
         ]);

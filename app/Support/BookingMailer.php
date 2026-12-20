@@ -54,6 +54,16 @@ class BookingMailer
     }
 
     /**
+     * Sends one email again, even if it is recorded as sent.
+     *
+     * @param  "received"|"alert"  $email
+     */
+    public function sendAgain(BookingRequest $booking, string $email): void
+    {
+        $this->deliver($booking, [$email]);
+    }
+
+    /**
      * Each email is tried on its own, and the booking records which went out.
      *
      * @param  list<string>  $emails  "received", "alert", "confirmation" or "change"
@@ -86,17 +96,27 @@ class BookingMailer
     }
 
     /**
-     * On Render, emails go through Resend's web API. Without its key, nothing is
-     * sent: the booking is kept and marked so staff can see it.
+     * Whether an email can really leave. Without this, the "log" mailer, which
+     * only writes to a file, would count as sent. The booking is kept and
+     * marked so staff can see that nothing went.
      */
     private function configured(BookingRequest $booking): bool
     {
-        if (config('mail.default') !== 'resend' || filled(config('services.resend.key'))) {
+        $mailer = (string) config('mail.default');
+
+        $problem = match (true) {
+            app()->isProduction() && in_array($mailer, ['log', 'array'], true) => "MAIL_MAILER is \"{$mailer}\", which sends nothing",
+            $mailer === 'resend' && blank(config('services.resend.key')) => 'no email key is set (RESEND_API_KEY)',
+            $mailer === 'brevo' && blank(config('services.brevo.key')) => 'no email key is set (BREVO_API_KEY)',
+            default => null,
+        };
+
+        if ($problem === null) {
             return true;
         }
 
-        Log::warning('Booking emails skipped: RESEND_API_KEY is not set.', ['reference' => $booking->reference]);
-        $booking->update(['email_error' => 'Not sent: no email key is set (RESEND_API_KEY).']);
+        Log::warning('Booking emails skipped: '.$problem.'.', ['reference' => $booking->reference]);
+        $booking->update(['email_error' => 'Not sent: '.$problem.'.']);
 
         return false;
     }
