@@ -22,14 +22,15 @@ use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Table;
 use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Validation\Rule;
 
 /** The service pages. The order numbers set the menu; nothing needs dragging. */
 class ServiceResource extends Resource
 {
     /** Addresses the site already uses for something else. */
     public const array RESERVED_SLUGS = [
-        'about', 'accessibility', 'admin', 'blog', 'book-now', 'build', 'category', 'contact', 'css', 'feed',
-        'fonts', 'js', 'media', 'privacy-policy', 'search', 'storage', 'up',
+        'about', 'accessibility', 'admin', 'blog', 'book-now', 'build', 'category', 'contact', 'css', 'diy-blog', 'feed',
+        'fonts', 'js', 'media', 'privacy-policy', 'search', 'storage', 'subscribe', 'unsubscribe', 'up',
     ];
 
     protected static ?string $model = Service::class;
@@ -68,10 +69,11 @@ class ServiceResource extends Resource
                     ->regex('/^[a-z0-9]+(-[a-z0-9]+)*$/')
                     ->notIn(self::RESERVED_SLUGS)
                     ->unique(ignoreRecord: true)
+                    ->rule(Rule::unique('posts', 'slug'))
                     // Changing an address breaks links and search results.
                     ->disabledOn('edit')
                     ->helperText('Small letters, digits and hyphens. It can’t be changed later.')
-                    ->validationMessages(['not_in' => 'The site already uses this address.']),
+                    ->validationMessages(['not_in' => 'The site already uses this address.', 'unique' => 'The site already uses this address.']),
                 Select::make('parent_id')->label('Listed under')->native()
                     ->relationship('parent', 'name', fn (Builder $query, ?Service $record): Builder => $query
                         ->whereNull('parent_id')
