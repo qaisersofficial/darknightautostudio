@@ -28,7 +28,7 @@ function savedBooking(array $changes = []): BookingRequest
 test('axe finds nothing with the form errors open, and the summary has focus', function (int $width) {
     $page = visit('/book-now/')->resize($width, 900);
 
-    $page->click('button[type="submit"]');
+    $page->click('main button[type="submit"]');
     $page->assertSee('There is a problem with your request');
 
     expect($page->script("document.activeElement.hasAttribute('data-error-summary')"))->toBeTrue()
@@ -38,7 +38,7 @@ test('axe finds nothing with the form errors open, and the summary has focus', f
 test('a link in the error summary moves to its field', function () {
     $page = visit('/book-now/')->resize(390, 900);
 
-    $page->click('button[type="submit"]');
+    $page->click('main button[type="submit"]');
     $page->click('a[href="#booking-email"]');
 
     expect($page->script('location.hash'))->toBe('#booking-email');
@@ -51,7 +51,7 @@ test('axe finds nothing on the private page, with its notice and with errors', f
     $page->assertSee('Thank you, we’ve received your request');
     expect(axeViolations($page))->toBe([]);
 
-    $page->click('button[type="submit"]');
+    $page->click('main button[type="submit"]');
     $page->assertSee('Choose whether to change or cancel this booking.');
     expect(axeViolations($page))->toBe([]);
 })->with([390, 1440]);
@@ -61,7 +61,7 @@ test('the booking pages have no sideways scrolling', function (int $width) {
 
     foreach (['/book-now/', $booking->privatePath()] as $path) {
         $page = visit($path)->resize($width, 900);
-        $page->click('button[type="submit"]');
+        $page->click('main button[type="submit"]');
 
         expect($page->script('document.documentElement.scrollWidth - document.documentElement.clientWidth'))->toBe(0);
     }
@@ -69,7 +69,7 @@ test('the booking pages have no sideways scrolling', function (int $width) {
 
 test('choices and fields are big enough to press, with errors open', function () {
     $page = visit('/book-now/')->resize(320, 900);
-    $page->click('button[type="submit"]');
+    $page->click('main button[type="submit"]');
 
     $small = $page->script(<<<'JS'
         () => [...document.querySelectorAll('main a, main button, main input, main select, main textarea')]
@@ -106,7 +106,7 @@ test('a booking can be sent, with the service from the link already chosen', fun
         ->fill('#booking-preferred_date', Carbon::now('America/Winnipeg')->addDays(5)->toDateString())
         ->click('#booking-preferred_time-afternoon')
         ->click('#booking-consent')
-        ->click('button[type="submit"]')
+        ->click('main button[type="submit"]')
         ->assertSee('Thank you, we’ve received your request')
         ->assertSee('Headlight Polish');
 

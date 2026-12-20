@@ -1,10 +1,24 @@
 <?php
 
+use App\Models\AccessibilityFeedback;
 use App\Models\Page;
+use App\Models\Post;
 use App\Models\Service;
+use App\Models\Subscriber;
 use App\Models\User;
 use Filament\Auth\MultiFactor\App\AppAuthentication;
 use Illuminate\Support\Facades\Storage;
+
+/** A subscriber of each kind and a message, so that the tables have rows. */
+function marketingRows(): void
+{
+    foreach (['pending', 'confirmed', 'unsubscribed'] as $status) {
+        $token = Subscriber::newToken();
+        Subscriber::create(['email' => $status.'@example.com', 'status' => $status, 'token' => $token, 'token_hash' => Subscriber::hashToken($token), 'consented_at' => now()]);
+    }
+
+    AccessibilityFeedback::create(['name' => 'Pat', 'contact' => 'pat@example.com', 'message' => 'The menu is hard to use.']);
+}
 
 // Signing in needs a session that lasts from one request to the next.
 beforeEach(fn () => config(['session.driver' => 'database']));
@@ -46,10 +60,11 @@ test('staff sign in with a code from their app', function () {
 test('axe finds nothing on the admin screens', function (string $path, int $width) {
     $this->actingAs(staff());
     makeBooking(['email_error' => 'BookingReceived: refused', 'customer_request' => 'change']);
+    marketingRows();
 
     $path = str_replace(
-        ['{home}', '{service}'],
-        [(string) Page::query()->where('slug', 'home')->value('id'), (string) Service::query()->where('slug', 'interior-detailing')->value('id')],
+        ['{home}', '{service}', '{post}'],
+        [(string) Page::query()->where('slug', 'home')->value('id'), (string) Service::query()->where('slug', 'interior-detailing')->value('id'), (string) Post::query()->value('id')],
         $path,
     );
 
@@ -60,6 +75,7 @@ test('axe finds nothing on the admin screens', function (string $path, int $widt
 })->with([
     '/admin/bookings', '/admin/bookings/create', '/admin/services', '/admin/services/create', '/admin/services/{service}/edit',
     '/admin/pages', '/admin/pages/{home}/edit', '/admin/reviews', '/admin/settings', '/admin/staff', '/admin/profile',
+    '/admin/posts', '/admin/posts/create', '/admin/posts/{post}/edit', '/admin/categories', '/admin/instagram', '/admin/subscribers', '/admin/accessibility-feedback',
 ])->with([390, 1440]);
 
 test('axe finds nothing on a booking and on its confirm box', function (int $width) {
@@ -133,3 +149,18 @@ test('a photo chosen on the profile page becomes the avatar', function (int $wid
         ->and(axeViolations($page))->toBe([]);
 
 })->with([390, 1440]);
+
+test('axe finds nothing in the pop-up forms of the marketing screens', function (string $path, string $button, int $width) {
+    $this->actingAs(staff());
+    marketingRows();
+
+    $page = visit($path)->resize($width, 900);
+    $page->assertPresent('h1.fi-header-heading');
+    $page->click($button)->wait(1);
+
+    expect(axeViolations($page))->toBe([]);
+})->with([
+    ['/admin/instagram', 'button:has-text("Add a post")'],
+    ['/admin/categories', 'button:has-text("New category")'],
+    ['/admin/accessibility-feedback', 'button:has-text("Open and record action") >> nth=0'],
+])->with([390, 1440]);

@@ -99,7 +99,9 @@ test('photos are shown with their descriptions once the studio adds them', funct
 });
 
 test('an unknown address is a 404 that never touches the database', function () {
+    // The first unknown address looks up the list of posts; after that it is cached.
     $this->get('/');
+    $this->get('/no-such-service/')->assertNotFound();
 
     DB::enableQueryLog();
     $this->get('/no-such-service/')->assertNotFound();

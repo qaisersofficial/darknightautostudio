@@ -67,8 +67,8 @@
                                     <h3 class="text-xl">{{ $post->title }}</h3>
                                     <p class="mt-3 grow">{{ $post->description }}</p>
                                     <p class="mt-4 flex flex-col items-start gap-3">
-                                        <a class="inline-flex min-h-11 items-center font-bold text-rust-light underline" href="{{ $post->url() }}">{{ $page->block('work.card_watch') }}<span class="sr-only">: {{ $post->title }}</span></a>
-                                        <button type="button" class="button button-outline hidden js:inline-flex" data-embed-button>{{ $page->block('work.card_show') }}<span class="sr-only">: {{ $post->title }}</span></button>
+                                        <a class="inline-flex min-h-11 items-center font-bold text-rust-light underline" href="{{ $post->url() }}">{{ $page->block('work.card_watch') }}<span class="sr-only">, {{ $post->title }}</span></a>
+                                        <button type="button" class="button button-outline hidden js:inline-flex" data-embed-button>{{ $page->block('work.card_show') }}<span class="sr-only">, {{ $post->title }}</span></button>
                                     </p>
                                 </article>
                             </li>

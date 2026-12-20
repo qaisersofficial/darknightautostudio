@@ -29,7 +29,7 @@
                 <x-form.error-summary :errors="$errors" form="feedback"
                     :heading="$f('errors.summary')" :text="$f('errors.summary_text')" />
 
-                <form class="mt-6" method="post" action="{{ App\Support\Link::to('accessibility') }}#feedback" novalidate data-booking-form>
+                <form class="mt-6" method="post" action="{{ App\Support\Link::to('accessibility') }}" novalidate data-booking-form>
                     <div class="trap">
                         <label for="feedback-website">Leave this empty</label>
                         <input id="feedback-website" name="website" type="text" tabindex="-1" autocomplete="off">

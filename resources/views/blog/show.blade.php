@@ -5,11 +5,11 @@
 <x-layout :title="$post->seo_title" :description="$post->description" :offer="true">
     <article class="px-4 py-12 sm:py-16">
         <div class="container-content">
-            <nav aria-label="Breadcrumb" class="text-sm">
-                <ol class="flex flex-wrap items-center">
-                    <li><a class="inline-flex min-h-11 items-center text-rust underline" href="/">Home</a><span aria-hidden="true" class="px-2">/</span></li>
-                    <li><a class="inline-flex min-h-11 items-center text-rust underline" href="{{ Link::to('diy-blog') }}">{{ $page->block('post.breadcrumb') }}</a><span aria-hidden="true" class="px-2">/</span></li>
-                    <li aria-current="page">{{ $post->title }}</li>
+            <nav aria-label="Breadcrumb">
+                <ol class="flex flex-wrap items-center gap-x-2 text-sm">
+                    <li><a class="inline-flex min-h-11 min-w-11 items-center justify-center underline underline-offset-4" href="/">Home</a></li>
+                    <li class="flex items-center gap-x-2"><span aria-hidden="true">/</span><a class="inline-flex min-h-11 min-w-11 items-center justify-center underline underline-offset-4" href="{{ Link::to('diy-blog') }}">{{ $page->block('post.breadcrumb') }}</a></li>
+                    <li class="flex items-center gap-x-2"><span aria-hidden="true">/</span><span aria-current="page">{{ $post->title }}</span></li>
                 </ol>
             </nav>
 
