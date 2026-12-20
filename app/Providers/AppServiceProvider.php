@@ -2,6 +2,7 @@
 
 namespace App\Providers;
 
+use App\Mail\Transport\GmailTransport;
 use App\Models\Service;
 use App\Models\Setting;
 use App\Models\User;
@@ -43,6 +44,13 @@ class AppServiceProvider extends ServiceProvider
         // don't wait long for it.
         Mail::extend('brevo', fn (): TransportInterface => (new BrevoTransportFactory(client: HttpClient::create(['timeout' => 10])))
             ->create(new Dsn('brevo+api', 'default', (string) config('services.brevo.key'))));
+
+        // Gmail's web API, for sending from a Google account.
+        Mail::extend('gmail', fn (): TransportInterface => new GmailTransport(
+            (string) config('services.gmail.client_id'),
+            (string) config('services.gmail.client_secret'),
+            (string) config('services.gmail.refresh_token'),
+        ));
 
         Password::defaults(fn (): Password => Password::min(User::PASSWORD_LENGTH));
 

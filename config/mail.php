@@ -62,6 +62,10 @@ return [
         ],
 
         // Registered in AppServiceProvider.
+        'gmail' => [
+            'transport' => 'gmail',
+        ],
+
         'brevo' => [
             'transport' => 'brevo',
         ],
