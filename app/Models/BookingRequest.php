@@ -4,6 +4,8 @@ namespace App\Models;
 
 use App\Support\CalendarFile;
 use App\Support\Link;
+use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Support\Carbon;
@@ -155,6 +157,31 @@ class BookingRequest extends Model
     public function endsAt(): Carbon
     {
         return ($this->confirmed_for ?? $this->created_at)->copy()->addMinutes($this->minutes());
+    }
+
+    /**
+     * This customer's other bookings, by email address or phone number, newest
+     * first.
+     *
+     * @return Collection<int, self>
+     */
+    public function others(): Collection
+    {
+        $email = mb_strtolower((string) $this->email);
+        $digits = $this->phoneDigits();
+
+        if ($email === '' && $digits === '') {
+            return new Collection;
+        }
+
+        return once(fn (): Collection => self::query()
+            ->whereKeyNot($this->id)
+            ->where(fn (Builder $query) => $query
+                ->when($email !== '', fn (Builder $query) => $query->orWhereRaw('lower(email) = ?', [$email]))
+                ->when($digits !== '', fn (Builder $query) => $query->orWhereRaw("regexp_replace(phone, '[^0-9]', '', 'g') = ?", [$digits])))
+            ->latest()
+            ->limit(20)
+            ->get());
     }
 
     /** Year, make and model, as far as the customer gave them. */

@@ -126,7 +126,7 @@ class ViewBooking extends ViewRecord
                     }),
                 Select::make('confirmed_minutes')->label('Expected length')->required()->selectablePlaceholder(false)
                     ->native()->live()
-                    ->options([60 => '1 hour', 120 => '2 hours', 180 => '3 hours', 240 => '4 hours', 360 => '6 hours', 480 => '8 hours']),
+                    ->options(BookingResource::lengths()),
             ])
             ->action(function (BookingRequest $record, array $data): void {
                 // Saved first, emailed second.
