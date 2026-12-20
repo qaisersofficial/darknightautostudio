@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\Category;
 use App\Models\Page;
 use App\Models\Post;
+use App\Models\Service;
 use App\Models\Setting;
 use Illuminate\Contracts\View\View;
 use Illuminate\Database\Eloquent\Collection;
@@ -44,6 +45,7 @@ class BlogController extends Controller
             'post' => $post,
             'page' => $this->page(),
             'related' => Post::query()->published()->whereKeyNot($post->id)->limit(2)->get(),
+            'services' => Service::query()->whereNull('parent_id')->ordered()->get(),
             'settings' => Setting::current(),
         ]);
     }

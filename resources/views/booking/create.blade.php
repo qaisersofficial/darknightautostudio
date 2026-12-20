@@ -5,7 +5,8 @@
     $methods = $page->choices('contact_methods', \App\Models\BookingRequest::CONTACT_METHODS);
     $chosenService = $old['service'] ?? '';
 @endphp
-<x-layout :title="($errors->any() ? $prefix.' ' : '').$page->seo_title" :description="$page->description">
+<x-layout :title="($errors->any() ? $prefix.' ' : '').$page->seo_title" :description="$page->description"
+    :schema="[App\Support\Seo::breadcrumbs([['name' => 'Home', 'url' => '/'], ['name' => $page->heading, 'url' => App\Support\Link::to('book-now')]])]">
     <div class="px-4 py-12 sm:py-16">
         <div class="container-content">
             <h1 class="max-w-3xl text-[1.9rem] sm:text-5xl">{{ $page->heading }}</h1>

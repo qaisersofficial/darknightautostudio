@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Page;
 use App\Models\Post;
 use App\Models\Service;
 use App\Models\Setting;
@@ -28,6 +29,8 @@ class ServiceController extends Controller
         return view($service->template === 'main' ? 'services.main' : 'services.sub', [
             'service' => $service,
             'related' => $service->related(),
+            'posts' => Post::query()->published()->limit(2)->get(),
+            'blogPage' => Page::cached('diy-blog'),
             'settings' => Setting::current(),
         ]);
     }

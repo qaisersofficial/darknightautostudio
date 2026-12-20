@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\MediaController;
+use App\Http\Controllers\SeoController;
 use App\Http\Middleware\AddTrailingSlash;
 use App\Http\Middleware\CachePublicPage;
 use App\Http\Middleware\NoIndex;
@@ -21,6 +22,9 @@ return Application::configure(basePath: dirname(__DIR__))
         then: function (): void {
             // Uploaded photos need neither the site's redirects nor its page cache.
             Route::get('/media/{path}', MediaController::class)->where('path', 'gallery/[A-Za-z0-9]+\.(?:jpg|jpeg|png|webp)');
+            // Search engine files: no slash, no cache, no session.
+            Route::get('/robots.txt', [SeoController::class, 'robots']);
+            Route::get('/sitemap.xml', [SeoController::class, 'sitemap']);
             Route::middleware('site')->group(__DIR__.'/../routes/site.php');
         },
     )

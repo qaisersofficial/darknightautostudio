@@ -70,6 +70,23 @@ class Post extends Model
         return filled($this->image_url) ? $this->image_url : null;
     }
 
+    /**
+     * Smaller copies of the photo for narrow screens, when it comes from
+     * Unsplash, which resizes on request. Null for any other photo.
+     */
+    public function imageSrcset(): ?string
+    {
+        $url = $this->image_url;
+
+        if (blank($url) || parse_url($url, PHP_URL_HOST) !== 'images.unsplash.com' || ! preg_match('/([?&])w=\d+/', $url)) {
+            return null;
+        }
+
+        return collect([400, 700, 1000])
+            ->map(fn (int $width): string => preg_replace('/([?&])w=\d+/', '${1}w='.$width, $url).' '.$width.'w')
+            ->implode(', ');
+    }
+
     /** The text under the title in lists: the excerpt, or the search description. */
     public function summary(): string
     {
