@@ -1,4 +1,4 @@
-@props(['settings'])
+@props(['settings', 'subscribe'])
 @php use App\Support\Link; @endphp
 <footer class="on-dark bg-brown px-4 pt-12 text-white">
     <div class="container-content grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
@@ -45,6 +45,25 @@
                 </ul>
             </div>
         @endif
+    </div>
+
+    <div class="container-content mt-10 grid gap-10 border-t border-white/30 pt-8 md:grid-cols-2">
+        <section aria-labelledby="footer-offers-heading">
+            <h2 id="footer-offers-heading" class="text-xl">{{ $subscribe->block('footer.heading') }}</h2>
+            <p class="mt-2">{{ $subscribe->block('footer.text') }}</p>
+            <x-subscribe-fields id="footer" source="footer" :subscribe="$subscribe" />
+        </section>
+
+        <section aria-labelledby="footer-search-heading">
+            <h2 id="footer-search-heading" class="text-xl">Search This Website</h2>
+            <form class="mt-2" role="search" method="get" action="{{ Link::to('search') }}">
+                <label class="field-label" for="footer-search">Search words</label>
+                <div class="mt-2 flex flex-wrap gap-3">
+                    <input class="field-input mt-0! min-w-0 flex-1" id="footer-search" name="q" type="search" maxlength="100" autocomplete="off">
+                    <button type="submit" class="button button-outline">Search</button>
+                </div>
+            </form>
+        </section>
     </div>
 
     <div class="container-content mt-10 border-t border-white/30 py-6 text-sm">

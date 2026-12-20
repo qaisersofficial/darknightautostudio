@@ -42,6 +42,16 @@
                         </p>
                     @endif
 
+                    @if ($page->block('map.show') !== '')
+                        {{-- Google's map loads only when asked for: it needs the address, and Google sets cookies. --}}
+                        <div class="mt-3" data-embed data-height="360"
+                            data-src="https://www.google.com/maps?q={{ rawurlencode($settings->street.', '.$settings->city.', '.$settings->province.' '.$settings->postal_code) }}&amp;output=embed"
+                            data-title="{{ $page->block('map.title') }}">
+                            <button type="button" class="button button-outline hidden js:inline-flex text-ink" data-embed-button>{{ $page->block('map.show') }}</button>
+                            <p class="mt-3 text-grey-dark">{{ $page->block('map.note') }}</p>
+                        </div>
+                    @endif
+
                     @if ($settings->hours)
                         <h2 class="mt-10 text-2xl">{{ $page->block('hours.heading') }}</h2>
                         <p class="mt-3">{{ $settings->hours }}</p>

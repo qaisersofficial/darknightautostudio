@@ -1,5 +1,5 @@
 @php use App\Support\Link; @endphp
-<x-layout :title="$page->seo_title" :description="$page->description">
+<x-layout :title="$page->seo_title" :description="$page->description" :offer="true">
     <section class="on-dark bg-ink bg-[radial-gradient(ellipse_at_top_right,_#3c1a11_0%,_transparent_60%)] px-4 py-16 text-white sm:py-24" aria-labelledby="page-heading">
         <div class="container-content">
             <h1 id="page-heading">
@@ -57,6 +57,26 @@
                 <p class="eyebrow">{{ $page->block('work.eyebrow') }}</p>
                 <h2 id="work-heading" class="mt-2 text-3xl sm:text-4xl">{{ $page->block('work.heading') }}</h2>
                 <p class="mt-4 max-w-2xl">{{ $page->block('work.text') }}</p>
+
+                @if ($instagram->isNotEmpty())
+                    <ul class="mt-8 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+                        @foreach ($instagram as $post)
+                            <li>
+                                <article class="flex h-full flex-col rounded-image border border-white/15 bg-card p-6" data-embed
+                                    data-src="{{ $post->embedUrl() }}" data-title="{{ $page->block('work.card_frame') }} {{ $post->title }}" data-height="560">
+                                    <h3 class="text-xl">{{ $post->title }}</h3>
+                                    <p class="mt-3 grow">{{ $post->description }}</p>
+                                    <p class="mt-4 flex flex-col items-start gap-3">
+                                        <a class="inline-flex min-h-11 items-center font-bold text-rust-light underline" href="{{ $post->url() }}">{{ $page->block('work.card_watch') }}<span class="sr-only">: {{ $post->title }}</span></a>
+                                        <button type="button" class="button button-outline hidden js:inline-flex" data-embed-button>{{ $page->block('work.card_show') }}<span class="sr-only">: {{ $post->title }}</span></button>
+                                    </p>
+                                </article>
+                            </li>
+                        @endforeach
+                    </ul>
+                    <p class="mt-4 max-w-2xl text-sm">{{ $page->block('work.card_note') }}</p>
+                @endif
+
                 <p class="mt-8">
                     <a class="button button-outline" href="{{ $settings->instagram_url }}">{{ $page->block('work.link') }}</a>
                 </p>

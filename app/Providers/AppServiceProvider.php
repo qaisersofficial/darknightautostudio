@@ -3,6 +3,7 @@
 namespace App\Providers;
 
 use App\Mail\Transport\GmailTransport;
+use App\Models\Page;
 use App\Models\Service;
 use App\Models\Setting;
 use App\Models\User;
@@ -57,7 +58,7 @@ class AppServiceProvider extends ServiceProvider
         // Every page shows the business details and the services menu. Both are
         // cached, so the "not found" page doesn't wake the database.
         View::composer('components.layout', function (\Illuminate\View\View $view): void {
-            $view->with(['settings' => Setting::current(), 'menu' => Service::menu()]);
+            $view->with(['settings' => Setting::current(), 'menu' => Service::menu(), 'subscribe' => Page::cached('subscribe')]);
         });
     }
 }

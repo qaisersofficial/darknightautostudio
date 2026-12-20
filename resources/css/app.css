@@ -347,3 +347,53 @@ html.js .site-nav:not(.is-open) .nav-list {
         display: none;
     }
 }
+
+@layer components {
+    /* Sections slide up a little as they scroll into view. Only a movement, never
+       a fade, so text colours (and their contrast) stay the same throughout.
+       Only with JavaScript, and never when the device asks for less motion. */
+    @media (prefers-reduced-motion: no-preference) {
+        .rise {
+            transform: translateY(1.5rem);
+            transition: transform 500ms ease-out;
+        }
+
+        .rise.is-risen {
+            transform: none;
+        }
+    }
+
+    /* A wide table in a post scrolls inside its own box. */
+    .table-scroll {
+        max-width: 100%;
+        overflow-x: auto;
+        border: 1px solid #767676;
+        border-radius: 0.375rem;
+
+        & table {
+            min-width: 36rem;
+            border-collapse: collapse;
+            font-size: 0.95rem;
+        }
+
+        & th {
+            background-color: var(--color-brown);
+            color: #ffffff;
+            text-align: left;
+        }
+
+        & th,
+        & td {
+            padding: 0.75rem 1rem;
+            vertical-align: top;
+        }
+
+        & td {
+            border-top: 1px solid #c4c4c4;
+        }
+    }
+
+    .prose .table-scroll {
+        max-width: 100%;
+    }
+}

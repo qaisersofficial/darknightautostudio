@@ -69,3 +69,76 @@ const summary = document.querySelector('[data-error-summary]');
 if (summary && document.activeElement !== summary) {
     summary.focus();
 }
+
+// Content from other companies (an Instagram post, Google's map) is only loaded
+// when its button is pressed. Without this script, the links beside it work.
+for (const box of document.querySelectorAll('[data-embed]')) {
+    const button = box.querySelector('[data-embed-button]');
+
+    button?.addEventListener('click', () => {
+        const frame = document.createElement('iframe');
+        frame.src = box.dataset.src;
+        frame.title = box.dataset.title ?? '';
+        frame.loading = 'lazy';
+        frame.height = box.dataset.height ?? '400';
+        frame.className = 'mt-4 w-full rounded-lg border-0 bg-white';
+        frame.referrerPolicy = 'no-referrer';
+        button.replaceWith(frame);
+        frame.focus();
+    });
+}
+
+// The offer box: shown once to each visitor, a few seconds in, on larger screens.
+// "Seen" is kept in this browser only (no cookie).
+const offer = document.querySelector('[data-offer]');
+
+if (offer && window.matchMedia('(min-width: 640px)').matches) {
+    const key = 'dk-offer-seen';
+    let seen = false;
+
+    try {
+        seen = window.localStorage.getItem(key) === '1';
+    } catch {
+        seen = true;
+    }
+
+    const close = () => {
+        offer.hidden = true;
+    };
+
+    offer.querySelector('[data-offer-close]')?.addEventListener('click', close);
+    offer.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape') {
+            close();
+        }
+    });
+
+    if (!seen) {
+        window.setTimeout(() => {
+            offer.hidden = false;
+            try {
+                window.localStorage.setItem(key, '1');
+            } catch {
+                // Not remembering is fine.
+            }
+        }, Number(offer.dataset.delay ?? 6000));
+    }
+}
+
+// Sections slide up a little as they scroll into view, unless the device asks for less motion.
+if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const sections = [...document.querySelectorAll('main section')].filter((section) => section.getBoundingClientRect().top > window.innerHeight);
+    const observer = new IntersectionObserver((entries) => {
+        for (const entry of entries) {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('is-risen');
+                observer.unobserve(entry.target);
+            }
+        }
+    }, { threshold: 0.05 });
+
+    for (const section of sections) {
+        section.classList.add('rise');
+        observer.observe(section);
+    }
+}

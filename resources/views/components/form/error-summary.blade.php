@@ -1,5 +1,5 @@
 {{-- Lists every error with a link to its field, and takes focus when the page loads. --}}
-@props(['errors', 'heading', 'text', 'targets' => []])
+@props(['errors', 'heading', 'text', 'targets' => [], 'form' => 'booking'])
 @if ($errors->any())
     <div class="error-summary" tabindex="-1" autofocus data-error-summary aria-labelledby="error-summary-heading">
         <h2 id="error-summary-heading" class="text-2xl">{{ $heading }}</h2>
@@ -12,7 +12,7 @@
             <ul class="mt-3">
                 @foreach ($errors->keys() as $key)
                     @continue($key === 'form')
-                    <li><a class="inline-flex min-h-11 items-center font-bold text-rust underline" href="#{{ $targets[$key] ?? 'booking-'.$key }}">{{ $errors->first($key) }}</a></li>
+                    <li><a class="inline-flex min-h-11 items-center font-bold text-rust underline" href="#{{ $targets[$key] ?? $form.'-'.$key }}">{{ $errors->first($key) }}</a></li>
                 @endforeach
             </ul>
         @endif

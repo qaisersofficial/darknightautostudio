@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\InstagramPost;
 use App\Models\Page;
 use App\Models\Review;
 use App\Models\Service;
@@ -17,6 +18,7 @@ class HomeController extends Controller
             'settings' => Setting::current(),
             'services' => Service::query()->where('on_home', true)->ordered()->get(),
             'reviews' => Review::query()->published()->get(),
+            'instagram' => InstagramPost::query()->published()->get(),
         ]);
     }
 }
