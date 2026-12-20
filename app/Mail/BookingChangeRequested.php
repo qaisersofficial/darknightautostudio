@@ -15,7 +15,7 @@ class BookingChangeRequested extends BookingMail
 
         return new Envelope(
             subject: $this->page->text("email.{$kind}_subject", $this->values()),
-            replyTo: [new Address($this->booking->email, $this->booking->name)],
+            replyTo: $this->booking->email === null ? [] : [new Address($this->booking->email, $this->booking->name)],
         );
     }
 

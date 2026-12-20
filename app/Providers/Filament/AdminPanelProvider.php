@@ -2,6 +2,8 @@
 
 namespace App\Providers\Filament;
 
+use App\Filament\Pages\EditProfile;
+use App\Filament\Pages\ToDo;
 use App\Filament\Support\InitialsAvatar;
 use App\Http\Middleware\PrivateAdminPage;
 use Filament\Auth\MultiFactor\App\AppAuthentication;
@@ -31,12 +33,13 @@ class AdminPanelProvider extends PanelProvider
             ->path('admin')
             ->brandName('Dark Knight Auto Studio')
             ->login()
-            ->profile(isSimple: false)
+            ->profile(EditProfile::class, isSimple: false)
             // Every account must set up an authenticator app before it can do anything.
             ->multiFactorAuthentication(AppAuthentication::make()->recoverable()->brandName('Dark Knight Auto Studio'), isRequired: true)
             // Darker shades than the defaults, so text on them stays readable.
             ->colors(['primary' => Color::hex('#bc5234'), 'gray' => Color::Slate])
             ->defaultAvatarProvider(InitialsAvatar::class)
+            ->pages([ToDo::class])
             ->unsavedChangesAlerts()
             // One colour scheme to keep readable and to test.
             ->darkMode(false)

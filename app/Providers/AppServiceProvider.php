@@ -8,10 +8,15 @@ use App\Models\User;
 use App\Support\LockTables;
 use Illuminate\Database\Events\MigrationsEnded;
 use Illuminate\Support\Facades\Event;
+use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\View;
 use Illuminate\Support\Facades\Vite;
 use Illuminate\Support\ServiceProvider;
 use Illuminate\Validation\Rules\Password;
+use Symfony\Component\HttpClient\HttpClient;
+use Symfony\Component\Mailer\Bridge\Brevo\Transport\BrevoTransportFactory;
+use Symfony\Component\Mailer\Transport\Dsn;
+use Symfony\Component\Mailer\Transport\TransportInterface;
 
 class AppServiceProvider extends ServiceProvider
 {
@@ -33,6 +38,11 @@ class AppServiceProvider extends ServiceProvider
         Vite::createAssetPathsUsing(fn (string $path): string => '/'.$path);
 
         Event::listen(MigrationsEnded::class, LockTables::class);
+
+        // Brevo's web API. The request is waiting while an email is sent, so
+        // don't wait long for it.
+        Mail::extend('brevo', fn (): TransportInterface => (new BrevoTransportFactory(client: HttpClient::create(['timeout' => 10])))
+            ->create(new Dsn('brevo+api', 'default', (string) config('services.brevo.key'))));
 
         Password::defaults(fn (): Password => Password::min(User::PASSWORD_LENGTH));
 

@@ -6,7 +6,10 @@
 <script>
     // A table that scrolls sideways has to be reachable by keyboard (WCAG 2.1.1).
     (() => {
-        const repair = () => document.querySelectorAll('.fi-ta-content-ctn').forEach((box) => {
+        // The title of a pop-up message is not a heading of the page (heading order, WCAG 1.3.1).
+        const plainTitles = () => document.querySelectorAll('h3.fi-no-notification-title:not([role])')
+            .forEach((title) => title.setAttribute('role', 'presentation'));
+        const scrollingTables = () => document.querySelectorAll('.fi-ta-content-ctn').forEach((box) => {
             const scrolls = box.scrollWidth > box.clientWidth;
             if (scrolls === box.hasAttribute('tabindex')) return;
             if (scrolls) {
@@ -17,6 +20,7 @@
                 ['tabindex', 'role', 'aria-label'].forEach((name) => box.removeAttribute(name));
             }
         });
+        const repair = () => { plainTitles(); scrollingTables(); };
         let queued = false;
         const queue = () => {
             if (queued) return;

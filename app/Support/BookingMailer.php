@@ -35,7 +35,7 @@ class BookingMailer
     /** Tells the customer the confirmed time, with a calendar file. */
     public function sendConfirmation(BookingRequest $booking): void
     {
-        $booking->update(['confirmation_emailed_at' => null]);
+        $booking->update(['confirmation_emailed_at' => null, 'email_handled_at' => null]);
 
         $this->deliver($booking, ['confirmation']);
     }
@@ -44,13 +44,23 @@ class BookingMailer
     public function retry(BookingRequest $booking): void
     {
         $emails = array_keys(array_filter([
-            'received' => $booking->customer_emailed_at === null,
-            'alert' => $booking->studio_emailed_at === null,
+            'received' => $booking->customer_emailed_at === null && ($booking->source === 'web' || str_contains((string) $booking->email_error, 'BookingReceived')),
+            'alert' => $booking->studio_emailed_at === null && $booking->source === 'web',
             'confirmation' => $booking->status === 'confirmed' && $booking->confirmation_emailed_at === null,
             'change' => $booking->customer_request !== null && $booking->email_error !== null,
         ]));
 
         $this->deliver($booking, $emails);
+    }
+
+    /**
+     * Sends one email again, even if it is recorded as sent.
+     *
+     * @param  "received"|"alert"  $email
+     */
+    public function sendAgain(BookingRequest $booking, string $email): void
+    {
+        $this->deliver($booking, [$email]);
     }
 
     /**
@@ -60,7 +70,12 @@ class BookingMailer
      */
     private function deliver(BookingRequest $booking, array $emails): void
     {
-        if (! $this->configured($booking)) {
+        // A caller may have no email address: there is nothing to send them.
+        if ($booking->email === null) {
+            $emails = array_values(array_diff($emails, ['received', 'confirmation']));
+        }
+
+        if ($emails === [] || ! $this->configured($booking)) {
             return;
         }
 
@@ -70,9 +85,9 @@ class BookingMailer
 
         foreach ($emails as $email) {
             [$to, $mail, $sentColumn] = match ($email) {
-                'received' => [$booking->email, new BookingReceived($booking, $page, $settings), 'customer_emailed_at'],
+                'received' => [(string) $booking->email, new BookingReceived($booking, $page, $settings), 'customer_emailed_at'],
                 'alert' => [$settings->bookingInbox(), new BookingAlert($booking, $page, $settings), 'studio_emailed_at'],
-                'confirmation' => [$booking->email, new BookingConfirmed($booking, $page, $settings), 'confirmation_emailed_at'],
+                'confirmation' => [(string) $booking->email, new BookingConfirmed($booking, $page, $settings), 'confirmation_emailed_at'],
                 default => [$settings->bookingInbox(), new BookingChangeRequested($booking, $page, $settings), null],
             };
 
@@ -82,21 +97,36 @@ class BookingMailer
         }
 
         $booking->email_error = $errors === [] ? null : implode("\n", $errors);
+
+        if ($errors !== []) {
+            $booking->email_handled_at = null;
+        }
+
         $booking->save();
     }
 
     /**
-     * On Render, emails go through Resend's web API. Without its key, nothing is
-     * sent: the booking is kept and marked so staff can see it.
+     * Whether an email can really leave. Without this, the "log" mailer, which
+     * only writes to a file, would count as sent. The booking is kept and
+     * marked so staff can see that nothing went.
      */
     private function configured(BookingRequest $booking): bool
     {
-        if (config('mail.default') !== 'resend' || filled(config('services.resend.key'))) {
+        $mailer = (string) config('mail.default');
+
+        $problem = match (true) {
+            app()->isProduction() && in_array($mailer, ['log', 'array'], true) => "MAIL_MAILER is \"{$mailer}\", which sends nothing",
+            $mailer === 'resend' && blank(config('services.resend.key')) => 'no email key is set (RESEND_API_KEY)',
+            $mailer === 'brevo' && blank(config('services.brevo.key')) => 'no email key is set (BREVO_API_KEY)',
+            default => null,
+        };
+
+        if ($problem === null) {
             return true;
         }
 
-        Log::warning('Booking emails skipped: RESEND_API_KEY is not set.', ['reference' => $booking->reference]);
-        $booking->update(['email_error' => 'Not sent: no email key is set (RESEND_API_KEY).']);
+        Log::warning('Booking emails skipped: '.$problem.'.', ['reference' => $booking->reference]);
+        $booking->update(['email_error' => 'Not sent: '.$problem.'.', 'email_handled_at' => null]);
 
         return false;
     }
