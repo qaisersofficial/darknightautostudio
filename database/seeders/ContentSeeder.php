@@ -21,9 +21,17 @@ class ContentSeeder extends Seeder
             Setting::create($this->content('settings'));
         }
 
-        // Pages added in later versions are created; existing ones are never touched.
+        // Pages and short texts added in later versions are created; anything
+        // already there is never changed.
         foreach ($this->content('pages') as $page) {
-            Page::query()->firstOrCreate(['slug' => $page['slug']], $page);
+            $existing = Page::query()->firstOrCreate(['slug' => $page['slug']], $page);
+
+            // The stored values win over the shipped ones.
+            $blocks = array_replace_recursive($page['blocks'] ?? [], $existing->blocks ?? []);
+
+            if ($blocks != ($existing->blocks ?? [])) {
+                $existing->update(['blocks' => $blocks]);
+            }
         }
 
         if (Service::query()->doesntExist()) {

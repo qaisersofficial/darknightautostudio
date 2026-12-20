@@ -44,6 +44,14 @@ services:
         value: resend
       - key: MAIL_FROM_NAME
         value: Dark Knight Auto Studio
+      # Photos uploaded in the admin go to Supabase Storage. Uploads stay off
+      # until the storage keys below are filled in.
+      - key: MEDIA_DRIVER
+        value: s3
+      - key: AWS_BUCKET
+        value: media
+      - key: AWS_DEFAULT_REGION
+        value: us-east-2
       # Secrets: typed into Render's dashboard, never committed.
       - key: APP_KEY
         sync: false
@@ -53,4 +61,11 @@ services:
         sync: false
       # An address on a domain verified in Resend, such as bookings@mail.example.
       - key: MAIL_FROM_ADDRESS
+        sync: false
+      # From Supabase: Storage, then S3 settings (endpoint and a new access key).
+      - key: AWS_ENDPOINT
+        sync: false
+      - key: AWS_ACCESS_KEY_ID
+        sync: false
+      - key: AWS_SECRET_ACCESS_KEY
         sync: false

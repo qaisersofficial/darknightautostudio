@@ -6,6 +6,9 @@
 vendor
 node_modules
 public/build
+public/css
+public/fonts
+public/js
 public/hot
 public/storage
 storage/logs/*

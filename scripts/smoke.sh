@@ -36,5 +36,11 @@ check / 200
 check /up 200
 check /no-such-page/ 404
 
+# The staff sign-in opens, and the files it needs were published.
+for path in /admin/login /css/filament/filament/app.css /js/filament/filament/app.js; do
+    status=$(curl -sS -o /dev/null -w '%{http_code}' --max-time 90 "$base$path")
+    [ "$status" = 200 ] || fail "$path answered '$status', expected 200"
+done
+
 [ "$failed" -eq 0 ] && echo "All checks passed for $base"
 exit "$failed"

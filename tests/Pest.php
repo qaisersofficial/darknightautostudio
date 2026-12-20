@@ -1,5 +1,7 @@
 <?php
 
+use App\Models\BookingRequest;
+use App\Models\User;
 use Database\Seeders\ContentSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
@@ -48,4 +50,37 @@ function axeViolations(mixed $page): array
         ),
         $violations,
     ));
+}
+
+/** A member of staff who has set up two-factor login. */
+function staff(): User
+{
+    $user = User::factory()->create();
+    $user->saveAppAuthenticationSecret('JBSWY3DPEHPK3PXP');
+
+    return $user;
+}
+
+/**
+ * A saved booking request.
+ *
+ * @param  array<string, mixed>  $attributes
+ */
+function makeBooking(array $attributes = []): BookingRequest
+{
+    $token = BookingRequest::newToken();
+
+    return BookingRequest::create($attributes + [
+        'reference' => BookingRequest::newReference(),
+        'token' => $token,
+        'token_hash' => BookingRequest::hashToken($token),
+        'name' => 'Alex Visitor',
+        'email' => 'alex@example.com',
+        'phone' => '204 555 0100',
+        'contact_method' => 'email',
+        'service_name' => 'Window Tinting',
+        'preferred_date' => now()->addWeek()->toDateString(),
+        'preferred_time' => 'morning',
+        'consented_at' => now(),
+    ]);
 }

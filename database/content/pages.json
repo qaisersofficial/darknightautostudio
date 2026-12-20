@@ -305,6 +305,9 @@
                 "cancel_subject": "Cancellation requested for booking :reference",
                 "change_intro": ":name asked to change booking :reference.",
                 "cancel_intro": ":name asked to cancel booking :reference.",
+                "confirmed_subject": "Your booking :reference is confirmed",
+                "confirmed_intro": "Hi :name, your :service appointment is confirmed for :when.",
+                "confirmed_calendar": "A calendar file is attached, so you can add the appointment to your calendar.",
                 "signoff": "Dark Knight Auto Studio"
             }
         }

@@ -2,7 +2,9 @@
 
 # PHP packages, without development tools.
 FROM dunglas/frankenphp:1.14.1-php8.5 AS base
-RUN install-php-extensions pdo_pgsql intl gd zip opcache
+# timezonedb: the newest time zone rules. Manitoba stopped changing its clocks in
+# 2026, which the database built into PHP may not know yet.
+RUN install-php-extensions pdo_pgsql intl gd zip opcache timezonedb
 
 FROM base AS vendor
 COPY --from=composer:2 /usr/bin/composer /usr/bin/composer
