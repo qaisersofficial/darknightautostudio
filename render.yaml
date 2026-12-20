@@ -38,8 +38,10 @@ services:
       # Links in emails are built from this, never from the request.
       - key: APP_URL
         value: https://darknightautostudio.onrender.com
-      # Booking emails go through Resend's web API: Render blocks the SMTP ports.
-      # Without a key, bookings are still saved and the emails are skipped.
+      # Booking emails go through a web API, because Render blocks the SMTP ports:
+      # "resend" or "brevo", with that service's key. Without a key, bookings are
+      # still saved and marked "Not sent". Resend needs a verified domain to
+      # reach customers; Brevo works with one verified sender address.
       - key: MAIL_MAILER
         value: resend
       - key: MAIL_FROM_NAME
@@ -59,7 +61,10 @@ services:
         sync: false
       - key: RESEND_API_KEY
         sync: false
-      # An address on a domain verified in Resend, such as bookings@mail.example.
+      # Only when MAIL_MAILER is brevo.
+      - key: BREVO_API_KEY
+        sync: false
+      # A sender the email service has verified, such as bookings@mail.example.
       - key: MAIL_FROM_ADDRESS
         sync: false
       # From Supabase: Storage, then S3 settings (endpoint and a new access key).

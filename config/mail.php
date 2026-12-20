@@ -61,6 +61,11 @@ return [
             // ],
         ],
 
+        // Registered in AppServiceProvider.
+        'brevo' => [
+            'transport' => 'brevo',
+        ],
+
         'resend' => [
             'transport' => 'resend',
         ],
