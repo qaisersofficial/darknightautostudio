@@ -77,7 +77,8 @@ jobs:
 
       # Manitoba has stayed on UTC-5 all year since 2026.
       - name: Time zone rules in the image
-        run: docker run --rm --entrypoint php darknight -r 'exit((new DateTime("2027-01-05", new DateTimeZone("America/Winnipeg")))->format("P") === "-05:00" ? 0 : 1);'
+        run: |
+          docker run --rm --entrypoint php darknight -r 'exit((new DateTime("2027-01-05", new DateTimeZone("America/Winnipeg")))->format("P") === "-05:00" ? 0 : 1);'
 
       - name: Start the container
         run: |
