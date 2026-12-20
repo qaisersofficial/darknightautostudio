@@ -39,7 +39,7 @@ test('staff sign in with a code from their app', function () {
     $page->fill('input[autocomplete="one-time-code"]', $code);
 
     // Let the redirect finish before looking at the next screen.
-    $page->wait(2)->assertPathContains('/admin/bookings');
+    $page->wait(2)->assertSee('Needs action');
 });
 
 test('axe finds nothing on the admin screens', function (string $path, int $width) {

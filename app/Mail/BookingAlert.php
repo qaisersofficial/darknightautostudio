@@ -13,7 +13,7 @@ class BookingAlert extends BookingMail
     {
         return new Envelope(
             subject: $this->page->text('email.studio_subject', $this->values()),
-            replyTo: [new Address($this->booking->email, $this->booking->name)],
+            replyTo: $this->booking->email === null ? [] : [new Address($this->booking->email, $this->booking->name)],
         );
     }
 

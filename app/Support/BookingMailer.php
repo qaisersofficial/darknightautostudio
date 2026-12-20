@@ -35,7 +35,7 @@ class BookingMailer
     /** Tells the customer the confirmed time, with a calendar file. */
     public function sendConfirmation(BookingRequest $booking): void
     {
-        $booking->update(['confirmation_emailed_at' => null]);
+        $booking->update(['confirmation_emailed_at' => null, 'email_handled_at' => null]);
 
         $this->deliver($booking, ['confirmation']);
     }
@@ -44,8 +44,8 @@ class BookingMailer
     public function retry(BookingRequest $booking): void
     {
         $emails = array_keys(array_filter([
-            'received' => $booking->customer_emailed_at === null,
-            'alert' => $booking->studio_emailed_at === null,
+            'received' => $booking->customer_emailed_at === null && ($booking->source === 'web' || $booking->email_error !== null),
+            'alert' => $booking->studio_emailed_at === null && $booking->source === 'web',
             'confirmation' => $booking->status === 'confirmed' && $booking->confirmation_emailed_at === null,
             'change' => $booking->customer_request !== null && $booking->email_error !== null,
         ]));
@@ -70,7 +70,12 @@ class BookingMailer
      */
     private function deliver(BookingRequest $booking, array $emails): void
     {
-        if (! $this->configured($booking)) {
+        // A caller may have no email address: there is nothing to send them.
+        if ($booking->email === null) {
+            $emails = array_values(array_diff($emails, ['received', 'confirmation']));
+        }
+
+        if ($emails === [] || ! $this->configured($booking)) {
             return;
         }
 
@@ -80,9 +85,9 @@ class BookingMailer
 
         foreach ($emails as $email) {
             [$to, $mail, $sentColumn] = match ($email) {
-                'received' => [$booking->email, new BookingReceived($booking, $page, $settings), 'customer_emailed_at'],
+                'received' => [(string) $booking->email, new BookingReceived($booking, $page, $settings), 'customer_emailed_at'],
                 'alert' => [$settings->bookingInbox(), new BookingAlert($booking, $page, $settings), 'studio_emailed_at'],
-                'confirmation' => [$booking->email, new BookingConfirmed($booking, $page, $settings), 'confirmation_emailed_at'],
+                'confirmation' => [(string) $booking->email, new BookingConfirmed($booking, $page, $settings), 'confirmation_emailed_at'],
                 default => [$settings->bookingInbox(), new BookingChangeRequested($booking, $page, $settings), null],
             };
 
@@ -92,6 +97,11 @@ class BookingMailer
         }
 
         $booking->email_error = $errors === [] ? null : implode("\n", $errors);
+
+        if ($errors !== []) {
+            $booking->email_handled_at = null;
+        }
+
         $booking->save();
     }
 
@@ -116,7 +126,7 @@ class BookingMailer
         }
 
         Log::warning('Booking emails skipped: '.$problem.'.', ['reference' => $booking->reference]);
-        $booking->update(['email_error' => 'Not sent: '.$problem.'.']);
+        $booking->update(['email_error' => 'Not sent: '.$problem.'.', 'email_handled_at' => null]);
 
         return false;
     }

@@ -7,6 +7,7 @@ use App\Filament\Support\EmailProblem;
 use App\Http\Controllers\BookingController;
 use App\Models\BookingRequest;
 use App\Models\Setting;
+use App\Support\AppointmentCheck;
 use App\Support\BookingMailer;
 use App\Support\CalendarFile;
 use Closure;
@@ -18,6 +19,7 @@ use Filament\Forms\Components\Select;
 use Filament\Forms\Components\Textarea;
 use Filament\Notifications\Notification;
 use Filament\Resources\Pages\ViewRecord;
+use Filament\Schemas\Components\Utilities\Get;
 use Filament\Support\Icons\Heroicon;
 use Illuminate\Support\Carbon;
 
@@ -50,6 +52,15 @@ class ViewBooking extends ViewRecord
                     Notification::make()->success()->title('Marked as handled.')->send();
                 }),
 
+            Action::make('emailHandled')->label('Stop flagging emails')->color('gray')
+                ->visible(fn (BookingRequest $record): bool => $record->hasUnsentEmail())
+                ->requiresConfirmation()
+                ->modalDescription('Use this once you have told the customer another way. The booking leaves the to-do list for this.')
+                ->action(function (BookingRequest $record): void {
+                    $record->update(['email_handled_at' => now(), 'email_error' => null]);
+                    Notification::make()->success()->title('Done.')->send();
+                }),
+
             Action::make('notes')->label('Edit notes')->color('gray')
                 ->fillForm(fn (BookingRequest $record): array => ['staff_notes' => $record->staff_notes])
                 ->schema([Textarea::make('staff_notes')->label('Staff notes')->rows(5)->maxLength(5000)])
@@ -74,7 +85,7 @@ class ViewBooking extends ViewRecord
                     fn (): string => 'The alert for this request will be emailed to '.Setting::current()->bookingInbox().'.'),
 
                 Action::make('resendConfirmation')->label('Send confirmation again')
-                    ->visible(fn (BookingRequest $record): bool => $record->status === 'confirmed' && $record->confirmation_emailed_at !== null)
+                    ->visible(fn (BookingRequest $record): bool => $record->status === 'confirmed' && $record->email !== null && $record->confirmation_emailed_at !== null)
                     ->requiresConfirmation()
                     ->modalDescription(fn (BookingRequest $record): string => 'The confirmed time will be emailed to '.$record->email.'.')
                     ->action(function (BookingRequest $record): void {
@@ -94,8 +105,10 @@ class ViewBooking extends ViewRecord
             ->label(fn (BookingRequest $record): string => $record->status === 'confirmed' ? 'Change time' : 'Confirm')
             ->color('success')
             ->visible(fn (BookingRequest $record): bool => $record->isOpen())
-            ->modalDescription('The customer is emailed this time with a calendar file.')
-            ->modalSubmitActionLabel('Confirm and email')
+            ->modalDescription(fn (BookingRequest $record): string => $record->email === null
+                ? 'There is no email address for this customer. Tell them the time yourself.'
+                : 'The customer is emailed this time with a calendar file.')
+            ->modalSubmitActionLabel(fn (BookingRequest $record): string => $record->email === null ? 'Confirm' : 'Confirm and email')
             ->fillForm(fn (BookingRequest $record): array => [
                 'confirmed_for' => $record->confirmed_for,
                 'confirmed_minutes' => $record->confirmed_minutes ?? CalendarFile::DEFAULT_MINUTES,
@@ -103,6 +116,8 @@ class ViewBooking extends ViewRecord
             ->schema([
                 DateTimePicker::make('confirmed_for')->label('Date and time (Winnipeg)')
                     ->timezone(BookingController::TIME_ZONE)->seconds(false)->required()
+                    ->live(onBlur: true)
+                    ->helperText(fn (Get $get, BookingRequest $record): ?string => $this->timeWarnings($get('confirmed_for'), $get('confirmed_minutes'), $record))
                     // The box holds Winnipeg time, so "after now" has to be judged there.
                     ->rule(fn (): Closure => function (string $attribute, mixed $value, Closure $fail): void {
                         if (Carbon::parse((string) $value, BookingController::TIME_ZONE)->isPast()) {
@@ -110,7 +125,7 @@ class ViewBooking extends ViewRecord
                         }
                     }),
                 Select::make('confirmed_minutes')->label('Expected length')->required()->selectablePlaceholder(false)
-                    ->native()
+                    ->native()->live()
                     ->options([60 => '1 hour', 120 => '2 hours', 180 => '3 hours', 240 => '4 hours', 360 => '6 hours', 480 => '8 hours']),
             ])
             ->action(function (BookingRequest $record, array $data): void {
@@ -121,8 +136,24 @@ class ViewBooking extends ViewRecord
                     'confirmed_minutes' => (int) $data['confirmed_minutes'],
                 ]);
                 app(BookingMailer::class)->sendConfirmation($record);
-                $this->report($record, 'Booking confirmed and the customer emailed.');
+                $this->report($record, $record->email === null ? 'Booking confirmed. Tell the customer the time.' : 'Booking confirmed and the customer emailed.');
+
+                if (($warnings = AppointmentCheck::for($record)) !== []) {
+                    Notification::make()->warning()->title('Check the time')->body(implode(' ', $warnings))->persistent()->send();
+                }
             });
+    }
+
+    /** Shown under the date box while it is filled in. */
+    private function timeWarnings(mixed $time, mixed $minutes, BookingRequest $record): ?string
+    {
+        if (blank($time)) {
+            return null;
+        }
+
+        $warnings = AppointmentCheck::warnings(Carbon::parse((string) $time, BookingController::TIME_ZONE)->utc(), (int) $minutes, $record->id);
+
+        return $warnings === [] ? null : 'Warning: '.implode(' ', $warnings);
     }
 
     /**
@@ -135,7 +166,8 @@ class ViewBooking extends ViewRecord
         $column = $email === 'received' ? 'customer_emailed_at' : 'studio_emailed_at';
 
         return Action::make($name)->label($label)
-            ->visible(fn (BookingRequest $record): bool => $record->getAttribute($column) !== null)
+            ->visible(fn (BookingRequest $record): bool => ($email === 'alert' || $record->email !== null)
+                && ($record->getAttribute($column) !== null || $record->source === 'phone'))
             ->requiresConfirmation()
             ->modalDescription($description)
             ->action(function (BookingRequest $record) use ($email): void {

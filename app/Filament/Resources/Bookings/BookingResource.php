@@ -8,6 +8,7 @@ use App\Filament\Support\BookingLabels;
 use App\Filament\Support\EmailProblem;
 use App\Http\Controllers\BookingController;
 use App\Models\BookingRequest;
+use App\Support\AppointmentCheck;
 use BackedEnum;
 use Filament\Actions\ViewAction;
 use Filament\Infolists\Components\TextEntry;
@@ -97,6 +98,9 @@ class BookingResource extends Resource
                     ->formatStateUsing(fn (string $state): string => BookingLabels::status($state))
                     ->color(fn (string $state): string => BookingLabels::colour($state)),
                 $time('confirmed_for', 'Confirmed time (Winnipeg)'),
+                TextEntry::make('time_warning')->label('Check the time')->color('warning')->columnSpanFull()
+                    ->state(fn (BookingRequest $record): array => AppointmentCheck::for($record))->listWithLineBreaks()
+                    ->visible(fn (BookingRequest $record): bool => AppointmentCheck::for($record) !== []),
                 TextEntry::make('service_name')->label('Service'),
                 TextEntry::make('preferred_date')->label('Preferred day')->date('l, F j, Y'),
                 TextEntry::make('preferred_time')->label('Preferred time')->formatStateUsing(fn (string $state): string => ucfirst($state)),
@@ -107,7 +111,8 @@ class BookingResource extends Resource
                 TextEntry::make('name'),
                 TextEntry::make('contact_method')->label('Prefers')
                     ->formatStateUsing(fn (BookingRequest $record): string => BookingLabels::contact($record)),
-                TextEntry::make('email')->url(fn (BookingRequest $record): string => 'mailto:'.$record->email),
+                TextEntry::make('email')->placeholder('—')
+                    ->url(fn (BookingRequest $record): ?string => $record->email === null ? null : 'mailto:'.$record->email),
                 TextEntry::make('phone')->placeholder('—')
                     ->url(fn (BookingRequest $record): ?string => $record->phone === null ? null : 'tel:+'.$record->internationalPhone()),
             ]),

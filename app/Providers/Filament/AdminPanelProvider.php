@@ -3,6 +3,7 @@
 namespace App\Providers\Filament;
 
 use App\Filament\Pages\EditProfile;
+use App\Filament\Pages\ToDo;
 use App\Filament\Support\InitialsAvatar;
 use App\Http\Middleware\PrivateAdminPage;
 use Filament\Auth\MultiFactor\App\AppAuthentication;
@@ -38,6 +39,7 @@ class AdminPanelProvider extends PanelProvider
             // Darker shades than the defaults, so text on them stays readable.
             ->colors(['primary' => Color::hex('#bc5234'), 'gray' => Color::Slate])
             ->defaultAvatarProvider(InitialsAvatar::class)
+            ->pages([ToDo::class])
             ->unsavedChangesAlerts()
             // One colour scheme to keep readable and to test.
             ->darkMode(false)

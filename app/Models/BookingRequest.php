@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Support\CalendarFile;
 use App\Support\Link;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -16,7 +17,9 @@ use Illuminate\Support\Str;
  * @property string $token_hash SHA-256 of the private link's token, to look it up
  * @property string $token the private link's token, stored encrypted
  * @property string $name
- * @property string $email
+ * @property string|null $email only a booking taken by phone can lack one
+ * @property string $source web or phone
+ * @property Carbon|null $email_handled_at
  * @property string|null $phone
  * @property string $contact_method email, text, whatsapp or call
  * @property int|null $service_id
@@ -56,7 +59,7 @@ class BookingRequest extends Model
 
     protected $guarded = ['id'];
 
-    protected $attributes = ['status' => 'new'];
+    protected $attributes = ['status' => 'new', 'source' => 'web'];
 
     protected function casts(): array
     {
@@ -68,6 +71,7 @@ class BookingRequest extends Model
             'confirmation_emailed_at' => 'datetime',
             'customer_emailed_at' => 'datetime',
             'studio_emailed_at' => 'datetime',
+            'email_handled_at' => 'datetime',
             'customer_requested_at' => 'datetime',
         ];
     }
@@ -126,13 +130,31 @@ class BookingRequest extends Model
         return in_array($this->status, ['new', 'confirmed'], true);
     }
 
-    /** Whether an email that should have gone out didn't. */
+    /**
+     * Whether an email that should have gone out didn't. A booking taken by
+     * phone gets no automatic copy or alert.
+     */
     public function hasUnsentEmail(): bool
     {
+        if ($this->email_handled_at !== null) {
+            return false;
+        }
+
         return $this->email_error !== null
-            || $this->customer_emailed_at === null
-            || $this->studio_emailed_at === null
-            || ($this->status === 'confirmed' && $this->confirmation_emailed_at === null);
+            || ($this->source === 'web' && ($this->customer_emailed_at === null || $this->studio_emailed_at === null))
+            || ($this->status === 'confirmed' && $this->email !== null && $this->confirmation_emailed_at === null);
+    }
+
+    /** How long the visit is expected to take. */
+    public function minutes(): int
+    {
+        return $this->confirmed_minutes ?? CalendarFile::DEFAULT_MINUTES;
+    }
+
+    /** When a confirmed visit should be over. */
+    public function endsAt(): Carbon
+    {
+        return ($this->confirmed_for ?? $this->created_at)->copy()->addMinutes($this->minutes());
     }
 
     /** Year, make and model, as far as the customer gave them. */
