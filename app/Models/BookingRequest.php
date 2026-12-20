@@ -30,6 +30,8 @@ use Illuminate\Support\Str;
  * @property Carbon $consented_at
  * @property string $status one of self::STATUSES
  * @property Carbon|null $confirmed_for
+ * @property int|null $confirmed_minutes how long the visit should take
+ * @property Carbon|null $confirmation_emailed_at
  * @property string|null $staff_notes
  * @property Carbon|null $customer_emailed_at
  * @property Carbon|null $studio_emailed_at
@@ -63,6 +65,7 @@ class BookingRequest extends Model
             'preferred_date' => 'date',
             'consented_at' => 'datetime',
             'confirmed_for' => 'datetime',
+            'confirmation_emailed_at' => 'datetime',
             'customer_emailed_at' => 'datetime',
             'studio_emailed_at' => 'datetime',
             'customer_requested_at' => 'datetime',
@@ -121,6 +124,15 @@ class BookingRequest extends Model
     public function isOpen(): bool
     {
         return in_array($this->status, ['new', 'confirmed'], true);
+    }
+
+    /** Whether an email that should have gone out didn't. */
+    public function hasUnsentEmail(): bool
+    {
+        return $this->email_error !== null
+            || $this->customer_emailed_at === null
+            || $this->studio_emailed_at === null
+            || ($this->status === 'confirmed' && $this->confirmation_emailed_at === null);
     }
 
     /** Year, make and model, as far as the customer gave them. */

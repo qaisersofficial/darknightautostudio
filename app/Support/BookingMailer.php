@@ -4,6 +4,7 @@ namespace App\Support;
 
 use App\Mail\BookingAlert;
 use App\Mail\BookingChangeRequested;
+use App\Mail\BookingConfirmed;
 use App\Mail\BookingReceived;
 use App\Models\BookingRequest;
 use App\Models\Page;
@@ -22,42 +23,66 @@ class BookingMailer
     /** The customer's copy and the studio's alert for a new request. */
     public function sendNew(BookingRequest $booking): void
     {
-        $page = $this->page();
-        $settings = Setting::current();
-
-        if (! $this->configured($booking)) {
-            return;
-        }
-
-        $errors = [];
-
-        if ($this->send($booking->email, new BookingReceived($booking, $page, $settings), $booking, $errors)) {
-            $booking->customer_emailed_at = now();
-        }
-
-        if ($this->send($settings->bookingInbox(), new BookingAlert($booking, $page, $settings), $booking, $errors)) {
-            $booking->studio_emailed_at = now();
-        }
-
-        $booking->email_error = $errors === [] ? null : implode("\n", $errors);
-        $booking->save();
+        $this->deliver($booking, ['received', 'alert']);
     }
 
     /** Tells the studio the customer asked to change or cancel. */
     public function sendChangeRequest(BookingRequest $booking): void
     {
+        $this->deliver($booking, ['change']);
+    }
+
+    /** Tells the customer the confirmed time, with a calendar file. */
+    public function sendConfirmation(BookingRequest $booking): void
+    {
+        $booking->update(['confirmation_emailed_at' => null]);
+
+        $this->deliver($booking, ['confirmation']);
+    }
+
+    /** Sends whatever should have gone out and didn't. */
+    public function retry(BookingRequest $booking): void
+    {
+        $emails = array_keys(array_filter([
+            'received' => $booking->customer_emailed_at === null,
+            'alert' => $booking->studio_emailed_at === null,
+            'confirmation' => $booking->status === 'confirmed' && $booking->confirmation_emailed_at === null,
+            'change' => $booking->customer_request !== null && $booking->email_error !== null,
+        ]));
+
+        $this->deliver($booking, $emails);
+    }
+
+    /**
+     * Each email is tried on its own, and the booking records which went out.
+     *
+     * @param  list<string>  $emails  "received", "alert", "confirmation" or "change"
+     */
+    private function deliver(BookingRequest $booking, array $emails): void
+    {
         if (! $this->configured($booking)) {
             return;
         }
 
+        $page = $this->page();
         $settings = Setting::current();
         $errors = [];
 
-        $this->send($settings->bookingInbox(), new BookingChangeRequested($booking, $this->page(), $settings), $booking, $errors);
+        foreach ($emails as $email) {
+            [$to, $mail, $sentColumn] = match ($email) {
+                'received' => [$booking->email, new BookingReceived($booking, $page, $settings), 'customer_emailed_at'],
+                'alert' => [$settings->bookingInbox(), new BookingAlert($booking, $page, $settings), 'studio_emailed_at'],
+                'confirmation' => [$booking->email, new BookingConfirmed($booking, $page, $settings), 'confirmation_emailed_at'],
+                default => [$settings->bookingInbox(), new BookingChangeRequested($booking, $page, $settings), null],
+            };
 
-        if ($errors !== []) {
-            $booking->update(['email_error' => implode("\n", $errors)]);
+            if ($this->send($to, $mail, $booking, $errors) && $sentColumn !== null) {
+                $booking->setAttribute($sentColumn, now());
+            }
         }
+
+        $booking->email_error = $errors === [] ? null : implode("\n", $errors);
+        $booking->save();
     }
 
     /**
