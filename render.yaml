@@ -39,7 +39,7 @@ services:
       - key: APP_URL
         value: https://darknightautostudio.onrender.com
       # Booking emails go through a web API, because Render blocks the SMTP ports:
-      # "resend" or "brevo", with that service's key. Without a key, bookings are
+      # "gmail" (with the three GOOGLE_ values), "resend" or "brevo", with that service's key. Without a key, bookings are
       # still saved and marked "Not sent". Resend needs a verified domain to
       # reach customers; Brevo works with one verified sender address.
       - key: MAIL_MAILER
@@ -60,6 +60,13 @@ services:
       - key: DB_URL
         sync: false
       - key: RESEND_API_KEY
+        sync: false
+      # Only when MAIL_MAILER is gmail. MAIL_FROM_ADDRESS is then that account.
+      - key: GOOGLE_CLIENT_ID
+        sync: false
+      - key: GOOGLE_CLIENT_SECRET
+        sync: false
+      - key: GOOGLE_REFRESH_TOKEN
         sync: false
       # Only when MAIL_MAILER is brevo.
       - key: BREVO_API_KEY

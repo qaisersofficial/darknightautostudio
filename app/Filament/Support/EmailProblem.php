@@ -17,6 +17,10 @@ class EmailProblem
 
     /** Words in a service's message, and what they mean. The first match wins. */
     private const array REASONS = [
+        'invalid_grant' => 'The Google permission to send email has ended. Someone needs to sign in with Google again.',
+        'invalid_client|unauthorized_client' => 'Google did not accept the website’s client ID or secret.',
+        'has not been used in project|accessnotconfigured|it is disabled' => 'The Gmail API is not switched on in Google Cloud.',
+        'insufficient (authentication scopes|permission)' => 'The Google permission does not allow sending email. Sign in with Google again.',
         'only send testing emails' => 'The email service is in test mode, so it only delivers to its own account’s address.',
         'unrecognised ip|unrecognized ip|authorised ip|authorized ip' => 'The email service blocked this website’s server. Its “authorised IPs” setting needs to be turned off.',
         'sender.*(not valid|not verified)|domain is not verified|not yet verified' => 'The sending address has not been verified with the email service.',
