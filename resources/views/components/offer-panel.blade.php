@@ -2,7 +2,7 @@
 {{-- A small box in the corner of larger screens, shown once to each visitor a few seconds after
      the page loads. It never covers the page and has a close button. It needs JavaScript to
      appear: without it, the footer has the same sign-up form. --}}
-<section class="on-dark fixed bottom-4 left-4 z-40 w-80 max-w-[calc(100vw-2rem)] rounded-image bg-brown p-5 text-white shadow-2xl" hidden
+<section class="on-dark fixed bottom-4 left-4 z-40 w-80 max-w-[calc(100vw-2rem)] max-h-[calc(100vh-2rem)] overflow-y-auto rounded-image bg-brown p-5 text-white shadow-2xl" hidden
     aria-labelledby="offer-heading" data-offer data-delay="{{ config('site.offer_delay_ms') }}">
     <div class="flex items-start justify-between gap-3">
         <h2 id="offer-heading" class="text-xl">{{ $subscribe->block('offer.heading') }}</h2>

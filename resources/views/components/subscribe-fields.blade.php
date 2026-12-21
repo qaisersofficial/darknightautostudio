@@ -1,6 +1,6 @@
 {{-- The compact sign-up form of the footer and the offer box. Errors are shown on the sign-up page it sends to. --}}
 @props(['id', 'source', 'subscribe', 'small' => false])
-<form class="mt-2" method="post" action="{{ App\Support\Link::to('subscribe') }}" data-booking-form>
+<form class="mt-2" method="post" action="{{ App\Support\Link::to('subscribe') }}" novalidate data-booking-form>
     {{-- A trap for robots: hidden from people and screen readers, so only a robot fills it in. --}}
     <div class="trap">
         <label for="{{ $id }}-website">Leave this empty</label>

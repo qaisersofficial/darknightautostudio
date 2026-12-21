@@ -70,6 +70,8 @@ test('the booking pages have no sideways scrolling', function (int $width) {
 test('choices and fields are big enough to press, with errors open', function () {
     $page = visit('/book-now/')->resize(320, 900);
     $page->click('main button[type="submit"]');
+    // Measure the page that comes back, once it is there.
+    $page->assertSee('There is a problem with your request');
 
     $small = $page->script(<<<'JS'
         () => [...document.querySelectorAll('main a, main button, main input, main select, main textarea')]
@@ -77,7 +79,9 @@ test('choices and fields are big enough to press, with errors open', function ()
             .map((element) => element.matches('[type=radio], [type=checkbox]') ? element.closest('label') : element)
             .filter((element) => {
                 const box = element.getBoundingClientRect();
-                return box.width < 44 || box.height < 44;
+                // To a hundredth of a pixel: while a section slides up, the browser can
+                // report a 44 pixel link as 43.9998.
+                return [box.width, box.height].some((size) => Math.round(size * 100) < 4400);
             })
             .map((element) => element.outerHTML)
     JS);

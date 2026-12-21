@@ -11,7 +11,7 @@
             <h1 class="text-[1.9rem] sm:text-5xl">{{ $page->text('request.heading', ['reference' => $booking->reference]) }}</h1>
 
             @if ($sent)
-                <div class="notice mt-8" data-notice>
+                <div class="notice mt-8" tabindex="-1" autofocus data-notice>
                     <h2 class="text-2xl">{{ $page->block('request.sent_heading') }}</h2>
                     <p class="mt-2">{{ $page->text('request.sent_text', ['method' => $method]) }}</p>
                     @if ($booking->customer_emailed_at)
@@ -21,7 +21,7 @@
             @endif
 
             @if ($asked)
-                <div class="notice mt-8" data-notice>
+                <div class="notice mt-8" tabindex="-1" autofocus data-notice>
                     <h2 class="text-2xl">{{ $page->block('request.asked_heading') }}</h2>
                     <p class="mt-2">{{ $page->text('request.asked_text', ['method' => $method]) }}</p>
                 </div>

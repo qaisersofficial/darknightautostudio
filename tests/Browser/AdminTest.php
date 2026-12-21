@@ -78,6 +78,87 @@ test('axe finds nothing on the admin screens', function (string $path, int $widt
     '/admin/posts', '/admin/posts/create', '/admin/posts/{post}/edit', '/admin/categories', '/admin/instagram', '/admin/subscribers', '/admin/accessibility-feedback',
 ])->with([390, 1440]);
 
+/** Every admin screen, for the checks at the other widths and by keyboard. */
+const ADMIN_SCREENS = [
+    '/admin', '/admin/bookings', '/admin/bookings/create', '/admin/bookings/{booking}', '/admin/services', '/admin/services/create',
+    '/admin/services/{service}/edit', '/admin/pages', '/admin/pages/{home}/edit', '/admin/reviews', '/admin/settings', '/admin/staff',
+    '/admin/profile', '/admin/posts', '/admin/posts/create', '/admin/posts/{post}/edit', '/admin/categories', '/admin/instagram',
+    '/admin/subscribers', '/admin/accessibility-feedback',
+];
+
+/** An admin address with real record numbers put in, and rows for the tables to show. */
+function adminScreen(string $path): string
+{
+    $booking = makeBooking(['email_error' => 'BookingReceived: refused', 'customer_request' => 'change']);
+    marketingRows();
+
+    return str_replace(
+        ['{booking}', '{home}', '{service}', '{post}'],
+        [(string) $booking->id, (string) Page::query()->where('slug', 'home')->value('id'), (string) Service::query()->where('slug', 'interior-detailing')->value('id'), (string) Post::query()->value('id')],
+        $path,
+    );
+}
+
+// The narrowest (400% zoom), tablet, small laptop and large screens. Tables may
+// scroll inside their own box; the page itself may not.
+test('every admin screen passes at the other widths', function (string $path) {
+    $this->actingAs(staff());
+    $page = visit(adminScreen($path));
+    $faults = [];
+
+    foreach ([320, 768, 1024, 1920] as $width) {
+        $page->resize($width, 900)->wait(0.3);
+
+        $found = array_filter([
+            'axe' => axeViolations($page),
+            'sideways' => $page->script('document.documentElement.scrollWidth - document.documentElement.clientWidth'),
+            'h1' => $page->script("document.querySelectorAll('h1').length") === 1 ? null : 'not exactly one H1',
+        ]);
+        if ($found !== []) {
+            $faults[$width] = $found;
+        }
+    }
+
+    expect($faults)->toBe([]);
+})->with(ADMIN_SCREENS);
+
+// Real Tab presses: a strong ring on links and buttons, and nothing left under the top bar.
+test('the admin shows where the keyboard is', function (string $path, int $width) {
+    $this->actingAs(staff());
+    $page = visit(adminScreen($path))->resize($width, 700)->wait(0.5);
+    $faults = [];
+    $presses = 0;
+
+    for (; $presses < 40; $presses++) {
+        $page->keys('html > body', 'Tab');
+
+        $stop = $page->script(<<<'JS'
+            () => new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(() => {
+                const element = document.activeElement;
+                if (!element || element === document.body) return done(null);
+                const box = element.getBoundingClientRect();
+                const top = document.elementFromPoint(box.left + box.width / 2, box.top + box.height / 2);
+                const style = getComputedStyle(element);
+                const field = element.matches('input, select, textarea, trix-editor');
+                done({
+                    html: element.outerHTML.slice(0, 120),
+                    weak: !field && (style.outlineStyle === 'none' || parseFloat(style.outlineWidth) < 2),
+                    covered: Boolean(top?.closest('.fi-topbar') && !element.closest('.fi-topbar, .fi-skip-link')),
+                });
+            })))
+        JS);
+
+        if ($stop === null) {
+            break;
+        }
+        if ($stop['weak'] || $stop['covered']) {
+            $faults[] = $stop['html'].($stop['weak'] ? ' has a weak ring' : ' is under the top bar');
+        }
+    }
+
+    expect($presses)->toBeGreaterThan(5)->and($faults)->toBe([]);
+})->with(['/admin', '/admin/bookings', '/admin/bookings/{booking}', '/admin/services', '/admin/posts'])->with([390, 1440]);
+
 test('axe finds nothing on a booking and on its confirm box', function (int $width) {
     $this->actingAs(staff());
     $booking = makeBooking(['email_error' => 'BookingReceived: refused', 'customer_request' => 'change']);

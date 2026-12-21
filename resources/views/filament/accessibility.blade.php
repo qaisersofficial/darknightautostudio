@@ -2,6 +2,15 @@
 <style>
     /* "Nothing here" texts are too faint to read (WCAG 1.4.3). */
     .fi-in-placeholder, .fi-ta-placeholder { color: #475569; }
+
+    /* Focus shows only as a faint grey on the sidebar and tabs, and as a thin,
+       half-transparent ring on buttons (WCAG 2.4.7). Fields keep their own ring. */
+    .fi-body :is(a, button, [tabindex]):focus-visible { outline: 3px solid #0f172a !important; outline-offset: 2px !important; }
+    /* Inside, where the box around them would cut an outer ring off. */
+    .fi-body :is(.fi-sidebar-item-btn, .fi-tabs-item):focus-visible { outline-offset: -3px !important; }
+
+    /* The top bar stays put, so scrolling to the focused item stops below it (WCAG 2.4.11). */
+    html { scroll-padding-top: 5rem; }
 </style>
 <script>
     // A table that scrolls sideways has to be reachable by keyboard (WCAG 2.1.1).

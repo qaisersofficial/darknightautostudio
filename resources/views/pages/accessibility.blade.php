@@ -21,7 +21,7 @@
                 <p class="mt-3">{{ $f('text') }}</p>
 
                 @if ($sent)
-                    <div class="notice mt-6" data-notice>
+                    <div class="notice mt-6" tabindex="-1" autofocus data-notice>
                         <h3 class="text-2xl">{{ $f('sent_heading') }}</h3>
                         <p class="mt-2">{{ $f('sent_text') }}</p>
                     </div>
