@@ -1,5 +1,9 @@
-@php use App\Support\Link; @endphp
-<x-layout :title="$page->seo_title" :description="$page->description" :offer="true">
+@php
+    use App\Support\Link;
+    use App\Support\Seo;
+@endphp
+<x-layout :title="$page->seo_title" :description="$page->description" :offer="true"
+    :schema="[Seo::business($settings, $page->description, App\Models\Service::menu())]">
     <section class="on-dark bg-ink bg-[radial-gradient(ellipse_at_top_right,_#3c1a11_0%,_transparent_60%)] px-4 py-16 text-white sm:py-24" aria-labelledby="page-heading">
         <div class="container-content">
             <h1 id="page-heading">

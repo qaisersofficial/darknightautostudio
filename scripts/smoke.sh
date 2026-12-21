@@ -36,6 +36,22 @@ check / 200
 check /up 200
 check /no-such-page/ 404
 
+# Search engine files, and the security headers on the home page.
+robots=$(curl -sS --max-time 90 "$base/robots.txt")
+if [ "$mode" = noindex ]; then
+    printf '%s\n' "$robots" | grep -qx 'Disallow: /' || fail "/robots.txt does not keep crawlers out"
+else
+    printf '%s\n' "$robots" | grep -q '^Sitemap: ' || fail "/robots.txt has no sitemap line"
+    printf '%s\n' "$robots" | grep -qx 'Disallow: /' && fail "/robots.txt still blocks everything"
+fi
+
+curl -sS --max-time 90 "$base/sitemap.xml" | grep -q '<urlset' || fail "/sitemap.xml is not a sitemap"
+
+home_headers=$(curl -sS -o /dev/null -D - --max-time 90 "$base/" | tr -d '\r')
+for name in content-security-policy x-content-type-options referrer-policy permissions-policy; do
+    printf '%s\n' "$home_headers" | grep -qi "^$name:" || fail "/ is missing the $name header"
+done
+
 # The staff sign-in opens, and the files it needs were published.
 for path in /admin/login /css/filament/filament/app.css /js/filament/filament/app.js; do
     status=$(curl -sS -o /dev/null -w '%{http_code}' --max-time 90 "$base$path")

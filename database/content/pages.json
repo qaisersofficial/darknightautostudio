@@ -388,7 +388,11 @@
                 "published": "Published",
                 "more": "More articles",
                 "back": "Back to all articles",
-                "image": "Photo"
+                "image": "Photo",
+                "services": "Our detailing services"
+            },
+            "service": {
+                "blog": "From our DIY blog"
             },
             "cta": {
                 "heading": "Ready for a Cleaner Car?",

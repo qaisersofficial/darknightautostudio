@@ -2,7 +2,8 @@
     use App\Support\Link;
     $date = $post->published_at?->timezone(App\Http\Controllers\BookingController::TIME_ZONE);
 @endphp
-<x-layout :title="$post->seo_title" :description="$post->description" :offer="true">
+<x-layout :title="$post->seo_title" :description="$post->description" :offer="true" type="article"
+    :image="$post->imageSrc()" :image-alt="$post->image_alt" :schema="App\Support\Seo::postSchemas($post, $settings, $page->block('post.breadcrumb'))">
     <article class="px-4 py-12 sm:py-16">
         <div class="container-content">
             <nav aria-label="Breadcrumb">
@@ -23,7 +24,7 @@
             </p>
 
             @if ($post->imageSrc())
-                <img class="mt-8 aspect-[3/2] w-full max-w-3xl rounded-image object-cover" src="{{ $post->imageSrc() }}" alt="{{ $post->image_alt }}" width="1000" height="667" referrerpolicy="no-referrer">
+                <img class="mt-8 aspect-[3/2] w-full max-w-3xl rounded-image object-cover" src="{{ $post->imageSrc() }}"@if ($post->imageSrcset()) srcset="{{ $post->imageSrcset() }}" sizes="(min-width: 800px) 768px, 100vw"@endif alt="{{ $post->image_alt }}" width="1000" height="667" fetchpriority="high" decoding="async" referrerpolicy="no-referrer">
             @endif
 
             <div class="prose mt-8">
@@ -42,6 +43,15 @@
                     @endforeach
                 </ul>
                 <p class="mt-6"><a class="inline-flex min-h-11 items-center text-rust underline" href="{{ Link::to('diy-blog') }}">{{ $page->block('post.back') }}</a></p>
+            </div>
+        </section>
+    @endif
+
+    @if ($page->block('post.services') !== '' && $services->isNotEmpty())
+        <section class="px-4 pb-16" aria-labelledby="services-heading">
+            <div class="container-content">
+                <h2 id="services-heading" class="text-3xl">{{ $page->block('post.services') }}</h2>
+                <x-service-cards :services="$services" />
             </div>
         </section>
     @endif

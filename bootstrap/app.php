@@ -1,10 +1,12 @@
 <?php
 
 use App\Http\Controllers\MediaController;
+use App\Http\Controllers\SeoController;
 use App\Http\Middleware\AddTrailingSlash;
 use App\Http\Middleware\CachePublicPage;
 use App\Http\Middleware\NoIndex;
 use App\Http\Middleware\RejectCrossSitePosts;
+use App\Http\Middleware\SecurityHeaders;
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
 use Illuminate\Foundation\Configuration\Middleware;
@@ -21,6 +23,9 @@ return Application::configure(basePath: dirname(__DIR__))
         then: function (): void {
             // Uploaded photos need neither the site's redirects nor its page cache.
             Route::get('/media/{path}', MediaController::class)->where('path', 'gallery/[A-Za-z0-9]+\.(?:jpg|jpeg|png|webp)');
+            // Search engine files: no slash, no cache, no session.
+            Route::get('/robots.txt', [SeoController::class, 'robots']);
+            Route::get('/sitemap.xml', [SeoController::class, 'sitemap']);
             Route::middleware('site')->group(__DIR__.'/../routes/site.php');
         },
     )
@@ -31,6 +36,7 @@ return Application::configure(basePath: dirname(__DIR__))
         $middleware->trustProxies(at: '*', headers: Request::HEADER_X_FORWARDED_FOR | Request::HEADER_X_FORWARDED_PROTO);
 
         $middleware->append(NoIndex::class);
+        $middleware->append(SecurityHeaders::class);
 
         $middleware->group('site', [
             AddTrailingSlash::class,

@@ -1,9 +1,14 @@
 @php
     use App\Support\Link;
     $title = $category ? $page->text('category.heading', ['name' => $category->name]) : $page->heading;
+    $trail = [['name' => 'Home', 'url' => '/'], ['name' => $page->heading, 'url' => Link::to('diy-blog')]];
+    if ($category) {
+        $trail[] = ['name' => $category->name, 'url' => $category->url()];
+    }
 @endphp
 <x-layout :title="$category ? $title.' | '.$settings->business_name : $page->seo_title"
-    :description="$category ? ($category->description ?: $page->text('category.lead', ['name' => $category->name])) : $page->description" :offer="true">
+    :description="$category ? ($category->description ?: $page->text('category.lead', ['name' => $category->name])) : $page->description" :offer="true"
+    :schema="[App\Support\Seo::breadcrumbs($trail)]">
     <div class="px-4 py-12 sm:py-16">
         <div class="container-content">
             <h1 class="max-w-3xl text-[1.9rem] sm:text-5xl">{{ $title }}</h1>

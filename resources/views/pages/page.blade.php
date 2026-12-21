@@ -1,4 +1,5 @@
-<x-layout :title="$page->seo_title" :description="$page->description">
+<x-layout :title="$page->seo_title" :description="$page->description"
+    :schema="[App\Support\Seo::breadcrumbs([['name' => 'Home', 'url' => '/'], ['name' => $page->heading, 'url' => App\Support\Link::to($page->slug)]])]">
     <div class="px-4 py-12 sm:py-16">
         <div class="container-content">
             <h1 class="max-w-3xl text-[1.9rem] sm:text-5xl">{{ $page->heading }}</h1>

@@ -1,4 +1,4 @@
-<x-layout title="Page not found | Dark Knight Auto Studio">
+<x-layout title="Page not found | Dark Knight Auto Studio" :canonical="false">
     <div class="px-4 py-12 sm:py-16">
         <div class="container-content">
             <h1 class="text-[1.9rem] sm:text-5xl">Page not found</h1>
