@@ -70,6 +70,8 @@ test('the booking pages have no sideways scrolling', function (int $width) {
 test('choices and fields are big enough to press, with errors open', function () {
     $page = visit('/book-now/')->resize(320, 900);
     $page->click('main button[type="submit"]');
+    // Measure the page that comes back, once it is there.
+    $page->assertSee('There is a problem with your request');
 
     $small = $page->script(<<<'JS'
         () => [...document.querySelectorAll('main a, main button, main input, main select, main textarea')]
