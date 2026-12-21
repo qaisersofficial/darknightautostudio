@@ -61,6 +61,13 @@
     main:focus {
         outline: none;
     }
+
+    /* Chrome keeps focus on the parts inside a date field and draws no ring
+       around the field itself. */
+    input[type='date']:focus-within {
+        outline: 3px solid var(--focus-ring, var(--color-ink));
+        outline-offset: 3px;
+    }
 }
 
 @layer components {
@@ -281,6 +288,12 @@ html.js .site-nav:not(.is-open) .nav-list {
         color: var(--color-ink);
     }
 
+    /* A link in the error summary leaves room for the question above its field. */
+    .field-input,
+    .choice input {
+        scroll-margin-top: 8rem;
+    }
+
     .field-invalid .field-input {
         border-color: var(--color-rust);
         border-width: 3px;
@@ -325,6 +338,11 @@ html.js .site-nav:not(.is-open) .nav-list {
         border-radius: 0.375rem;
         background-color: #ffffff;
         padding: 1.25rem;
+
+        &:focus {
+            outline: 3px solid var(--color-ink);
+            outline-offset: 3px;
+        }
     }
 
     .details > div {

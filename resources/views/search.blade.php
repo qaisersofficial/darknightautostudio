@@ -35,7 +35,7 @@
                         <ul class="mt-3">
                             @foreach ($services as $service)
                                 <li class="py-2">
-                                    <a class="font-bold text-rust underline" href="{{ $service->url() }}">{{ $service->name }}</a>
+                                    <a class="inline-flex min-h-11 items-center font-bold text-rust underline" href="{{ $service->url() }}">{{ $service->name }}</a>
                                     @if ($service->summary)<br>{{ $service->summary }}@endif
                                 </li>
                             @endforeach
@@ -46,7 +46,7 @@
                         <ul class="mt-3">
                             @foreach ($posts as $post)
                                 <li class="py-2">
-                                    <a class="font-bold text-rust underline" href="{{ $post->url() }}">{{ $post->title }}</a><br>{{ $post->summary() }}
+                                    <a class="inline-flex min-h-11 items-center font-bold text-rust underline" href="{{ $post->url() }}">{{ $post->title }}</a><br>{{ $post->summary() }}
                                 </li>
                             @endforeach
                         </ul>

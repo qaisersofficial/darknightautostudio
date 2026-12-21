@@ -8,7 +8,7 @@
             <h1 class="text-[1.9rem] sm:text-5xl">{{ $page->heading }}</h1>
 
             @if ($sent)
-                <div class="notice mt-8" data-notice>
+                <div class="notice mt-8" tabindex="-1" autofocus data-notice>
                     <h2 class="text-2xl">{{ $page->block('sent.heading') }}</h2>
                     <p class="mt-2">{{ $page->block('sent.text') }}</p>
                 </div>

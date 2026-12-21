@@ -64,10 +64,11 @@ for (const form of document.querySelectorAll('[data-booking-form]')) {
     });
 }
 
-// The error summary takes focus, for browsers that skip its autofocus.
-const summary = document.querySelector('[data-error-summary]');
-if (summary && document.activeElement !== summary) {
-    summary.focus();
+// The error summary, or the message that something was sent, takes focus, so it
+// is read out. For browsers that skip its autofocus.
+const message = document.querySelector('[data-error-summary], [data-notice]');
+if (message && document.activeElement !== message) {
+    message.focus();
 }
 
 // Content from other companies (an Instagram post, Google's map) is only loaded
@@ -88,13 +89,14 @@ for (const box of document.querySelectorAll('[data-embed]')) {
     });
 }
 
-// The offer box: shown once to each visitor, a few seconds in, on larger screens.
-// "Seen" is kept in this browser only (no cookie).
+// The offer box: shown once to each visitor, a few seconds in, on screens wide and
+// tall enough for it. "Seen" is kept in this browser only (no cookie).
 const offer = document.querySelector('[data-offer]');
 
-if (offer && window.matchMedia('(min-width: 640px)').matches) {
+if (offer && window.matchMedia('(min-width: 640px) and (min-height: 600px)').matches) {
     const key = 'dk-offer-seen';
     let seen = false;
+    let cameFrom = null;
 
     try {
         seen = window.localStorage.getItem(key) === '1';
@@ -103,11 +105,36 @@ if (offer && window.matchMedia('(min-width: 640px)').matches) {
     }
 
     const close = () => {
+        if (offer.hidden) {
+            return;
+        }
+        const hadFocus = offer.contains(document.activeElement);
         offer.hidden = true;
+        if (hadFocus) {
+            (cameFrom ?? document.getElementById('main'))?.focus();
+        }
+    };
+
+    // It must never sit on top of the item that has focus.
+    const moveAside = (element) => {
+        if (offer.hidden || !element || element === document.body || element.id === 'main' || offer.contains(element)) {
+            return;
+        }
+        const box = offer.getBoundingClientRect();
+        const item = element.getBoundingClientRect();
+        if (item.left < box.right && item.right > box.left && item.top < box.bottom && item.bottom > box.top) {
+            close();
+        }
     };
 
     offer.querySelector('[data-offer-close]')?.addEventListener('click', close);
-    offer.addEventListener('keydown', (event) => {
+    offer.addEventListener('focusin', (event) => {
+        if (event.relatedTarget && !offer.contains(event.relatedTarget)) {
+            cameFrom = event.relatedTarget;
+        }
+    });
+    document.addEventListener('focusin', (event) => moveAside(event.target));
+    document.addEventListener('keydown', (event) => {
         if (event.key === 'Escape') {
             close();
         }
@@ -116,6 +143,7 @@ if (offer && window.matchMedia('(min-width: 640px)').matches) {
     if (!seen) {
         window.setTimeout(() => {
             offer.hidden = false;
+            moveAside(document.activeElement);
             try {
                 window.localStorage.setItem(key, '1');
             } catch {
