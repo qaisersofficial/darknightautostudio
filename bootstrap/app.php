@@ -3,6 +3,7 @@
 use App\Http\Controllers\MediaController;
 use App\Http\Controllers\SeoController;
 use App\Http\Middleware\AddTrailingSlash;
+use App\Http\Middleware\CanonicalHost;
 use App\Http\Middleware\CachePublicPage;
 use App\Http\Middleware\NoIndex;
 use App\Http\Middleware\RejectCrossSitePosts;
@@ -42,6 +43,7 @@ return Application::configure(basePath: dirname(__DIR__))
         // name: a forged one would end up in pages that are cached for everyone.
         $middleware->trustProxies(at: '*', headers: Request::HEADER_X_FORWARDED_FOR | Request::HEADER_X_FORWARDED_PROTO);
 
+        $middleware->prepend(CanonicalHost::class);
         $middleware->append(NoIndex::class);
         $middleware->append(SecurityHeaders::class);
 

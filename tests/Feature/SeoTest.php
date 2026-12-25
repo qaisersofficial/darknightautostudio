@@ -259,3 +259,17 @@ test('the old WordPress sitemap addresses redirect to the sitemap', function () 
         $this->get($old)->assertStatus(301)->assertRedirect('/sitemap.xml');
     }
 });
+
+test('after launch, other addresses redirect to the one in APP_URL', function () {
+    config(['app.url' => 'https://example.test', 'site.redirect_to_app_url' => true]);
+
+    $this->get('http://other.example.org/about/?x=1')->assertStatus(301)->assertRedirect('https://example.test/about/?x=1');
+    $this->get('http://www.example.test/')->assertStatus(301)->assertRedirect('https://example.test/');
+    $this->get('http://other.example.org/up')->assertOk();
+    $this->get('https://example.test/about/')->assertOk();
+    expect($this->post('http://other.example.org/subscribe/')->getStatusCode())->not->toBe(301);
+});
+
+test('the redirect to APP_URL is off by default', function () {
+    $this->get('http://other.example.org/about/')->assertOk();
+});
