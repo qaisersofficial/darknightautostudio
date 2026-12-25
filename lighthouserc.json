@@ -37,13 +37,49 @@
                         "categories:performance": [
                             "error",
                             {
-                                "minScore": 0.9
+                                "minScore": 0.95
                             }
                         ],
                         "cumulative-layout-shift": [
                             "error",
                             {
                                 "maxNumericValue": 0.02
+                            }
+                        ],
+                        "first-contentful-paint": [
+                            "warn",
+                            {
+                                "maxNumericValue": 1
+                            }
+                        ],
+                        "largest-contentful-paint": [
+                            "warn",
+                            {
+                                "maxNumericValue": 1
+                            }
+                        ],
+                        "total-blocking-time": [
+                            "warn",
+                            {
+                                "maxNumericValue": 1
+                            }
+                        ],
+                        "speed-index": [
+                            "warn",
+                            {
+                                "maxNumericValue": 1
+                            }
+                        ],
+                        "max-potential-fid": [
+                            "warn",
+                            {
+                                "maxNumericValue": 1
+                            }
+                        ],
+                        "total-byte-weight": [
+                            "warn",
+                            {
+                                "maxNumericValue": 1
                             }
                         ]
                     }
