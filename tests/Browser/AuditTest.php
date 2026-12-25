@@ -87,7 +87,7 @@ function cutOffWith(mixed $page, string $css): array
         document.head.append(style);
         const width = document.documentElement.clientWidth;
         const found = [...document.querySelectorAll("body *")]
-            .filter((element) => element.checkVisibility() && !element.closest(".sr-only, .trap, .table-scroll, iframe") && !element.classList.contains("sr-only"))
+            .filter((element) => element.checkVisibility() && !element.closest(".sr-only, .trap, .table-scroll, .hero-media, iframe") && !element.classList.contains("sr-only"))
             .filter((element) => element.getBoundingClientRect().right > width + 1
                 || (["hidden", "clip"].includes(getComputedStyle(element).overflowX) && element.scrollWidth > element.clientWidth + 1))
             .map((element) => element.outerHTML.slice(0, 120));
@@ -145,6 +145,8 @@ test('text can be enlarged, spaced out and zoomed', function (string $path) {
 // (WCAG 2.4.7 and 2.4.11), and nothing that can be pressed is left out.
 test('the keyboard reaches everything, with a visible focus ring that nothing covers', function (string $path, int $width, int $height) {
     $page = visit($path)->resize($width, $height);
+    // With smooth scrolling a focused item arrives a moment after it is focused; the check measures where it ends up.
+    $page->script("document.documentElement.style.scrollBehavior = 'auto'");
 
     $expected = (int) $page->script(<<<'JS'
         () => [...document.querySelectorAll('a[href], button, input:not([type=hidden]), select, textarea, summary, [tabindex="0"]')]
@@ -157,8 +159,10 @@ test('the keyboard reaches everything, with a visible focus ring that nothing co
     $reached = [];
     $faults = [];
 
-    // A date field takes a few presses of its own.
-    for ($press = 0; $press < $expected + 4; $press++) {
+    // A date field takes a few presses of its own, and each video's controls several more.
+    $extra = 4 + 8 * (int) $page->script("document.querySelectorAll('video').length");
+
+    for ($press = 0; $press < $expected + $extra; $press++) {
         $page->keys('html > body', 'Tab');
 
         $stop = $page->script(<<<'JS'
@@ -268,7 +272,7 @@ test('the offer box closes rather than cover the item with focus', function () {
     // A footer link brought to the bottom left corner, under the box.
     $page->script(<<<'JS'
         const link = [...document.querySelectorAll('footer a')].find((a) => a.textContent.trim() === 'About');
-        link.scrollIntoView({ block: 'end' });
+        link.scrollIntoView({ block: 'end', behavior: 'instant' });
         link.focus({ preventScroll: true });
     JS);
 

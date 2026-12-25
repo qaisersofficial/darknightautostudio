@@ -77,6 +77,13 @@
         outline: none;
     }
 
+    /* The play button and timeline inside a video's own controls have their
+       own small ring; this one marks the whole video as the place focus is. */
+    video:focus-within {
+        outline: 3px solid var(--focus-ring, var(--color-ink));
+        outline-offset: 3px;
+    }
+
     /* Chrome keeps focus on the parts inside a date field and draws no ring
        around the field itself. */
     input[type='date']:focus-within {
