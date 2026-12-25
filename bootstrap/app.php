@@ -10,6 +10,7 @@ use App\Http\Middleware\SecurityHeaders;
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
 use Illuminate\Foundation\Configuration\Middleware;
+use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Middleware\SubstituteBindings;
 use Illuminate\Support\Facades\Route;
@@ -26,6 +27,10 @@ return Application::configure(basePath: dirname(__DIR__))
             // Search engine files: no slash, no cache, no session.
             Route::get('/robots.txt', [SeoController::class, 'robots']);
             Route::get('/sitemap.xml', [SeoController::class, 'sitemap']);
+            // WordPress's own sitemap addresses redirected here; search engines may still ask for them.
+            foreach (['/sitemap_index.xml', '/wp-sitemap.xml'] as $oldSitemap) {
+                Route::get($oldSitemap, fn () => new RedirectResponse('/sitemap.xml', 301));
+            }
             // The app manifest names the icons; it is served here so its type is right on any host.
             Route::get('/site.webmanifest', [SeoController::class, 'manifest']);
             Route::middleware('site')->group(__DIR__.'/../routes/site.php');

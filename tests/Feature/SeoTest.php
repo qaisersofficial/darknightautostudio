@@ -253,3 +253,9 @@ test('built files are cached for a year and pictures for a week', function () {
 
     expect($caddyfile)->toContain('max-age=31536000, immutable')->toContain('@images path /images/*')->toContain('encode zstd br gzip');
 });
+
+test('the old WordPress sitemap addresses redirect to the sitemap', function () {
+    foreach (['/sitemap_index.xml', '/wp-sitemap.xml'] as $old) {
+        $this->get($old)->assertStatus(301)->assertRedirect('/sitemap.xml');
+    }
+});
