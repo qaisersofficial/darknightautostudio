@@ -3,8 +3,8 @@
 use App\Http\Controllers\MediaController;
 use App\Http\Controllers\SeoController;
 use App\Http\Middleware\AddTrailingSlash;
-use App\Http\Middleware\CanonicalHost;
 use App\Http\Middleware\CachePublicPage;
+use App\Http\Middleware\CanonicalHost;
 use App\Http\Middleware\NoIndex;
 use App\Http\Middleware\RejectCrossSitePosts;
 use App\Http\Middleware\SecurityHeaders;
