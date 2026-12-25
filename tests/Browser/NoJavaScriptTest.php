@@ -94,5 +94,7 @@ test('the offer box, the buttons for other companies\' content, and the slide-up
     expect($page->script("document.querySelector('[data-offer]').hidden"))->toBeTrue()
         ->and($page->script("[...document.querySelectorAll('[data-embed-button]')].every((b) => !b.checkVisibility())"))->toBeTrue()
         ->and($page->script("document.querySelectorAll('.rise').length"))->toBe(0);
-    $page->assertSee('Watch on Instagram')->assertSee('Offers and News');
+    $page->assertSee('See this post on Instagram')->assertSee('Offers and News');
+    // The videos need no script: they have their own controls and are not started by one.
+    expect($page->script("[...document.querySelectorAll('video')].every((video) => video.controls && video.paused)"))->toBeTrue();
 });

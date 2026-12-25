@@ -88,14 +88,14 @@ test('marking a message dealt with records the date', function () {
 
 test('the privacy policy and accessibility statement say what is kept and how motion is handled', function () {
     $this->get('/privacy-policy/')->assertSee('Offers and News')->assertSee('Your email address, if you sign up')->assertSee('offer box');
-    $this->get('/accessibility/')->assertSee('sections sliding into view')->assertSee('Instagram videos and Google Maps');
+    $this->get('/accessibility/')->assertSee('sections sliding into view')->assertSee('The map on the contact page is made by Google');
 });
 
 test('the migration brings the privacy and accessibility texts of a live database up to date, and only once', function () {
     $privacy = Page::query()->where('slug', 'privacy-policy')->firstOrFail();
     $privacy->update([
         'body' => str_replace(["## Offers and News\n\nWe email offers and news only to people who sign up and confirm by pressing the button in our first email. Every email has a link to unsubscribe. We keep your address, when you agreed and when you confirmed or unsubscribed, so we can show that you agreed. We do not share the list.\n\n", ' Your browser may remember on this device that you have seen our offer box, so that it does not appear again.'], '', $privacy->body),
-        'lead' => str_replace('December 21', 'December 20', $privacy->lead),
+        'lead' => str_replace('December 25', 'December 20', $privacy->lead),
     ]);
     expect($privacy->fresh()->body)->not->toContain('Offers and News');
 

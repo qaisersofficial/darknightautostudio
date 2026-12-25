@@ -124,12 +124,11 @@ test('an Instagram post cannot be listed twice, or be something else', function 
         ->assertHasActionErrors(['shortcode']);
 });
 
-test('the home page shows the Instagram posts with a text description and a plain link, loaded only on request', function () {
+test('the home page shows the studio’s work with a text description and a plain link to the Instagram post, and loads nothing from Instagram', function () {
     $html = $this->get('/')->assertOk()->getContent();
 
-    expect($html)->toContain('A short video of recent detailing work')->toContain('href="https://www.instagram.com/p/DZobgX5AZ81/"')
-        ->toContain('data-src="https://www.instagram.com/p/DZobgX5AZ81/embed/"')
-        ->and($html)->not->toContain('<iframe')->not->toContain('instagram.com/embed.js');
+    expect($html)->toContain('A silent video of a white SUV in a driveway')->toContain('href="https://www.instagram.com/p/Dah0s5GRCg4/"')
+        ->not->toContain('data-src="https://www.instagram.com')->not->toContain('<iframe')->not->toContain('instagram.com/embed.js');
 });
 
 test('the contact page offers the map on request, never loading it by itself', function () {

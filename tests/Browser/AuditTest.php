@@ -226,7 +226,7 @@ test('menus, the offer box and other companies\' content pass axe when open', fu
     expect(axeViolations($page))->toBe([]);
 
     $page->script("document.querySelector('[data-offer]').hidden = true");
-    foreach (['/' => '[data-embed-button] >> nth=0', '/contact/' => '[data-embed-button]'] as $path => $button) {
+    foreach (['/contact/' => '[data-embed-button]'] as $path => $button) {
         $page->navigate($path)->click($button);
         // The other company's page is not ours to check, so it is not loaded.
         $page->script("document.querySelector('iframe').src = 'about:blank'");
