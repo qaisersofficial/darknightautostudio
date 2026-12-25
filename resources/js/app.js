@@ -71,7 +71,7 @@ if (message && document.activeElement !== message) {
     message.focus();
 }
 
-// Content from other companies (an Instagram post, Google's map) is only loaded
+// Content from other companies (Google's map) is only loaded
 // when its button is pressed. Without this script, the links beside it work.
 for (const box of document.querySelectorAll('[data-embed]')) {
     const button = box.querySelector('[data-embed-button]');

@@ -35,12 +35,27 @@
 
 @layer base {
     html {
-        /* Keeps focused items clear of the phone bar when the page scrolls to them. */
+        /* Keeps focused items clear of the phone bar when the page scrolls to them.
+           The header scrolls away with the page, so nothing covers the top; the
+           small gap stops a link target from sitting right at the edge. */
+        scroll-padding-top: 1rem;
         scroll-padding-bottom: 5.5rem;
 
         @variant md {
             scroll-padding-bottom: 1rem;
         }
+    }
+
+    /* In-page links ("View Services", "Back to top") glide, unless the device asks for less motion. */
+    @media (prefers-reduced-motion: no-preference) {
+        html {
+            scroll-behavior: smooth;
+        }
+    }
+
+    /* Anything an in-page link can point to also keeps clear of the phone bar. */
+    [id] {
+        scroll-margin-bottom: 5.5rem;
     }
 
     h1,
@@ -413,5 +428,36 @@ html.js .site-nav:not(.is-open) .nav-list {
 
     .prose .table-scroll {
         max-width: 100%;
+    }
+}
+
+/* The picture behind the home page's first section: a slow drift that lasts
+   four seconds and stops (so it needs no pause button, WCAG 2.2.2), and none at
+   all when the device asks for less motion. The scrim keeps the white text on
+   a dark enough background wherever the picture is bright. */
+@layer components {
+    .hero-scrim {
+        background-color: rgb(13 20 26 / 0.82);
+
+        @variant lg {
+            background-color: transparent;
+            background-image: linear-gradient(to right, rgb(13 20 26) 0%, rgb(13 20 26 / 0.95) 60%, rgb(13 20 26 / 0.5) 100%);
+        }
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+        .hero-image {
+            animation: hero-drift 4s ease-out both;
+        }
+    }
+
+    @keyframes hero-drift {
+        from {
+            transform: scale(1.08);
+        }
+
+        to {
+            transform: scale(1);
+        }
     }
 }

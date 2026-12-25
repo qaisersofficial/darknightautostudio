@@ -66,7 +66,8 @@
         </section>
     </div>
 
-    <div class="container-content mt-10 border-t border-white/30 py-6 text-sm">
+    <div class="container-content mt-10 flex flex-wrap items-center gap-x-8 border-t border-white/30 py-6 text-sm">
         <p>&copy; {{ date('Y') }} {{ $settings->business_name }}. All rights reserved.</p>
+        <p><a class="inline-flex min-h-11 items-center font-bold underline" href="#top">Back to top</a></p>
     </div>
 </footer>

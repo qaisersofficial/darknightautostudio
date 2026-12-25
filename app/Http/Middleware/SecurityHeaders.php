@@ -11,8 +11,8 @@ use Symfony\Component\HttpFoundation\Response;
  *
  * Public pages get a strict content policy: the site's own files, plus the one
  * inline script that marks the page as script-enabled (allowed by its hash),
- * and frames only from Instagram and Google Maps, which load when a visitor
- * presses their button. The staff area (Filament and Livewire) needs inline and
+ * and a frame only from Google Maps, which loads when a visitor presses its
+ * button. The studio's pictures and videos come from the site's own address. The staff area (Filament and Livewire) needs inline and
  * evaluated scripts, so it gets a looser one.
  */
 class SecurityHeaders
@@ -58,11 +58,12 @@ class SecurityHeaders
             "default-src 'self'",
             "script-src 'self' 'sha256-{$hash}'",
             "style-src 'self'",
-            // Photos hosted elsewhere, such as an Instagram or blog photo, are allowed.
+            // Only the blog's photos (from Unsplash) still come from elsewhere; the studio's own do not.
             "img-src 'self' data: https:",
+            "media-src 'self'",
             "font-src 'self'",
             "connect-src 'self'",
-            'frame-src https://www.instagram.com https://www.google.com',
+            'frame-src https://www.google.com',
             "form-action 'self'",
             "frame-ancestors 'self'",
             "base-uri 'self'",

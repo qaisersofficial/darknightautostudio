@@ -1,8 +1,9 @@
 {{-- Interior, Exterior and Headlight Polish: light page, with sub-services. --}}
 @php
     $schema = App\Support\Seo::serviceSchemas($service, $settings);
+    $image = App\Support\Photo::url($service->photo_path);
 @endphp
-<x-layout :title="$service->seo_title ?? $service->name.' in Winnipeg | Dark Knight Auto Studio'" :description="$service->description" :schema="$schema">
+<x-layout :title="$service->seo_title ?? $service->name.' in Winnipeg | Dark Knight Auto Studio'" :description="$service->description" :schema="$schema" :image="$image" :imageAlt="$service->photo_alt">
     <x-service.hero :service="$service" :settings="$settings" />
 
     <div class="px-4 py-14">
