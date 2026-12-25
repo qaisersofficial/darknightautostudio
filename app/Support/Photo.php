@@ -19,7 +19,7 @@ class Photo
     /**
      * Everything needed to show a picture, or null if there is no such file.
      *
-     * @return array{src: string, jpg: string, webp: string|null, avif: string|null, width: int, height: int}|null
+     * @return array{src: string, light?: string, jpg: string, webp: string|null, avif: string|null, width: int, height: int}|null
      */
     public static function find(?string $path): ?array
     {
@@ -36,6 +36,7 @@ class Photo
 
             return [
                 'src' => "/{$path}-{$entry['width']}.jpg",
+                'light' => "/{$path}-{$entry['width']}.avif",
                 'jpg' => $set('jpg'),
                 'webp' => $set('webp'),
                 'avif' => $set('avif'),
@@ -51,7 +52,7 @@ class Photo
             return null;
         }
 
-        return ['src' => '/'.$path, 'jpg' => '/'.$path, 'webp' => null, 'avif' => null, 'width' => $size[0], 'height' => $size[1]];
+        return ['src' => '/'.$path, 'light' => '/'.$path, 'jpg' => '/'.$path, 'webp' => null, 'avif' => null, 'width' => $size[0], 'height' => $size[1]];
     }
 
     /** The address of the biggest copy, for share cards, linked data and the sitemap. */

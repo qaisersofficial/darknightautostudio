@@ -87,7 +87,7 @@
                                     @if ($post->video_path && Photo::exists($post->video_path))
                                         {{-- Silent, never starts by itself, and has its own play and pause button. --}}
                                         <video class="aspect-[9/16] w-full rounded-lg bg-black object-contain" controls playsinline preload="none"
-                                            @if ($poster = Photo::find($post->image_path)) poster="{{ $poster['src'] }}" @endif
+                                            @if ($poster = Photo::find($post->image_path)) poster="{{ $poster['light'] ?? $poster['src'] }}" @endif
                                             aria-label="{{ $post->title }}" aria-describedby="work-{{ $post->id }}-text">
                                             <source src="/{{ ltrim($post->video_path, '/') }}" type="video/mp4">
                                             <a href="/{{ ltrim($post->video_path, '/') }}">{{ $post->title }} (video)</a>
