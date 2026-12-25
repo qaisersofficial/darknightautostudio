@@ -1,8 +1,9 @@
 {{-- Single services: the dark layout of the WordPress sub-service pages. --}}
 @php
     $schema = App\Support\Seo::serviceSchemas($service, $settings);
+    $image = App\Support\Photo::url($service->photo_path);
 @endphp
-<x-layout :title="$service->seo_title ?? $service->name.' in Winnipeg | Dark Knight Auto Studio'" :description="$service->description" :schema="$schema">
+<x-layout :title="$service->seo_title ?? $service->name.' in Winnipeg | Dark Knight Auto Studio'" :description="$service->description" :schema="$schema" :image="$image" :imageAlt="$service->photo_alt">
     <x-service.hero :service="$service" :settings="$settings" />
 
     <div class="on-dark bg-night px-4 py-14 text-white">

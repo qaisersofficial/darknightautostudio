@@ -103,7 +103,8 @@ None of these were reported by axe.
 
 ## Known limits
 
-- Inside Instagram's player and Google's map, accessibility is theirs. Both load only on request and have a text alternative and a link.
+- Inside Google's map, accessibility is Google's. It loads only on request and has a text alternative and a link. The recent-work videos and pictures are ours and sit on the site itself (added December 25, 2026): no autoplay, no sound track, native play and pause controls, a written description for each, and a description on every photo. The browser's own video controls were checked only in Chromium, which has no H.264 decoder, so playback itself was not exercised.
+- The home page picture drifts for four seconds and stops (WCAG 2.2.2 needs no pause button for that) and does nothing under reduced motion. Contrast of the white text over it is measured from a screenshot at six widths in `tests/Browser/MediaTest.php`, with the text hidden.
 - The admin is built with Filament. Faults in its markup are repaired in `resources/views/filament/accessibility.blade.php`; check them again after upgrading it.
 - Admin screens have no error summary at the top of a form, only messages beside fields.
 - Emails and the calendar file were not audited.
@@ -118,6 +119,7 @@ None of these were reported by axe.
 1. Find the service for a stained seat, book it, and read the confirmation. Listen for: every field's name, the errors, the "thank you" message.
 2. Open and close the menu and the Services list.
 3. Find the address and open the map button.
+3a. On the home page, find the recent-work videos, play one and pause it with the screen reader's controls, and listen to its description.
 4. Turn the phone sideways, and set the text size to the largest.
 5. Sign in to the admin and confirm a booking.
 

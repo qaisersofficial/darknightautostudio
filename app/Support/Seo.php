@@ -152,18 +152,49 @@ class Seo
 
         $trail[] = ['name' => $service->name, 'url' => $service->url()];
 
+        $data = [
+            '@context' => 'https://schema.org',
+            '@type' => 'Service',
+            'name' => $service->name,
+            'serviceType' => $service->name,
+            'description' => $service->description,
+            'url' => self::absolute($service->url()),
+            'provider' => self::publisher($settings),
+            'areaServed' => ['@type' => 'City', 'name' => $settings->city],
+        ];
+
+        $image = self::imageObject($service->photo_path, $service->photo_alt);
+
+        if ($image !== null) {
+            $data['image'] = $image;
+        }
+
+        return [$data, self::breadcrumbs($trail)];
+    }
+
+    /**
+     * One of the studio's pictures as linked data, or null if the file or its
+     * description is missing (a picture without a description is not described).
+     *
+     * @return array<string, mixed>|null
+     */
+    public static function imageObject(?string $path, ?string $description): ?array
+    {
+        $photo = Photo::find($path);
+
+        if ($photo === null || blank($description)) {
+            return null;
+        }
+
+        $url = self::absolute($photo['src']);
+
         return [
-            [
-                '@context' => 'https://schema.org',
-                '@type' => 'Service',
-                'name' => $service->name,
-                'serviceType' => $service->name,
-                'description' => $service->description,
-                'url' => self::absolute($service->url()),
-                'provider' => self::publisher($settings),
-                'areaServed' => ['@type' => 'City', 'name' => $settings->city],
-            ],
-            self::breadcrumbs($trail),
+            '@type' => 'ImageObject',
+            'url' => $url,
+            'contentUrl' => $url,
+            'width' => $photo['width'],
+            'height' => $photo['height'],
+            'description' => $description,
         ];
     }
 

@@ -217,7 +217,7 @@ test('public pages send the security headers and a strict content policy', funct
         ->and($policy)->toContain("default-src 'self'")
         ->toContain("object-src 'none'")
         ->toContain("frame-ancestors 'self'")
-        ->toContain('frame-src https://www.instagram.com https://www.google.com')
+        ->toContain('frame-src https://www.google.com')->not->toContain('instagram.com')->toContain("media-src 'self'")
         ->not->toContain('unsafe-inline')->not->toContain('unsafe-eval');
 })->with(['/', '/contact/', '/paint-correction/', '/diy-blog/', '/book-now/', '/no-such-page/', '/robots.txt']);
 

@@ -1,10 +1,27 @@
 @php
     use App\Support\Link;
+    use App\Support\Photo;
     use App\Support\Seo;
+@endphp
+@php
+    $hero = Photo::find($page->block('hero.image'));
 @endphp
 <x-layout :title="$page->seo_title" :description="$page->description" :offer="true"
     :schema="[Seo::business($settings, $page->description, App\Models\Service::menu())]">
-    <section class="on-dark bg-ink bg-[radial-gradient(ellipse_at_top_right,_#3c1a11_0%,_transparent_60%)] px-4 py-16 text-white sm:py-24" aria-labelledby="page-heading">
+    @if ($hero && $hero['avif'])
+        {{-- The first picture on the page starts downloading with the page, not after the stylesheet. --}}
+        <x-slot:head>
+            <link rel="preload" as="image" type="image/avif" fetchpriority="high" imagesrcset="{{ $hero['avif'] }}" imagesizes="(min-width: 1024px) 50vw, 100vw">
+        </x-slot:head>
+    @endif
+    <section class="hero on-dark relative isolate overflow-hidden bg-ink bg-[radial-gradient(ellipse_at_top_right,_#3c1a11_0%,_transparent_60%)] px-4 py-16 text-white sm:py-24" aria-labelledby="page-heading">
+        @if ($hero)
+            {{-- Decoration behind the text, so it has no description. It drifts for four seconds and stops. --}}
+            <div class="hero-media absolute inset-y-0 right-0 -z-20 w-full overflow-hidden lg:w-1/2">
+                <x-photo :path="$page->block('hero.image')" alt="" sizes="(min-width: 1024px) 50vw, 100vw" :eager="true" class="hero-image h-full w-full object-cover" />
+            </div>
+            <div class="hero-scrim absolute inset-0 -z-10"></div>
+        @endif
         <div class="container-content">
             <h1 id="page-heading">
                 <span class="eyebrow block font-sans">{{ $page->heading }}</span><span class="sr-only">: </span>
@@ -63,22 +80,34 @@
                 <p class="mt-4 max-w-2xl">{{ $page->block('work.text') }}</p>
 
                 @if ($instagram->isNotEmpty())
-                    <ul class="mt-8 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+                    <ul class="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
                         @foreach ($instagram as $post)
                             <li>
-                                <article class="flex h-full flex-col rounded-image border border-white/15 bg-card p-6" data-embed
-                                    data-src="{{ $post->embedUrl() }}" data-title="{{ $page->block('work.card_frame') }} {{ $post->title }}" data-height="560">
-                                    <h3 class="text-xl">{{ $post->title }}</h3>
-                                    <p class="mt-3 grow">{{ $post->description }}</p>
-                                    <p class="mt-4 flex flex-col items-start gap-3">
-                                        <a class="inline-flex min-h-11 items-center font-bold text-rust-light underline" href="{{ $post->url() }}">{{ $page->block('work.card_watch') }}<span class="sr-only">, {{ $post->title }}</span></a>
-                                        <button type="button" class="button button-outline hidden js:inline-flex" data-embed-button>{{ $page->block('work.card_show') }}<span class="sr-only">, {{ $post->title }}</span></button>
-                                    </p>
-                                </article>
+                                <figure class="flex h-full flex-col rounded-image border border-white/15 bg-card p-4 sm:p-6">
+                                    @if ($post->video_path && Photo::exists($post->video_path))
+                                        {{-- Silent, never starts by itself, and has its own play and pause button. --}}
+                                        <video class="aspect-[9/16] w-full rounded-lg bg-black object-contain" controls playsinline preload="none"
+                                            @if ($poster = Photo::find($post->image_path)) poster="{{ $poster['light'] ?? $poster['src'] }}" @endif
+                                            aria-label="{{ $post->title }}" aria-describedby="work-{{ $post->id }}-text">
+                                            <source src="/{{ ltrim($post->video_path, '/') }}" type="video/mp4">
+                                            <a href="/{{ ltrim($post->video_path, '/') }}">{{ $post->title }} (video)</a>
+                                        </video>
+                                    @elseif ($post->image_path)
+                                        <x-photo :path="$post->image_path" :alt="$post->alt_text ?? ''" sizes="(min-width: 1024px) 340px, (min-width: 640px) 45vw, 90vw" class="aspect-[9/16] w-full rounded-lg object-cover" />
+                                    @endif
+                                    <figcaption class="mt-4 flex grow flex-col">
+                                        <h3 class="text-xl">{{ $post->title }}</h3>
+                                        @if ($post->caption)
+                                            <span class="mt-1 block font-bold text-rust-light">{{ $post->caption }}</span>
+                                        @endif
+                                        <span id="work-{{ $post->id }}-text" class="mt-3 block grow">{{ $post->description }}</span>
+                                        <a class="mt-4 inline-flex min-h-11 items-center self-start font-bold text-rust-light underline" href="{{ $post->url() }}">{{ $page->block('work.card_watch') }}<span class="sr-only">, {{ $post->title }}</span></a>
+                                    </figcaption>
+                                </figure>
                             </li>
                         @endforeach
                     </ul>
-                    <p class="mt-4 max-w-2xl text-sm">{{ $page->block('work.card_note') }}</p>
+                    <p class="mt-4 max-w-2xl text-sm">{{ $page->block('work.video_note') }}</p>
                 @endif
 
                 <p class="mt-8">

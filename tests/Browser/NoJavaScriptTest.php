@@ -6,7 +6,7 @@ use App\Models\Subscriber;
 use Illuminate\Support\Carbon;
 
 test('every page shows its content without JavaScript', function (string $path, string $text) {
-    visit($path, ['javaScriptEnabled' => false])->assertSee($text)->assertSee('Call +1 (431) 688-9189');
+    visit($path, ['javaScriptEnabled' => false, 'reducedMotion' => 'reduce'])->assertSee($text)->assertSee('Call +1 (431) 688-9189');
 })->with([
     ['/', 'Bring Back the Brilliance'],
     ['/about/', 'Our Background'],
@@ -34,7 +34,7 @@ test('every page shows its content without JavaScript', function (string $path, 
 ]);
 
 test('the menu is shown in full without JavaScript', function (int $width) {
-    $page = visit('/', ['javaScriptEnabled' => false])->resize($width, 900);
+    $page = visit('/', ['javaScriptEnabled' => false, 'reducedMotion' => 'reduce'])->resize($width, 900);
 
     expect($page->script("getComputedStyle(document.querySelector('#main-menu')).display"))->not->toBe('none')
         ->and($page->script("getComputedStyle(document.querySelector('[data-menu-toggle]')).display"))->toBe('none');
@@ -45,7 +45,7 @@ test('the menu is shown in full without JavaScript', function (int $width) {
 })->with([390, 1440]);
 
 test('a booking can be sent without JavaScript, and errors keep what was typed', function () {
-    $page = visit('/book-now/?service=paint-correction', ['javaScriptEnabled' => false]);
+    $page = visit('/book-now/?service=paint-correction', ['javaScriptEnabled' => false, 'reducedMotion' => 'reduce']);
 
     $page->fill('#booking-name', 'Jordan Lee')
         ->fill('#booking-email', 'jordan@example.com')
@@ -67,7 +67,7 @@ test('a booking can be sent without JavaScript, and errors keep what was typed',
 });
 
 test('signing up works without JavaScript, with errors first', function () {
-    $page = visit('/subscribe/', ['javaScriptEnabled' => false]);
+    $page = visit('/subscribe/', ['javaScriptEnabled' => false, 'reducedMotion' => 'reduce']);
 
     $page->fill('#subscribe-email', 'sam@example.com')->click('main button[type="submit"]')
         ->assertSee('There is a problem with your sign-up')->assertSee('Tick the box to agree to receive emails.');
@@ -80,7 +80,7 @@ test('signing up works without JavaScript, with errors first', function () {
 });
 
 test('feedback can be sent without JavaScript', function () {
-    $page = visit('/accessibility/', ['javaScriptEnabled' => false]);
+    $page = visit('/accessibility/', ['javaScriptEnabled' => false, 'reducedMotion' => 'reduce']);
 
     $page->fill('#feedback-message', 'The text is small.')->click('#feedback-consent')->click('#feedback button[type="submit"]')
         ->assertSee('Thank You, We Have Your Message');
@@ -89,10 +89,12 @@ test('feedback can be sent without JavaScript', function () {
 });
 
 test('the offer box, the buttons for other companies\' content, and the slide-up stay out of the way without JavaScript', function () {
-    $page = visit('/', ['javaScriptEnabled' => false]);
+    $page = visit('/', ['javaScriptEnabled' => false, 'reducedMotion' => 'reduce']);
 
     expect($page->script("document.querySelector('[data-offer]').hidden"))->toBeTrue()
         ->and($page->script("[...document.querySelectorAll('[data-embed-button]')].every((b) => !b.checkVisibility())"))->toBeTrue()
         ->and($page->script("document.querySelectorAll('.rise').length"))->toBe(0);
-    $page->assertSee('Watch on Instagram')->assertSee('Offers and News');
+    $page->assertSee('See this post on Instagram')->assertSee('Offers and News');
+    // The videos need no script: they have their own controls and are not started by one.
+    expect($page->script("[...document.querySelectorAll('video')].every((video) => video.controls && video.paused)"))->toBeTrue();
 });

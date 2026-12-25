@@ -3,11 +3,13 @@
 namespace App\Http\Controllers;
 
 use App\Models\Category;
+use App\Models\InstagramPost;
 use App\Models\Page;
 use App\Models\Post;
 use App\Models\Service;
 use App\Support\Link;
 use App\Support\PageCache;
+use App\Support\Photo;
 use App\Support\Seo;
 use Illuminate\Http\Response;
 use Illuminate\Support\Carbon;
@@ -65,14 +67,22 @@ class SeoController extends Controller
     private function buildSitemap(): string
     {
         $pageDates = Page::query()->pluck('updated_at', 'slug');
-        $urls = [['loc' => '/', 'lastmod' => $pageDates['home'] ?? null]];
+        // Pictures of the studio's work, with the pages they appear on. Decorative
+        // pictures (the home page's background) are left out.
+        $workImages = InstagramPost::query()->published()->get()
+            ->filter(fn (InstagramPost $post): bool => filled($post->alt_text) && Photo::find($post->image_path) !== null)
+            ->map(fn (InstagramPost $post): string => (string) Photo::url($post->image_path))
+            ->values()->all();
+
+        $urls = [['loc' => '/', 'lastmod' => $pageDates['home'] ?? null, 'images' => $workImages]];
 
         foreach (self::PAGES as $slug => $pageSlug) {
             $urls[] = ['loc' => Link::to($slug), 'lastmod' => $pageDates[$pageSlug] ?? null];
         }
 
-        foreach (Service::query()->orderBy('sort_order')->orderBy('name')->get(['slug', 'updated_at']) as $service) {
-            $urls[] = ['loc' => $service->url(), 'lastmod' => $service->updated_at];
+        foreach (Service::query()->orderBy('sort_order')->orderBy('name')->get(['slug', 'updated_at', 'photo_path', 'photo_alt']) as $service) {
+            $image = filled($service->photo_alt) ? Photo::url($service->photo_path) : null;
+            $urls[] = ['loc' => $service->url(), 'lastmod' => $service->updated_at, 'images' => $image === null ? [] : [$image]];
         }
 
         $posts = Post::query()->published()->get(['slug', 'category_id', 'updated_at']);
@@ -87,13 +97,17 @@ class SeoController extends Controller
             $urls[] = ['loc' => $category->url(), 'lastmod' => $posts->where('category_id', $category->id)->max('updated_at')];
         }
 
-        $xml = '<?xml version="1.0" encoding="UTF-8"?>'."\n".'<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'."\n";
+        $xml = '<?xml version="1.0" encoding="UTF-8"?>'."\n".'<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">'."\n";
 
         foreach ($urls as $url) {
             $xml .= '  <url><loc>'.htmlspecialchars(Seo::absolute($url['loc']), ENT_XML1 | ENT_QUOTES).'</loc>';
 
             if ($url['lastmod'] instanceof Carbon) {
                 $xml .= '<lastmod>'.$url['lastmod']->toDateString().'</lastmod>';
+            }
+
+            foreach ($url['images'] ?? [] as $image) {
+                $xml .= '<image:image><image:loc>'.htmlspecialchars($image, ENT_XML1 | ENT_QUOTES).'</image:loc></image:image>';
             }
 
             $xml .= "</url>\n";

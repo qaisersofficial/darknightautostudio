@@ -1,6 +1,8 @@
 [
     {
         "slug": "interior-detailing",
+        "photo_path": "images/work/interior-white-suv",
+        "photo_alt": "Front seats, steering wheel and dashboard of a white SUV, seen through the open driver’s door.",
         "name": "Interior Detailing",
         "template": "main",
         "heading": "Interior Detailing in Winnipeg",
@@ -116,6 +118,8 @@
     },
     {
         "slug": "exterior-detailing",
+        "photo_path": "images/work/foam-wash-pickup",
+        "photo_alt": "A black pickup truck covered in thick white foam during a wash, outside at dusk.",
         "name": "Exterior Detailing",
         "template": "main",
         "heading": "Exterior Detailing in Winnipeg",
@@ -192,6 +196,8 @@
             },
             {
                 "slug": "full-body-wash",
+                "photo_path": "images/work/pressure-rinse-pickup",
+                "photo_alt": "A pressure washer rinsing the side of a black pickup truck, with its front wheel in view.",
                 "name": "Full Body Wash",
                 "heading": "Full Body Hand Wash in Winnipeg",
                 "tagline": "A scratch-free wash for a fresh shine.",
@@ -300,6 +306,8 @@
     },
     {
         "slug": "headlight-polish",
+        "photo_path": "images/work/headlight-work",
+        "photo_alt": "A hand rubbing a pad against the headlight lens of a white SUV, with masking tape around it and the engine bay behind.",
         "name": "Headlight Polish",
         "template": "main",
         "heading": "Headlight Polish and Restoration in Winnipeg",

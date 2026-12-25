@@ -107,16 +107,12 @@ test('the WhatsApp bubble shows on larger screens only, and has a name', functio
     expect($page->script("[...document.querySelectorAll('a')].find((a) => a.textContent.includes('Chat with us on WhatsApp')).checkVisibility()"))->toBe($shown);
 })->with([[390, false], [1024, true], [1440, true]]);
 
-test('an Instagram post is loaded only when its button is pressed, with a title', function () {
+test('the home page loads no Instagram frame, and its work videos are the studio\'s own files', function () {
     $page = visit('/')->resize(1440, 900);
 
-    expect($page->script("document.querySelectorAll('iframe').length"))->toBe(0);
-
-    $page->click('[data-embed-button] >> nth=0');
-
-    expect($page->script("document.querySelectorAll('iframe').length"))->toBe(1)
-        ->and($page->script("document.querySelector('iframe').title"))->toContain('Instagram post')
-        ->and($page->script("document.querySelector('iframe').src"))->toContain('instagram.com/p/DZobgX5AZ81/embed/');
+    expect($page->script("document.querySelectorAll('iframe').length"))->toBe(0)
+        ->and($page->script("[...document.querySelectorAll('video source')].every((source) => new URL(source.src).origin === location.origin)"))->toBeTrue()
+        ->and($page->script("document.querySelectorAll('[data-embed-button]').length"))->toBe(0);
 });
 
 test('the map is loaded only when its button is pressed, with a title', function () {

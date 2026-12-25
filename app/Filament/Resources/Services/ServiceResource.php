@@ -7,6 +7,7 @@ use App\Filament\Resources\Services\Pages\EditService;
 use App\Filament\Resources\Services\Pages\ListServices;
 use App\Models\Service;
 use App\Support\Media;
+use App\Support\Photo;
 use BackedEnum;
 use Filament\Actions\EditAction;
 use Filament\Forms\Components\FileUpload;
@@ -90,6 +91,15 @@ class ServiceResource extends Resource
                 self::text('tagline', 'Line under the heading'),
                 self::long('intro', 'Introduction'),
                 self::long('summary', 'Short text on service cards'),
+                self::text('photo_path', 'Photo file')->maxLength(255)
+                    ->helperText('Shown beside the heading. The file’s place inside the site’s public folder, such as images/work/headlight-work (no ending, for pictures made by the picture script) or images/work/photo.jpg. Empty shows no photo.')
+                    ->rule(fn (): \Closure => function (string $attribute, mixed $value, \Closure $fail): void {
+                        if (filled($value) && Photo::find((string) $value) === null) {
+                            $fail('There is no picture at this place in the public folder.');
+                        }
+                    }),
+                self::long('photo_alt', 'Describe the photo')->maxLength(300)->requiredWith('photo_path')
+                    ->helperText('What is in the photo, for people who can’t see it. Not a list of search words.'),
             ]),
             Section::make('Search results')->schema([
                 self::text('seo_title', 'Title in search results and the browser tab'),

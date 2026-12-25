@@ -1,4 +1,4 @@
-@props(['title', 'description' => null, 'noindex' => false, 'offer' => false, 'canonical' => true, 'image' => null, 'imageAlt' => null, 'type' => 'website', 'schema' => []])
+@props(['title', 'description' => null, 'noindex' => false, 'offer' => false, 'canonical' => true, 'image' => null, 'imageAlt' => null, 'type' => 'website', 'schema' => [], 'head' => null])
 @php
     use App\Http\Middleware\SecurityHeaders;
     use App\Support\Seo;
@@ -55,9 +55,10 @@
     {{-- The two fonts every page needs start loading with the page, not after the stylesheet. --}}
     <link rel="preload" as="font" type="font/woff2" crossorigin href="{{ Vite::asset('node_modules/@fontsource-variable/manrope/files/manrope-latin-wght-normal.woff2') }}">
     <link rel="preload" as="font" type="font/woff2" crossorigin href="{{ Vite::asset('node_modules/@fontsource/trirong/files/trirong-latin-700-normal.woff2') }}">
+    {{ $head }}
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
-<body class="flex min-h-screen flex-col bg-paper pb-16 font-sans text-ink antialiased md:pb-0">
+<body id="top" class="flex min-h-screen flex-col bg-paper pb-16 font-sans text-ink antialiased md:pb-0">
     <a href="#main" class="on-dark sr-only focus:not-sr-only focus:flex focus:min-h-11 focus:items-center focus:bg-brown focus:px-4 focus:py-3 focus:text-white">
         Skip to main content
     </a>

@@ -34,8 +34,11 @@ test('the axe check includes the WCAG 2.2 target size rule', function () {
         document.querySelector('main').insertAdjacentHTML('beforeend',
             '<div id="tiny"><button style="width:10px;height:10px;padding:0">a</button><button style="width:10px;height:10px;padding:0">b</button></div>');
         // On screen, so that the check never depends on how far down the page is.
-        document.querySelector('#tiny').scrollIntoView();
+        document.querySelector('#tiny').scrollIntoView({ behavior: 'instant' });
     JS);
+
+    // The section below slides up for half a second once it is in view, and until then covers the test buttons.
+    $page->wait(1);
 
     expect(implode("\n", axeViolations($page)))->toContain('target-size');
 });
@@ -88,8 +91,10 @@ test('the services dropdown opens by keyboard and Escape closes it', function ()
 test('the phone bar never hides the focused item', function (string $path) {
     $page = visit($path)->resize(390, 700);
 
+    // With smooth scrolling, focusing an item scrolls to it over a moment; measure after it arrives.
     $hidden = $page->script(<<<'JS'
         () => {
+            document.documentElement.style.scrollBehavior = 'auto';
             const bar = document.querySelector('[aria-label="Quick contact"]').getBoundingClientRect();
             return [...document.querySelectorAll('main a, main button, main summary, footer a')]
                 .filter((element) => element.checkVisibility())

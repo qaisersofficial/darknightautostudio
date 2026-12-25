@@ -34,6 +34,8 @@ use Illuminate\Support\Arr;
  * @property list<array{question: string, answer: string}>|null $faqs
  * @property array{quote?: string, book?: string}|null $whatsapp_messages
  * @property array<string, mixed>|null $blocks short texts for the page's sections
+ * @property string|null $photo_path the page's photo, in public/ (see App\Support\Photo)
+ * @property string|null $photo_alt what the photo shows
  * @property bool $on_home
  * @property int $sort_order
  * @property-read Service|null $parent

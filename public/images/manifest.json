@@ -1,0 +1,82 @@
+{
+  "images/work/hero-garage": {
+    "width": 720,
+    "height": 720,
+    "widths": [
+      480,
+      720
+    ]
+  },
+  "images/work/interior-white-suv": {
+    "width": 720,
+    "height": 540,
+    "widths": [
+      480,
+      720
+    ]
+  },
+  "images/work/foam-wash-pickup": {
+    "width": 720,
+    "height": 540,
+    "widths": [
+      480,
+      720
+    ]
+  },
+  "images/work/pressure-rinse-pickup": {
+    "width": 720,
+    "height": 540,
+    "widths": [
+      480,
+      720
+    ]
+  },
+  "images/work/headlight-work": {
+    "width": 720,
+    "height": 540,
+    "widths": [
+      480,
+      720
+    ]
+  },
+  "images/work/poster-interior-white-suv": {
+    "width": 540,
+    "height": 960,
+    "widths": [
+      360,
+      540
+    ]
+  },
+  "images/work/poster-headlight-restoration": {
+    "width": 540,
+    "height": 960,
+    "widths": [
+      360,
+      540
+    ]
+  },
+  "images/work/poster-interior-white-sedan": {
+    "width": 540,
+    "height": 960,
+    "widths": [
+      360,
+      540
+    ]
+  },
+  "images/work/poster-yellow-sports-car": {
+    "width": 540,
+    "height": 960,
+    "widths": [
+      360,
+      540
+    ]
+  },
+  "images/work/poster-foam-wash-pickup": {
+    "width": 540,
+    "height": 960,
+    "widths": [
+      360,
+      540
+    ]
+  }
+}
