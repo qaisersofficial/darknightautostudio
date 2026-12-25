@@ -16,6 +16,9 @@ class Seo
     /** The share image used where a page has no photo of its own. */
     public const SHARE_IMAGE = '/images/share.png';
 
+    /** The logo, as a path for App\Support\Photo (no ending). */
+    public const LOGO = 'images/brand/logo';
+
     public const SHARE_IMAGE_WIDTH = 1200;
 
     public const SHARE_IMAGE_HEIGHT = 630;
@@ -66,6 +69,7 @@ class Seo
             'description' => $description,
             'url' => self::absolute('/'),
             'image' => self::absolute(self::SHARE_IMAGE),
+            'logo' => self::logo($settings),
             'telephone' => $settings->phoneDigits(),
             'email' => $settings->email,
             'address' => [
@@ -128,13 +132,33 @@ class Seo
     }
 
     /**
+     * The logo as linked data: the largest copy, with its size.
+     *
+     * @return array<string, mixed>
+     */
+    public static function logo(Setting $settings): array
+    {
+        $photo = Photo::find(self::LOGO);
+        $url = self::absolute($photo['src'] ?? self::LOGO.'-534.png');
+
+        return [
+            '@type' => 'ImageObject',
+            'url' => $url,
+            'contentUrl' => $url,
+            'width' => $photo['width'] ?? 534,
+            'height' => $photo['height'] ?? 322,
+            'caption' => $settings->business_name.' logo',
+        ];
+    }
+
+    /**
      * The organisation named as publisher or provider, without repeating the whole business.
      *
-     * @return array<string, string>
+     * @return array<string, mixed>
      */
     public static function publisher(Setting $settings): array
     {
-        return ['@type' => 'Organization', '@id' => self::businessId(), 'name' => $settings->business_name, 'url' => self::absolute('/')];
+        return ['@type' => 'Organization', '@id' => self::businessId(), 'name' => $settings->business_name, 'url' => self::absolute('/'), 'logo' => self::logo($settings)];
     }
 
     /**

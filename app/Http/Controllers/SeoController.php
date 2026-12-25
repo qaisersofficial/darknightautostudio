@@ -17,6 +17,9 @@ use Illuminate\Support\Carbon;
 /** The files search engines ask for: robots.txt and sitemap.xml. */
 class SeoController extends Controller
 {
+    /** The near-black of the header and of the icons. */
+    public const THEME_COLOR = '#0d141a';
+
     /** Fixed pages in the sitemap: address slug => the slug of its row in `pages`. */
     private const PAGES = [
         'about' => 'about',
@@ -50,6 +53,40 @@ class SeoController extends Controller
         return response(implode("\n", $lines)."\n", 200, [
             'Content-Type' => 'text/plain; charset=UTF-8',
             'Cache-Control' => 'public, max-age=300',
+        ]);
+    }
+
+    /**
+     * The web app manifest: the name, colours and icons used when the site is added
+     * to a home screen. Colours are the site's near-black (`ink`); the name never
+     * asks the database, so this answers even while it is paused.
+     */
+    public function manifest(): Response
+    {
+        $icon = fn (string $file, int $size, string $purpose = 'any'): array => [
+            'src' => '/'.$file, 'sizes' => $size.'x'.$size, 'type' => 'image/png', 'purpose' => $purpose,
+        ];
+
+        $data = [
+            'name' => 'Dark Knight Auto Studio',
+            'short_name' => 'Dark Knight',
+            'description' => 'Car detailing in Winnipeg, Manitoba.',
+            'lang' => 'en-CA',
+            'start_url' => '/',
+            'scope' => '/',
+            'display' => 'browser',
+            'theme_color' => self::THEME_COLOR,
+            'background_color' => self::THEME_COLOR,
+            'icons' => [
+                $icon('android-chrome-192x192.png', 192),
+                $icon('android-chrome-512x512.png', 512),
+                $icon('maskable-512x512.png', 512, 'maskable'),
+            ],
+        ];
+
+        return response(json_encode($data, JSON_UNESCAPED_SLASHES | JSON_PRETTY_PRINT)."\n", 200, [
+            'Content-Type' => 'application/manifest+json; charset=UTF-8',
+            'Cache-Control' => 'public, max-age=86400',
         ]);
     }
 

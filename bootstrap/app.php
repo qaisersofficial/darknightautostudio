@@ -26,6 +26,8 @@ return Application::configure(basePath: dirname(__DIR__))
             // Search engine files: no slash, no cache, no session.
             Route::get('/robots.txt', [SeoController::class, 'robots']);
             Route::get('/sitemap.xml', [SeoController::class, 'sitemap']);
+            // The app manifest names the icons; it is served here so its type is right on any host.
+            Route::get('/site.webmanifest', [SeoController::class, 'manifest']);
             Route::middleware('site')->group(__DIR__.'/../routes/site.php');
         },
     )

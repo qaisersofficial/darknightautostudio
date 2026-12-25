@@ -3,8 +3,12 @@
 <footer class="on-dark bg-brown px-4 pt-12 text-white">
     <div class="container-content grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
         <div>
-            <p data-brand class="font-display text-2xl font-bold">{{ $settings->business_name }}</p>
-            <address class="mt-3 not-italic">
+            {{-- A second copy of the logo, so it is decoration for screen readers; the name follows in text. --}}
+            <div data-brand>
+                <x-photo path="images/brand/logo" alt="" sizes="180px" class="h-28 w-auto" />
+            </div>
+            <p class="mt-3 font-display text-2xl font-bold">{{ $settings->business_name }}</p>
+            <address class="mt-2 not-italic">
                 {{ $settings->street }}<br>
                 {{ $settings->city }}, {{ $settings->province }} {{ $settings->postal_code }}
             </address>

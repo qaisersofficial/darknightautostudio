@@ -78,5 +78,15 @@
       360,
       540
     ]
+  },
+  "images/brand/logo": {
+    "width": 534,
+    "height": 322,
+    "widths": [
+      180,
+      360,
+      534
+    ],
+    "fallback": "png"
   }
 }

@@ -49,6 +49,7 @@
             <script type="application/ld+json">{!! Seo::json($data) !!}</script>
         @endforeach
     @endif
+    @include('partials.icons')
     <link rel="alternate" type="application/rss+xml" title="{{ $settings->business_name }} DIY Blogs" href="/feed/">
     {{-- Lets the stylesheet hide things only when the script can show them again. --}}
     <script>{!! SecurityHeaders::JS_FLAG_SCRIPT !!}</script>

@@ -32,6 +32,12 @@ class AdminPanelProvider extends PanelProvider
             ->id('admin')
             ->path('admin')
             ->brandName('Dark Knight Auto Studio')
+            // The staff area is light only, and the logo's soft black shadow and small print need a dark
+            // backdrop, so the version on its own dark plate is used in both modes.
+            ->brandLogo(fn (): string => asset('images/brand/logo-plate-440.webp'))
+            ->darkModeBrandLogo(fn (): string => asset('images/brand/logo-plate-440.webp'))
+            ->brandLogoHeight('3.5rem')
+            ->favicon(fn (): string => asset('favicon-32.png'))
             ->login()
             ->profile(EditProfile::class, isSimple: false)
             // Every account must set up an authenticator app before it can do anything.
@@ -45,6 +51,7 @@ class AdminPanelProvider extends PanelProvider
             ->darkMode(false)
             // Repairs to faults in Filament's own markup: see the view.
             ->renderHook(PanelsRenderHook::HEAD_END, fn (): string => view('filament.accessibility')->render())
+            ->renderHook(PanelsRenderHook::HEAD_END, fn (): string => view('partials.icons', ['skipMain' => true])->render())
             ->discoverResources(in: app_path('Filament/Resources'), for: 'App\\Filament\\Resources')
             ->middleware([
                 EncryptCookies::class,
