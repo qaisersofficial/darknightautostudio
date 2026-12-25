@@ -4,7 +4,7 @@
 // Usage: php scripts/make-share-image.php <bold-serif.ttf> <sans.ttf> [output.png]
 // Example on Windows:
 //   php scripts/make-share-image.php C:\Windows\Fonts\georgiab.ttf C:\Windows\Fonts\segoeuib.ttf
-// The text comes from the arguments below; the picture is committed, so this only
+// The logo comes from public/images/brand; the picture is committed, so this only
 // needs to run when the name, city or colours change.
 
 $serif = $argv[1] ?? null;
@@ -30,19 +30,27 @@ for ($r = 760; $r > 0; $r -= 4) {
     imagefilledellipse($image, 1120, -40, $r * 2, $r * 2, $color('3c1a11', min(127, $alpha)));
 }
 
-// A rust bar down the left edge, and a thin line over the footer text.
+// A rust bar down the left edge.
 imagefilledrectangle($image, 0, 0, 18, $h, $color('bc5234'));
-imagefilledrectangle($image, 90, 500, 1110, 502, $color('bc5234'));
 
 $text = function (string $font, float $size, int $x, int $y, string $c, string $string) use ($image, $color): void {
     imagettftext($image, $size, 0, $x, $y, $color($c), $font, $string);
 };
 
-$text($sans, 26, 90, 190, 'd06f53', 'CAR DETAILING STUDIO');
-$text($serif, 84, 90, 300, 'ffffff', 'Dark Knight');
-$text($serif, 84, 90, 400, 'ffffff', 'Auto Studio');
-$text($sans, 34, 90, 460, 'd06f53', 'Car detailing in Winnipeg, Manitoba');
-$text($sans, 26, 90, 560, 'cfcfcf', 'darkknightautostudio.ca');
+// The logo, on the left, from its largest copy (made by scripts/make-brand.mjs).
+$logo = imagecreatefrompng(__DIR__.'/../public/images/brand/logo-534.png');
+imagealphablending($logo, true);
+[$lw, $lh] = [imagesx($logo), imagesy($logo)];
+$width = 600;
+$height = (int) round($lh * $width / $lw);
+imagecopyresampled($image, $logo, 70, (int) (($h - $height) / 2), 0, 0, $width, $height, $lw, $lh);
+
+// A thin line, then what the studio does and where.
+imagefilledrectangle($image, 720, 205, 1110, 207, $color('bc5234'));
+$text($sans, 24, 720, 260, 'd06f53', 'CAR DETAILING STUDIO');
+$text($serif, 50, 720, 345, 'ffffff', 'Car detailing');
+$text($serif, 50, 720, 410, 'ffffff', 'in Winnipeg');
+$text($sans, 26, 720, 470, 'cfcfcf', 'darkknightautostudio.ca');
 
 imagepng($image, $output, 9);
 echo "Wrote {$output}\n";

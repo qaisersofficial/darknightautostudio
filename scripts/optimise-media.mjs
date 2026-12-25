@@ -13,7 +13,7 @@
 // public/video/work/<name>.mp4 (silent, 480x854, at most 20 seconds).
 import { createRequire } from 'node:module';
 import { execFileSync } from 'node:child_process';
-import { mkdirSync, writeFileSync, readFileSync, statSync, rmSync } from 'node:fs';
+import { mkdirSync, writeFileSync, readFileSync, statSync, rmSync, existsSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -104,7 +104,14 @@ for (const clip of clips) {
     sizes[`${clip.name}.mp4`] = statSync(out).size;
 }
 
-writeFileSync(join(root, 'public/images/manifest.json'), JSON.stringify(manifest, null, 2) + '\n');
+// The logo's entries are made by scripts/make-brand.mjs; keep them.
+const manifestFile = join(root, 'public/images/manifest.json');
+if (existsSync(manifestFile)) {
+    for (const [key, value] of Object.entries(JSON.parse(readFileSync(manifestFile, 'utf8')))) {
+        if (key.startsWith('images/brand/')) manifest[key] = value;
+    }
+}
+writeFileSync(manifestFile, JSON.stringify(manifest, null, 2) + '\n');
 rmSync(scratch, { recursive: true, force: true });
 
 let total = 0;

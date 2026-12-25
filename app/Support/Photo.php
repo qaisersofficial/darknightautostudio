@@ -13,7 +13,7 @@ use Illuminate\Support\Facades\File;
  */
 class Photo
 {
-    /** @var array<string, array{width: int, height: int, widths: list<int>}>|null */
+    /** @var array<string, array{width: int, height: int, widths: list<int>, fallback?: string}>|null */
     private static ?array $manifest = null;
 
     /**
@@ -32,12 +32,13 @@ class Photo
         $entry = self::manifest()[$path] ?? null;
 
         if ($entry !== null) {
+            $fallback = $entry['fallback'] ?? 'jpg';
             $set = fn (string $ending): string => implode(', ', array_map(fn (int $width): string => "/{$path}-{$width}.{$ending} {$width}w", $entry['widths']));
 
             return [
-                'src' => "/{$path}-{$entry['width']}.jpg",
+                'src' => "/{$path}-{$entry['width']}.{$fallback}",
                 'light' => "/{$path}-{$entry['width']}.avif",
-                'jpg' => $set('jpg'),
+                'jpg' => $set($fallback),
                 'webp' => $set('webp'),
                 'avif' => $set('avif'),
                 'width' => $entry['width'],
@@ -71,7 +72,7 @@ class Photo
         return $path !== '' && ! str_contains($path, '..') && is_file(public_path($path));
     }
 
-    /** @return array<string, array{width: int, height: int, widths: list<int>}> */
+    /** @return array<string, array{width: int, height: int, widths: list<int>, fallback?: string}> */
     private static function manifest(): array
     {
         if (self::$manifest === null) {
