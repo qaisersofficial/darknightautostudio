@@ -1,38 +1,63 @@
 [
     {
-        "title": "Recent work, post 1",
-        "shortcode": "DZobgX5AZ81",
-        "description": "A short video of recent detailing work, shared on our Instagram page.",
+        "title": "White SUV: seats and cargo area",
+        "shortcode": "Dah0s5GRCg4",
+        "caption": "Seats, door panels and cargo area of a white SUV",
+        "description": "A silent video of a white SUV in a driveway. The camera moves around the open doors and tailgate and shows the front and back seats, the dashboard and the cargo area.",
+        "alt_text": "The cargo area and back seats of a white SUV, seen through the open tailgate.",
+        "image_path": "images/work/poster-interior-white-suv",
+        "video_path": "video/work/interior-white-suv.mp4",
         "sort_order": 0
     },
     {
-        "title": "Recent work, post 2",
-        "shortcode": "Dah0s5GRCg4",
-        "description": "A short video of recent detailing work, shared on our Instagram page.",
+        "title": "Headlight work on a white SUV",
+        "shortcode": "Dal9ozntOMk",
+        "caption": "Masking and working on a headlight",
+        "description": "A silent video that opens on the studio’s sign. Then the hood of a white SUV is open and masking tape surrounds one headlight while a hand works on the lens. It ends on a close-up of a headlight.",
+        "alt_text": "Close-up of a headlight on a white SUV, with a garage behind it.",
+        "image_path": "images/work/poster-headlight-restoration",
+        "video_path": "video/work/headlight-restoration.mp4",
         "sort_order": 1
     },
     {
-        "title": "Recent work, post 3",
-        "shortcode": "Dal9ozntOMk",
-        "description": "A short video of recent detailing work, shared on our Instagram page.",
+        "title": "White sedan: interior and trunk",
+        "shortcode": "DbbvxKeNK8w",
+        "caption": "Front seats, back seat, floor mats and trunk of a white sedan",
+        "description": "A silent video of a white sedan in a garage. The camera shows the open doors, the front seats and dashboard, the back seat and floor mats, and the open trunk.",
+        "alt_text": "The open trunk of a white sedan in a garage.",
+        "image_path": "images/work/poster-interior-white-sedan",
+        "video_path": "video/work/interior-white-sedan.mp4",
         "sort_order": 2
     },
     {
-        "title": "Recent work, post 4",
-        "shortcode": "DbbvxKeNK8w",
-        "description": "A short video of recent detailing work, shared on our Instagram page.",
+        "title": "Yellow sports car headlights",
+        "shortcode": "DbkKQhdgOC5",
+        "caption": "Headlight and hood of a yellow sports car",
+        "description": "A short silent video of a yellow sports car with a black hood in a garage. It starts on a close-up of a headlight and ends with the whole front of the car.",
+        "alt_text": "Close-up of the headlight on a yellow sports car with a black hood.",
+        "image_path": "images/work/poster-yellow-sports-car",
+        "video_path": "video/work/yellow-sports-car.mp4",
         "sort_order": 3
     },
     {
-        "title": "Recent work, post 5",
-        "shortcode": "DbkKQhdgOC5",
-        "description": "A short video of recent detailing work, shared on our Instagram page.",
+        "title": "Foam wash on a black pickup",
+        "shortcode": "DboS9JWt49j",
+        "caption": "Rinsing and foaming a black pickup truck",
+        "description": "A silent video of a black pickup truck being washed outside at dusk. A pressure washer rinses the truck, a bottle of soap is held up to the camera, and the truck ends up covered in thick white foam.",
+        "alt_text": "The front wheel and fender of a black pickup truck parked on grass.",
+        "image_path": "images/work/poster-foam-wash-pickup",
+        "video_path": "video/work/foam-wash-pickup.mp4",
         "sort_order": 4
     },
     {
         "title": "Recent work, post 6",
-        "shortcode": "DboS9JWt49j",
+        "shortcode": "DZobgX5AZ81",
+        "caption": null,
         "description": "A short video of recent detailing work, shared on our Instagram page.",
-        "sort_order": 5
+        "alt_text": null,
+        "image_path": null,
+        "video_path": null,
+        "sort_order": 5,
+        "is_published": false
     }
 ]

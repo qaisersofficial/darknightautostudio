@@ -7,12 +7,17 @@ use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 
 /**
- * A post on the studio's Instagram page, linked from the home page. Each has a
- * written description, because the video itself belongs to Instagram.
+ * A piece of the studio's recent work, shown on the home page: a silent video
+ * with a poster picture, kept on this site, and a link to the Instagram post it
+ * came from. Each has a written description for people who can't watch it.
  *
  * @property string $title
  * @property string $shortcode the part of the post's address after /p/
  * @property string $description
+ * @property string|null $image_path the poster picture, in public/ (see App\Support\Photo)
+ * @property string|null $video_path a silent MP4 in public/
+ * @property string|null $alt_text what the poster picture shows
+ * @property string|null $caption a short line shown with the video
  * @property bool $is_published
  * @property int $sort_order
  */
@@ -36,12 +41,6 @@ class InstagramPost extends Model
     public function url(): string
     {
         return 'https://www.instagram.com/p/'.$this->shortcode.'/';
-    }
-
-    /** The address of the version of the post made for embedding. */
-    public function embedUrl(): string
-    {
-        return $this->url().'embed/';
     }
 
     /** The post's code, from a pasted address or the code itself. */
