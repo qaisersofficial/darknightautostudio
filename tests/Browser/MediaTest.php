@@ -23,8 +23,8 @@ test('every picture has a description or is marked as decoration, with its size,
             const found = [];
             const name = image.currentSrc || image.src;
             if (!image.hasAttribute('alt')) found.push('no alt: ' + name);
-            // Only the picture behind the home page's heading is decoration.
-            if (image.getAttribute('alt') === '' && !image.classList.contains('hero-image')) found.push('empty alt: ' + name);
+            // Only the picture behind the home page's heading and the footer's second copy of the logo (its name is in text beside it) are decoration.
+            if (image.getAttribute('alt') === '' && !image.classList.contains('hero-image') && !image.closest('footer [data-brand]')) found.push('empty alt: ' + name);
             if (image.alt !== '' && (image.alt.length < 20 || /\.(jpe?g|png|webp|avif)/i.test(image.alt))) found.push('weak alt: ' + image.alt);
             if (!(image.getAttribute('width') > 0 && image.getAttribute('height') > 0)) found.push('no size: ' + name);
             if (!image.complete || image.naturalWidth === 0) found.push('not loaded: ' + name);

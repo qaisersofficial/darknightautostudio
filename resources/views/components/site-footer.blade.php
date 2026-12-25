@@ -5,7 +5,7 @@
         <div>
             {{-- A second copy of the logo, so it is decoration for screen readers; the name follows in text. --}}
             <div data-brand>
-                <x-photo path="images/brand/logo" alt="" sizes="180px" class="h-28 w-auto" />
+                <x-photo path="images/brand/logo" alt="" sizes="180px" class="aspect-[534/322] h-28 w-auto" />
             </div>
             <p class="mt-3 font-display text-2xl font-bold">{{ $settings->business_name }}</p>
             <address class="mt-2 not-italic">

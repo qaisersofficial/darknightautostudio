@@ -8,7 +8,7 @@
     <div class="container-content flex flex-wrap items-center justify-between gap-x-6 py-2 lg:flex-nowrap">
         {{-- The logo is the link home. Its picture says the name; the label adds where it goes. --}}
         <a href="/" data-brand aria-label="{{ $settings->business_name }}, home" class="flex min-h-11 min-w-0 flex-1 items-center no-underline lg:flex-none">
-            <x-photo path="images/brand/logo" :alt="$settings->business_name" loading="eager" sizes="(min-width: 1024px) 108px, 88px" class="h-[3.25rem] w-auto lg:h-16" />
+            <x-photo path="images/brand/logo" :alt="$settings->business_name" loading="eager" sizes="(min-width: 1024px) 108px, 88px" class="aspect-[534/322] h-[3.25rem] w-auto lg:h-16" />
         </a>
 
         <button type="button" class="hidden min-h-11 shrink-0 items-center rounded-full border-2 border-white px-5 font-bold js:inline-flex lg:js:hidden" aria-expanded="false" aria-controls="main-menu" data-menu-toggle>

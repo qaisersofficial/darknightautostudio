@@ -62,6 +62,8 @@ test('the booking pages have no sideways scrolling', function (int $width) {
     foreach (['/book-now/', $booking->privatePath()] as $path) {
         $page = visit($path)->resize($width, 900);
         $page->click('main button[type="submit"]');
+        // Measure the page that comes back once its stylesheet has applied (before that, pictures have their full size).
+        $page->wait(1);
 
         expect($page->script('document.documentElement.scrollWidth - document.documentElement.clientWidth'))->toBe(0);
     }
