@@ -88,7 +88,8 @@ test('headings carry no emoji', function (string $path) {
 
 test('photos are shown with their descriptions once the studio adds them', function () {
     // The photo beside the heading is the page's only picture until a gallery is added.
-    expect(substr_count($this->get('/headlight-polish/')->getContent(), '<img'))->toBe(1);
+    // The header and footer logos, and the one photo.
+    expect(substr_count($this->get('/headlight-polish/')->getContent(), '<img'))->toBe(3);
 
     Service::query()->where('slug', 'headlight-polish')->firstOrFail()->update(['gallery' => [
         ['src' => '/images/headlight-after.webp', 'alt' => 'A clear headlight after polishing', 'width' => 800, 'height' => 600],

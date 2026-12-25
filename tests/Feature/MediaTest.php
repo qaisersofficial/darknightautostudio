@@ -28,7 +28,7 @@ test('every picture in the manifest exists in all three formats at every width',
 
     foreach ($manifest as $path => $entry) {
         foreach ($entry['widths'] as $width) {
-            foreach (['avif', 'webp', 'jpg'] as $ending) {
+            foreach (['avif', 'webp', $entry['fallback'] ?? 'jpg'] as $ending) {
                 expect(public_path("{$path}-{$width}.{$ending}"))->toBeFile();
             }
         }
@@ -88,7 +88,7 @@ test('the hero picture is a decoration with its size set, loaded first and not l
 test('four services have a photo, with a real description, its size and no lazy loading at the top', function (string $path, string $needle) {
     $html = $this->get($path)->assertOk()->getContent();
 
-    preg_match('~<img[^>]*\bwidth="\d+"[^>]*>~', $html, $photo);
+    preg_match('~<img[^>]*src="/images/work[^>]*>~', $html, $photo);
 
     expect($photo[0])->toContain('alt="')->toContain($needle)->toContain('height="')->toContain('srcset="')->toContain('sizes="')
         ->and($html)->toContain('<source type="image/avif"')->toContain('<source type="image/webp"')
@@ -101,7 +101,7 @@ test('four services have a photo, with a real description, its size and no lazy 
 ]);
 
 test('a service with no honest photo shows none', function (string $path) {
-    expect($this->get($path)->assertOk()->getContent())->not->toContain('<picture>');
+    expect($this->get($path)->assertOk()->getContent())->not->toContain('/images/work/');
 })->with(['/seat-shampooing/', '/steam-cleaning/', '/clay-bar-treatment/', '/wheel-washing/', '/exhaust-tip-polishing/', '/engine-detailing/', '/paint-correction/', '/window-tinting/']);
 
 test('a service photo is in the linked data and the sitemap, with a description', function () {
@@ -127,7 +127,8 @@ test('a picture with no description is left out of the linked data', function ()
 
     $html = $this->get('/headlight-polish/')->getContent();
 
-    expect($html)->not->toContain('"@type":"ImageObject"');
+    // The logo is an ImageObject too; the service's own photo must be absent.
+    expect($html)->not->toContain('"url":"'.rtrim(config('app.url'), '/').'/images/work/');
 });
 
 test('saving a piece of recent work clears the cached page', function () {
