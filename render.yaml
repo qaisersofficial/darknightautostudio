@@ -35,6 +35,9 @@ services:
         value: "true"
       - key: QUEUE_CONNECTION
         value: sync
+      # Launch day: true sends the onrender.com and www addresses to APP_URL.
+      - key: REDIRECT_TO_APP_URL
+        value: "false"
       # Links in emails are built from this, never from the request.
       - key: APP_URL
         value: https://darknightautostudio.onrender.com

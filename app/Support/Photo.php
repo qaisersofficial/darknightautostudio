@@ -37,7 +37,7 @@ class Photo
 
             return [
                 'src' => "/{$path}-{$entry['width']}.{$fallback}",
-                'light' => "/{$path}-{$entry['width']}.avif",
+                'light' => '/'.$path.'-'.min($entry['widths']).'.avif',
                 'jpg' => $set($fallback),
                 'webp' => $set('webp'),
                 'avif' => $set('avif'),

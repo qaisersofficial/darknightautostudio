@@ -154,19 +154,28 @@ if (offer && window.matchMedia('(min-width: 640px) and (min-height: 600px)').mat
 }
 
 // Sections slide up a little as they scroll into view, unless the device asks for less motion.
+// Nothing here reads the page's layout (that would force it early, while the page loads):
+// the observer's first report says which sections start below the screen.
 if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    const sections = [...document.querySelectorAll('main section')].filter((section) => section.getBoundingClientRect().top > window.innerHeight);
+    const seen = new Set();
     const observer = new IntersectionObserver((entries) => {
         for (const entry of entries) {
+            const first = !seen.has(entry.target);
+            seen.add(entry.target);
+
             if (entry.isIntersecting) {
-                entry.target.classList.add('is-risen');
+                // Already on screen when the page opened: leave it where it is.
+                if (!first) {
+                    entry.target.classList.add('is-risen');
+                }
                 observer.unobserve(entry.target);
+            } else if (first) {
+                entry.target.classList.add('rise');
             }
         }
     }, { threshold: 0.05 });
 
-    for (const section of sections) {
-        section.classList.add('rise');
+    for (const section of document.querySelectorAll('main section')) {
         observer.observe(section);
     }
 }
