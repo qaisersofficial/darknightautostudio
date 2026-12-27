@@ -114,3 +114,18 @@ Do these in this order, at a quiet hour. Expect a few minutes of interruption. D
 ## Is this file still true?
 
 `docs/accessibility-report.md` still matches the site: the new tests added since it was written (the picture, videos, logo and offer box) pass at every width, and nothing in this check changed a page. Its list of "still to do by a person" is unchanged and is open item 1 above.
+
+## Re-check on December 27, 2026
+
+Run after pull request #15 was merged and live.
+
+| Area | How | Result |
+| --- | --- | --- |
+| Search tests | `tests/Feature` (SEO, brand, public pages, links) and `tests/Browser/SeoTest.php` | 345 tests passed (1,546 assertions) |
+| Accessibility tests | `tests/Browser/AccessibilityTest.php` and `AuditTest.php` | 170 tests passed (264 assertions) |
+| Live search crawl | Every address in the live `/sitemap.xml` (27) on the Render address | 27 of 27 have one H1, a canonical link, a description and a share image (one request came back blank once and passed when repeated) |
+| Robots | `/robots.txt` on the Render address | "Disallow: /" while `SITE_INDEXABLE=false`, as intended |
+| Old sitemap addresses | `/sitemap_index.xml`, `/wp-sitemap.xml` | 301 to `/sitemap.xml` |
+| Live smoke test | `scripts/smoke.sh ... noindex` | All checks passed |
+
+Nothing found in this re-check changes the open items above.
