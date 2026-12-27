@@ -35,6 +35,42 @@ The admin screens (bookings, pages, services, reviews, articles, staff, subscrib
 - **Media**: pictures go through one component that makes AVIF, WebP and JPEG sizes; five short silent videos with posters and text descriptions.
 - **Security headers**: strict content security policy, HSTS over HTTPS, nosniff, frame and referrer rules.
 
+## Before and after: SEO and accessibility audits
+
+"Before" is the old WordPress site, from the faults recorded in [docs/LIVE-SITE.md](docs/LIVE-SITE.md) when the rebuild started (December 2026), or the state of this site before the audit that fixed it. "After" is this site at the pre-launch audit ([docs/prelaunch-report.md](docs/prelaunch-report.md)). The old site was read by hand, not scored with Lighthouse, so no "before" scores are claimed.
+
+### SEO
+
+| Area | Before | After |
+| --- | --- | --- |
+| Headings on service pages | Two H1 headings on all 12 service pages | One H1 per page, naming the service and the city |
+| Meta descriptions | Scraped from page text (the home page's began "× 🎉 Get Exclusive Discounts") | Written per page, kept in the database |
+| Share images and tags | None | Canonical address, Open Graph and Twitter tags with an image on every indexable page |
+| Business data (linked data) | Only in one blog post, and wrong | Business, service, article, breadcrumb, logo and image data built from the database. No invented ratings or opening hours |
+| Sitemap and robots | Provided by WordPress | `/sitemap.xml` with 27 addresses and an image sitemap, `robots.txt` from the app. Old WordPress sitemap addresses (`/sitemap_index.xml`, `/wp-sitemap.xml`) were returning 404 in the audit and now redirect with a 301 |
+| Old addresses | n/a | Every WordPress address kept, with its ending slash |
+| Other host names | n/a | A launch switch (`REDIRECT_TO_APP_URL`) sends `www` and the `onrender.com` address to the real address with a 301. It was missing before the audit |
+| Business name | "darkknightautostudio" and "Dark Night" in places | "Dark Knight Auto Studio" everywhere |
+| Logo file | 1.49 MB shown at 194×109 | Resized versions, favicons, app icons and a web manifest |
+| Speed (Lighthouse, mobile settings, local) | Not measured | 15 of 17 pages score 99 to 100 for performance and 100 for SEO. Two articles score 91 and 94 because of slow stock photos. CI holds the home page and a service page to performance 0.95 and SEO 1 |
+| Page weight | Not measured | 113 to 276 KB per page |
+
+### Accessibility
+
+| Area | Before | After |
+| --- | --- | --- |
+| Colour contrast | Several text and button colour pairs failed | Only approved pairs are used, checked in tests on every page |
+| Image descriptions | All 37 page photos had empty alt text | Every photo has a description, checked by tests |
+| Heading order | Exterior page jumped from H1 to H5; emoji inside headings | One H1 and headings in order on every page |
+| Sign-up pop-up | No dialog role, no label on the email field | A small offer box with labels, closed with a button or Escape, never covering the focused item |
+| Form results | Not announced to screen readers | Errors and "sent" messages are text, and the message takes focus |
+| Names for controls | WhatsApp link and map frame had no name | Named; the map and videos load only on a button press |
+| Moving content | Hero video with no pause button | Hero picture drifts for 4 seconds then stops; none with reduced motion. Videos have native controls and a text description |
+| Automated check (axe, WCAG 2.2 AA, minor and moderate issues included) | Not run | No issues on every page at 390 and 1440 px, with menus and errors open |
+| Faults axe cannot see | Not checked | Nine found by keyboard and size tests, and fixed: no focus ring on the date field; rings lost on dark sections; the offer box covering the focused item; native pop-up errors on sign-up forms; unannounced "sent" messages; error-summary links leaving the field off screen; search links under 44 px; weak admin focus; admin top bar covering the focused item |
+| Lighthouse accessibility score | Not measured | 100 on the 15 pages scored (local copy) |
+| Screen readers, real phones, Safari and Firefox, testers with disabilities | Not tested | **Still to do** (steps at the end of [docs/accessibility-report.md](docs/accessibility-report.md)). Tools cannot prove a site is accessible |
+
 ## Stack
 
 | Part | Choice |
