@@ -128,3 +128,13 @@ None of these were reported by axe.
 **Two testers with disabilities,** at least one who uses a screen reader every day. A local disability organization can help find them. Give them the same tasks, watch without helping, and write down where they stop. Whatever stops them gets fixed.
 
 Record results in this file, with the date, the device and the software version.
+
+## Re-check on December 27, 2026
+
+Run again after the pre-launch changes were merged (pull request #15), on a local copy with a throwaway PostgreSQL 19.
+
+| Check | Result |
+| --- | --- |
+| `tests/Browser/AccessibilityTest.php` and `tests/Browser/AuditTest.php`: axe with the WCAG 2.2 AA rules at every level (minor and moderate included) on every page at 390 and 1440 px; keyboard, focus, zoom, text spacing, reduced motion, contrast and target-size checks | 170 tests passed (264 assertions), no issues found |
+
+The limits above still stand: no screen readers, real phones, Safari, Firefox, WAVE or testers with disabilities were involved. The public accessibility statement promises hand checks before launch, so those must be done or the wording changed.
